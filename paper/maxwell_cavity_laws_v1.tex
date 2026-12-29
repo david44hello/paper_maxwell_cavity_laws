@@ -1,0 +1,1116 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1,OT1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage{graphicx,array}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\allowdisplaybreaks
+\setlist[enumerate]{itemsep=2pt,topsep=3pt}
+\setlist[itemize]{itemsep=2pt,topsep=3pt}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}
+\hypersetup{
+  pdftitle={Maxwell's Equations Set Five Hard Limits on Cavities That Accelerate Beams or Hunt Axions},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}[theorem]
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[section]
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbf{E}}
+\newcommand{\Hv}{\mathbf{H}}
+\newcommand{\Bv}{\mathbf{B}}
+\newcommand{\Dv}{\mathbf{D}}
+\newcommand{\Jv}{\mathbf{J}}
+\newcommand{\Av}{\mathbf{A}}
+\newcommand{\nv}{\mathbf{n}}
+\newcommand{\xv}{\mathbf{x}}
+\newcommand{\Xv}{\mathbf{X}}
+\newcommand{\rv}{\mathbf{r}}
+\newcommand{\uv}{\mathbf{u}}
+\newcommand{\vv}{\mathbf{v}}
+\newcommand{\wv}{\mathbf{w}}
+\newcommand{\hv}{\mathbf{h}}
+\newcommand{\ev}{\mathbf{e}}
+\newcommand{\zhat}{\hat{\mathbf{z}}}
+\newcommand{\xhat}{\hat{\mathbf{x}}}
+\newcommand{\yhat}{\hat{\mathbf{y}}}
+\newcommand{\rhat}{\hat{\mathbf{r}}}
+\newcommand{\phihat}{\hat{\boldsymbol{\phi}}}
+\newcommand{\curl}{\nabla\times}
+\newcommand{\divg}{\nabla\cdot}
+\newcommand{\dd}{\,\mathrm{d}}
+\DeclareMathOperator{\ReOp}{Re}
+\DeclareMathOperator{\ImOp}{Im}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\sinc}{sinc}
+
+\title[Five hard limits on electromagnetic cavities]{Maxwell's Equations Set Five Hard Limits on Cavities That Accelerate Beams or Hunt Axions}
+\author{Dave Goel}
+\subjclass[2020]{Primary 78A50; Secondary 35Q61, 35P15, 78A35}
+\keywords{Maxwell equations, electromagnetic cavities, shunt impedance, crab cavities, axion haloscopes, superconducting cavities, Rellich identity, sum rules, dielectric resonators}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize\fontencoding{T1}\selectfont $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25769414}{December 29, 2026, 21:35 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/VJRBJ.MVQJX}{mathpreprints.org/VJRBJ.MVQJX}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+How well can a metal cavity accelerate a beam, deflect it, detect axion dark matter or store a quantum state? We prove five laws that bound the standard figures of merit over whole classes of shapes. They follow from Maxwell's equations in three dimensions with perfectly conducting walls and passive lossless media. (1)~In a periodic accelerating structure with a clear circular vacuum bore, the shunt impedance $R/Q$ per unit length of a synchronous mode has an explicit ceiling, which depends only on the bore radius, the frequency and the particle velocity. At equal parameters, the ceiling for traveling waves is exactly twice the ceiling for real standing waves. (2)~For the deflection of ultrarelativistic particles, the field energy that a given kick requires in the bore is least when the electric and the magnetic force contribute equally. Purely electric or purely magnetic deflection has a lower ceiling, by a factor that tends to four as the bore becomes narrow compared with the wavelength. (3)~In star-shaped vacuum cavities with $C^{1,1}$ or convex walls, we prove explicit trade-offs between wall loss, surface-oxide loss, axion coupling and shunt impedance, and a lower bound for the peak magnetic field on the wall. (4)~In every bounded connected Lipschitz vacuum cavity of volume $V$, the axion form factors $C_n$ and the mode frequencies $\omega_n$ satisfy $\sum_n C_n/\omega_n^2\le I_{zz}/(4c^2V)$, where $I_{zz}$ is the centroidal moment of inertia about the field axis, and we compute the deficit exactly. (5)~In nonmagnetic star-shaped cavities, a homogeneous dielectric layer on the wall, star-shaped about the same center, never lifts the ceiling on the geometric factor that holds for the empty cavity, whereas spheres with a concentric dielectric core can exceed it. Published cavity designs, where they meet the hypotheses, and our finite-element and three-dimensional simulations are consistent with the laws.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright\fontencoding{T1}\selectfont Public chronology (UTC; \href{https://mathpreprints.org/VJRBJ.MVQJX}{mathpreprints.org/VJRBJ.MVQJX} and \href{https://github.com/david44hello/paper_maxwell_cavity_laws/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-29, 21:35 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25769414}{doi:10.5281/zenodo.25769414} (latest \href{https://doi.org/10.5281/zenodo.25769413}{25769413}) \textperiodcentered{} \href{https://github.com/david44hello/paper_maxwell_cavity_laws/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_maxwell_cavity_laws/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction}\label{sec:intro}
+
+Resonant electromagnetic cavities sit at the heart of four branches of precision physics: superconducting and normal-conducting radio-frequency (SRF/RF) structures that accelerate or deflect beams in high-energy colliders~\cite{Padamsee2008,VerduAndres2018,Shemelin2022}, microwave haloscopes that search for galactic axion dark matter~\cite{Sikivie1983,Sikivie1985,Brubaker2018,Alesini2019,Jeong2022,DiVora2022}, three-dimensional superconducting quantum memories with photon lifetimes of seconds~\cite{Reagor2013,Wang2015,Kudra2020,Romanenko2020}, and cryogenic sapphire whispering-gallery resonators for microwave frequency standards~\cite{Oxborrow2007}. In all four, cavities are designed largely by numerical sweeps over families of shapes. Such a sweep finds good shapes, but it cannot say how much better an untested shape could be.
+
+This paper proves limits that hold for every shape in an explicit class. They bound the numbers by which engineers compare cavities: the shunt impedance $R/Q$ (the squared voltage that a particle gains, per unit of stored energy and frequency), its transverse analogue $R_\perp/Q$, the geometric factor $G$ (which is large when the loss in the metal wall is small), and the form factor $C$ (the strength with which a mode couples to axions in a magnetic field). Table~\ref{tab:known} shows what was known and what we add.
+
+\begin{table}[t]
+\centering
+\caption{What was known, and what this paper proves.}
+\label{tab:known}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.43\textwidth}@{}}
+\toprule
+ & \textbf{Known before} & \textbf{Proved here} \\
+\midrule
+Law 1:\newline acceleration & Limits from the high-frequency wake sum at $\beta=1$, which depend only on the iris radius~\cite{Gluckstern1989,Bane2003}; comparisons of traveling and standing waves in given structures~\cite{Miller1986,Shemelin2022} & An explicit ceiling on $R/Q$ for every velocity $0<\beta\le 1$, sharper by the factor $1+(ka)^2/8$ at $\beta=1$; a ratio of exactly $2$ between the ceilings for traveling and real standing waves; a version for one cavity with open beam pipes \\
+\addlinespace
+Law 2:\newline deflection & The Panofsky--Wenzel theorem~\cite{Panofsky1956}; expansions of hybrid deflecting fields in six components~\cite{Paramonov2020}; the wake-sum limit for dipole modes~\cite{Bane2003} & An explicit ceiling on $R_\perp/Q$ at $\beta=1$; the bore energy is least at an equal split between electric and magnetic kick; a ceiling lower by a factor of up to $4$ for purely electric or purely magnetic deflection \\
+\addlinespace
+Law 3:\newline walls & The radial boundary identity for closed cavities~\cite{Slater1946,LambertiZaccaron2021}, and the limit on wall loss that follows from it in star-shaped cavities~\cite{Lasenby2020} & A cylindrical identity for periodic cells, in which the end planes cancel; from the two identities, limits that link $G$ to surface-oxide loss, to $C$ and to $R/Q$, and a floor for the peak magnetic field on the wall \\
+\addlinespace
+Law 4:\newline sum rule & The form factor $C$~\cite{Sikivie1983}; its magnetic reformulation~\cite{McAllister2016,Jeong2022}; continuous linear-response bounds on sensitivity~\cite{Lasenby2021}; low-frequency wake inductance~\cite{Heifets1991,Kurennoy1995,Chao1993} & An exact sum rule over all modes of every bounded connected Lipschitz vacuum cavity, with the deficit from warping and from tuning rods; bounds on the excess inductance of periodic cells \\
+\addlinespace
+Law 5:\newline dielectrics & The effect of a small shift of a dielectric interface~\cite{Johnson2002,Kottke2008}; multiplier identities for scattering in heterogeneous media~\cite{ChaumontFrelet2023}; optimization of the permittivity~\cite{LambertiLuzziniZaccaron2024} & A homogeneous wall layer, star-shaped about the same center, never lifts the empty-cavity ceiling on the geometric factor; what a permittivity must do to exceed it; a ceiling for graded permittivity \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The five laws in plain words}\label{sec:plain}
+Let $k=\omega/c$ be the wavenumber of the mode and $\eta_0\approx 377\,\Omega$ the wave impedance of vacuum. The walls are perfect conductors. The precise hypotheses stand in the theorems.
+\begin{enumerate}
+\item \emph{Acceleration (Theorem~\ref{thm:accel}).} Consider a periodic structure of period $L$ around a clear circular vacuum bore of radius $a$, possibly loaded outside the bore with any passive lossless medium ($\varepsilon\ge\varepsilon_0$, $\mu\ge\mu_0$). For a mode in step with a particle of velocity $\beta c$, $0<\beta\le1$,
+\[
+\frac1L\,\frac RQ\;\le\;\sigma_{\mathrm{wave}}\,\frac{\eta_0k}{\pi(ka)^2\,\Phi_E},\qquad \Phi_E=1+\tfrac18(ka)^2\ \text{ at }\beta=1,
+\]
+where $\sigma_{\mathrm{wave}}=1$ for real standing waves and $\sigma_{\mathrm{wave}}=2$ for all other modes, traveling waves among them. The factor $\Phi_E$ is explicit for every $\beta$. No shape of the wall beats this ceiling. A thin jacket of very high permeability comes arbitrarily close to it, and an empty cavity never attains it.
+\item \emph{Deflection (Theorem~\ref{thm:crab}).} At $\beta=1$ a sideways kick of given strength, linearly polarized, can come from the electric field, from the magnetic field, or from both. The energy that it requires in the bore is least when both contribute equally. This gives an explicit ceiling on $R_\perp/Q$. If the kick on the axis is purely electric or purely magnetic, the ceiling is lower, by a factor that tends to $4$ as $ka\to0$.
+\item \emph{Walls (Theorem~\ref{thm:rellich}).} Let the cavity be empty, with a wall that is $C^{1,1}$ or convex, and strictly star-shaped about a point in (a), or radially star-shaped about an axis along $z$ in (b) to (d): the vector $\rv_\perp$ from the axis to the wall and the outward normal $\nv$ satisfy $\rv_\perp\cdot\nv\ge0$. Then (a)~wall loss and surface-oxide loss obey a joint limit, with equality for every mode of a sphere; (b)~$C\cdot G\le\frac12\eta_0kR_{\max}$, where $R_{\max}$ is the largest distance of the wall from the axis; (c)~in a periodic accelerating cell the product $G\cdot(R/Q)$ has a ceiling that corrugating the wall cannot lift, as long as $R_{\max}$ stays the same and the cell stays radially star-shaped; and (d)~the peak magnetic field on the wall, per unit of accelerating field, has a floor. To reverse the sign of the electric term in (d), the wall must cease to be radially star-shaped, as in a re-entrant cell. This condition is necessary, not sufficient.
+\item \emph{Sum rule (Theorem~\ref{thm:sumrules}).} Let $C_n$ and $\omega_n$ be the form factors and the frequencies of all modes of positive frequency of an empty cavity of volume $V$. Then
+\[
+\sum_{n}C_n=1,\qquad \sum_{n}\frac{C_n}{\omega_n^2}\;\le\;\frac{I_{zz}}{4c^2V},
+\]
+where $I_{zz}$ is the moment of inertia of the cavity, taken as a solid of unit density, about the axis through its centroid along the magnetic field. The cavity may be any bounded connected Lipschitz domain, with rods, handles and corners. The difference between the two sides is the sum of two explicit terms: a warping term, which vanishes exactly for bodies of revolution about that axis, and a topological term, which is present, for example, when a coaxial tuning rod is inserted. A second part bounds the low-frequency inductance that a periodic cell adds to a straight pipe.
+\item \emph{Dielectrics (Theorem~\ref{thm:dielectric}).} Let all media be nonmagnetic ($\mu\equiv\mu_0$). In a closed star-shaped cavity without dielectric, $G\le\frac12\eta_0kh_{\max}$~\cite{Lasenby2020}, where $h_{\max}$ is the largest support distance of the wall. A homogeneous dielectric layer on the wall, whose inner surface is star-shaped about the same center, never lifts this ceiling. Such a layer therefore cannot bring the wall loss below the limit for the empty cavity, while it adds its own dielectric loss. To exceed the ceiling, a piecewise-constant permittivity needs a positive contribution from its interface, as a dielectric core gives, and a Lipschitz permittivity must decrease outward somewhere. These conditions are necessary, not sufficient; spheres with a concentric core of high permittivity do exceed the ceiling (Section~\ref{sec:numerics}). For graded media we give a ceiling in terms of the logarithmic gradient.
+\end{enumerate}
+The proofs are analytical and do not depend on a computer. Sections~\ref{sec:data} and~\ref{sec:numerics} compare the laws with published cavity designs and with simulations.
+
+\subsection{Idea of the proof}\label{sec:idea}
+Three observations carry the five laws. The first two, and the completeness of the modes that the third one uses, form Master Lemma~\ref{lem:master}.
+
+\emph{The field in the bore is explicit.} In every mode the electric and the magnetic energy are equal, so the stored energy $U$ is at least twice the electric, and at least twice the magnetic, energy in any part of the cavity. In the bore we expand the field in waves $e^{i(m\phi+k_nz)}$. Only the wave in step with the particle contributes to the voltage, and for $m=0$ its axial field is the voltage per unit length times a modified Bessel function of $r$. Its energy in the bore is therefore at least an explicit multiple of the squared voltage, and this gives the ceiling of Law~1. In a real standing wave the wave that runs backward carries the same energy, which costs a factor of $2$. For Law~2 the wave with $|m|=1$ has two free amplitudes on the axis, $u$ (electric) and $v$ (magnetic, in electric units). The kick fixes $u-v$. The electric energy contains $|u|^2$ and the magnetic energy $|v|^2$, with otherwise equal terms, and $U$ is at least twice the larger of the two. The larger one is least when $u=-v$.
+
+\emph{A vector field turns Maxwell's stress tensor into a boundary identity.} We multiply the divergence of the stress tensor by a vector field $\Xv$ and integrate. With $\Xv=\xv-\xv_0$ this is the known radial identity
+\[
+\oint_{\partial\Omega}\big((\xv-\xv_0)\cdot\nv\big)\big(\mu_0|\Hv_\tau|^2-\varepsilon_0|E_n|^2\big)\dd S=4U ,
+\]
+in which $\Hv_\tau$ is the magnetic field on the wall and $E_n$ the electric field normal to it. If the cavity is star-shaped, the weight $(\xv-\xv_0)\cdot\nv$ is nonnegative, and the identity bounds the wall loss from below. The field $\Xv_\perp=(x,y,0)$ does not change along $z$, so in a periodic cell the contributions of the two end planes cancel. The volume term is then $2\int(\varepsilon_0|E_z|^2+\mu_0|H_z|^2)\dd V$, and $E_z$ is the component that accelerates particles and couples to axions. This gives Law~3. A dielectric interface adds one term, whose sign is the sign of the jump $\varepsilon_{\mathrm{in}}-\varepsilon_{\mathrm{out}}$ when the interface is star-shaped about the same center: a layer on the wall can only tighten the ceiling, a core can loosen it. This gives Law~5.
+
+\emph{The constant field is a sum of modes.} The constant field $\zhat$ is orthogonal to all curl-free fields that satisfy the boundary condition, so it expands in the modes of positive frequency, and the $C_n$ are its normalized squared coefficients. Inverting the curl--curl operator on $\zhat$ gives
+\[
+\sum_n\frac{C_n}{\omega_n^2}=\frac1{c^2V}\,\min\Big\{\int_\Omega|\Hv|^2\dd V:\ \curl\Hv=\zhat\Big\}.
+\]
+The rotation field $\Hv_0=\frac12\,\zhat\times(\xv-\bar{\xv})$ about the centroid $\bar{\xv}$ is admissible, and $\int_\Omega|\Hv_0|^2\dd V=\frac14I_{zz}$. This is the bound of Law~4. The part of $\Hv_0$ that the minimizer lacks splits orthogonally into a gradient and a harmonic field, and their energies are the two deficit terms. The bounds on inductance in the second part of Law~4 compare the cell with the straight pipe inside it and a straight pipe around it: the magnetic energy of a given beam current can only grow with the domain.
+
+\subsection{Earlier work and what is new}\label{sec:earlier}
+This paper builds on Rellich's identity for scalar eigenvalues~\cite{Rellich1940}, the Panofsky--Wenzel deflection theorem~\cite{Panofsky1956}, Sikivie's law for the coupling of haloscopes~\cite{Sikivie1983}, and the iris-radius limits of high-frequency wakefield theory~\cite{Gluckstern1989,Bane2003}. Two standard tools for bounds over all shapes are not available for Maxwell's equations in three dimensions:
+\begin{enumerate}
+\item \textbf{Failure of the 3D vector-Maxwell Faber--Krahn inequality.} Unlike the scalar Dirichlet Laplacian, whose fundamental frequency is uniquely minimized at fixed volume by the ball, the first positive curl--curl Maxwell eigenvalue $\omega_1(\Omega)$ has \emph{no} positive volume-constrained lower bound (contrast diameter-controlled Maxwell--Poincar\'e bounds on convex domains~\cite{Pauly2019}): thin pancake domains send $\omega_1(\Omega)\to 0$ at fixed volume~\cite{Krejcirik2025,Henrot2026}.
+\item \textbf{Absence of a field-magnitude maximum principle.} Solutions of the 3D vector Helmholtz equation $(\Delta + k^2)\E = \mathbf{0}$ obey no maximum principle for $|\E|$ or $|\Bv|$; for instance, in a spherical $\mathrm{TM}_{101}$ cavity, interior $|\Bv|$ and $|\E|$ exceed their metallic-wall maxima by $12.6\%$ and $136.0\%$ (and interior $|\Bv|$ exceeds its wall maximum by $206.9\%$ in spherical $\mathrm{TE}_{101}$), while in an infinite cylindrical $\mathrm{TM}_{010}$ guide interior $|\Bv|$ exceeds the sidewall maximum by $12.1\%$ (whereas closed pillbox endcaps sample the interior peak), obstructing naive pointwise bounds on $B_{\mathrm{pk}}/|E_{\mathrm{acc}}|$ and geometric factors $G$.
+\end{enumerate}
+These two obstructions do not prevent exact laws that use other geometric quantities: the bore radius, the support function of the wall, and the moment of inertia. Bounds for open scatterers (such as Chu radiation-$Q$ limits and T-matrix/Green's-function QCQP bounds) constrain radiative and absorptive cross-sections. Closed and periodic lossless cavities are different: they are governed by a self-adjoint curl--curl operator with compact resolvent on the complement of its kernel (at fixed Bloch phase $\psi$ in periodic structures), so their modes of positive frequency form a discrete spectrum.
+
+\emph{Boundary identities (Laws 3 and 5).} The bounded-domain 3D radial Maxwell Rellich--Pohozaev boundary identity~\eqref{eq:rellich_radial} is the global dilation case of Slater's perturbation theorem~\cite{Slater1946} and was proved rigorously via Hadamard shape derivatives by Lamberti and Zaccaron~\cite{LambertiZaccaron2021} (extended to variable-permittivity eigenvalue optimization in~\cite{LambertiLuzziniZaccaron2024}, while related heterogeneous Maxwell multiplier identities and radial monotonicity conditions appear in high-frequency scattering~\cite{ChaumontFrelet2023}), and local isotropic and anisotropic dielectric-interface boundary-perturbation forms appear in~\cite{Johnson2002,Kottke2008}. Our new contributions in Theorems~\ref{thm:rellich} and~\ref{thm:dielectric} are the periodic cylindrical multiplier $\Xv_\perp=(x,y,0)$ canceling end-plane fluxes, the global signed piecewise- and anisotropic-dielectric Rellich dichotomy and graded-index ceiling, and the five quantitative engineering inequalities ($G$--$p_{\mathrm{surf}}$ from~\eqref{eq:rellich_radial}, plus $C\cdot G$, corrugation-immune $G\cdot(R/Q)$, radially star-shaped wall-$B_{\mathrm{pk}}$, and core-vs-liner $G_c$). The first of them, Theorem~\ref{thm:rellich}(a), is a short consequence of the known identity~\eqref{eq:rellich_radial} and the equality of electric and magnetic energy; without its surface-electric term it is a limit of Lasenby~\cite{Lasenby2020}, which we discuss at the end of this section.
+
+\emph{Accelerating and deflecting structures (Laws 1 and 2).} High-frequency periodic wakefield theory already provides iris-radius-only short-range limits $W_\parallel(0^+)=\eta_0 c/(\pi a^2)$ and dipole slope $W_\perp'(0^+)=2\eta_0 c/(\pi a^4)$~\cite{Gluckstern1989,Bane2003}; bounding a single relativistic synchronous mode (with nonnegative group velocity) by the full mode sum gives $(R/Q)'_{\mathrm{linac}}\le 2\eta_0 k/(\pi(ka)^2)$ (monopole) and $(R_\perp/Q)'_{\mathrm{linac}}\le 4\eta_0 k/(\pi(ka)^4)$ (dipole), where the prime denotes division by the cell length $L$. Theorem~\ref{thm:accel} sharpens the monopole bound across all $ka>0$ via the transverse-energy factor $1+(ka)^2/8$, extends it to arbitrary $\beta\in(0,1]$ and open below-cutoff pipes (Corollary~\ref{cor:finite_pipe}), and proves the exact $2\times$ traveling-wave versus real standing-wave ceiling ratio (complementing~\cite{Miller1986,Shemelin2022}). Theorem~\ref{thm:crab} builds upon Panofsky--Wenzel deflection~\cite{Panofsky1956} and six-component hybrid deflecting-field expansions~\cite{Paramonov2020} to establish an explicit clear-bore ceiling, in-phase cusp, and limiting $4\times$ pure-E/B ratio; its real standing-wave ceiling is strictly tighter than $4\eta_0 k/(\pi(ka)^4)$ for all $ka>0$, while its traveling-wave ceiling ($\sigma_{\mathrm{wave}}=2$) is strictly tighter for both subwavelength ($ka < \sqrt{6-2\sqrt{6}}\approx 1.049$) and large-bore ($ka > \sqrt{6+2\sqrt{6}}\approx 3.301$) regimes (with the wake-sum bound tighter on $1.049 < ka < 3.301$).
+
+\emph{Spectral sums (Law 4).} Theorem~\ref{thm:sumrules}(B) complements classical low-frequency inductive wakefield theory~\cite{Heifets1991,Kurennoy1995,Chao1993} with UV-finite 3D excess-inductance bounds for higher-order modes (HOM). In axion haloscope phenomenology, magnetic-overlap reformulations appear in~\cite{McAllister2016,Jeong2022} and continuous linear-response sensitivity bounds in~\cite{Lasenby2021}; Theorem~\ref{thm:sumrules}(A) establishes the exact discrete inverse-$\omega^2$ eigenmode sum rule governed by centroidal inertia, Saint-Venant warping, and Neumann harmonic topology.
+
+During the preparation and submission of this manuscript, we learned that Lasenby~\cite{Lasenby2020} also derived the radial identity for cavities and, from it, a lower limit on the wall loss of star-shaped empty cavities. Our result was derived independently, and applies much more broadly: also to periodic accelerator cells, axion coupling, surface-oxide loss and cavities with dielectrics. Specifically, Lasenby considers an empty closed cavity in which some interior point sees the whole wall, and shows that the power lost in the wall is at least $2R_sU/\max_{\partial\Omega}(\xv\cdot\nv)$ in units with $\eta_0=c=1$, where $R_s$ is the surface resistance. In our notation this is $G\le\frac12\eta_0kh_{\max}$. Theorem~\ref{thm:rellich}(a) keeps the electric term that this estimate drops, which gives a joint limit on wall loss and surface-oxide loss, with equality for every mode of a sphere. Parts~(b) to~(d) rest on the cylindrical identity, which is not in that paper, and Theorem~\ref{thm:dielectric} shows what a permittivity must do to lift the ceiling on $G$. In the other direction, Lasenby also bounds the stored energy of a closed cavity by the peak magnetic field on its wall, and shows with the example of a corrugated torus how a cavity that is not star-shaped can evade such limits. Part~(d) is a counterpart for periodic accelerating cells, per unit of accelerating field.
+
+\section{Conventions and the Master Lemma}\label{sec:conventions}
+
+Throughout, $\varepsilon_0$, $\mu_0$, $c = (\varepsilon_0\mu_0)^{-1/2}$, and $\eta_0 = (\mu_0/\varepsilon_0)^{1/2} \approx 376.730\,\Omega$ denote the vacuum permittivity, permeability, speed of light, and wave impedance. We consider two standard 3D cavity geometries:
+\begin{itemize}
+\item \textbf{Case C (Closed cavity):} $\Omega \subset \R^3$ is a bounded, connected Lipschitz domain with outward unit normal $\nv \in L^\infty(\partial\Omega; \mathbb{S}^2)$ and volume $V = |\Omega| > 0$, with metallic boundary $\partial\Omega_{\mathrm{wall}} = \partial\Omega$.
+\item \textbf{Case P ($L$-periodic cell):} $\Omega_{\mathrm{cell}} = \Omega_\infty \cap \{z \in (-L/2, L/2)\}$ is one bounded period of a connected $L$-periodic Lipschitz waveguide $\Omega_\infty \subset \R^3$ with bounded transverse cross-sections (so the periodic quotient $\widetilde{\Omega} := \Omega_\infty/L\Z$, identifying $(x,y,-L/2)\sim(x,y,+L/2)$, is a compact connected Lipschitz manifold with boundary $\partial\widetilde{\Omega} = \partial\Omega_{\mathrm{wall}}/L\Z$), invariant under $(x,y,z)\mapsto(x,y,z+L)$, with metallic wall $\partial\Omega_{\mathrm{wall}} = \partial\Omega_{\mathrm{cell}} \cap \partial\Omega_\infty$ and periodic end-faces $\Sigma_\pm = \Omega_\infty \cap \{z = \pm L/2\}$, enclosing an unobstructed circular vacuum bore $\mathcal{B}_a = \{(r,\phi,z) : r < a,\, z \in (-L/2, L/2)\} \subset \Omega_{\mathrm{cell}}$ of radius $a > 0$.
+\end{itemize}
+Medium parameters $\varepsilon,\mu \in L^\infty(\Omega; \R_{>0})$ are passive, lossless, and uniformly bounded away from zero ($\varepsilon \ge \varepsilon_- > 0$, $\mu \ge \mu_- > 0$; vacuum $\varepsilon\equiv\varepsilon_0$, $\mu\equiv\mu_0$ unless stated otherwise). Following standard Maxwell Sobolev spaces~\cite{Monk2003,Amrouche1998}, let $H(\mathrm{curl};\Omega) := \{\uv\in L^2(\Omega;\C^3) : \curl\uv \in L^2(\Omega;\C^3)\}$, $H_0(\mathrm{curl};\Omega) := \{\uv\in H(\mathrm{curl};\Omega) : \nv\times\uv = \mathbf{0} \text{ on } \partial\Omega\}$, and $H(\mathrm{div}^0_\varepsilon;\Omega) := \{\uv\in L^2(\Omega;\C^3) : \int_\Omega \varepsilon\uv\cdot\overline{\nabla\phi}\dd V = 0 \;\forall\,\phi\in H_0^1(\Omega)\}$, with Dirichlet and Neumann harmonic field spaces
+\begin{align*}
+\mathcal{H}_E(\Omega) &:= \{\hv\in H_0(\mathrm{curl};\Omega)\cap H(\mathrm{div}^0_\varepsilon;\Omega) : \curl\hv = \mathbf{0}\}, \\
+\mathcal{H}_M(\Omega) &:= \{\hv\in H(\mathrm{curl};\Omega) : \curl\hv = \mathbf{0},\; \divg(\mu\hv) = 0,\; (\mu\hv)\cdot\nv = 0 \text{ on } \partial\Omega\}.
+\end{align*}
+In Case P with Bloch phase advance $\psi\in(-\pi,\pi]$, we define the Bloch-periodic spaces via the compact quotient $\widetilde{\Omega} = \Omega_\infty/L\Z$:
+\begin{align*}
+H_{0,\psi}(\mathrm{curl};\Omega_{\mathrm{cell}}) &:= \big\{\uv\in H(\mathrm{curl};\Omega_{\mathrm{cell}}) : \uv\,e^{-i\psi z/L}\in H_0(\mathrm{curl};\widetilde{\Omega})\big\},\\
+H_{0,\psi}^1(\Omega_{\mathrm{cell}}) &:= \big\{u\in H^1(\Omega_{\mathrm{cell}}) : u\,e^{-i\psi z/L}\in H_0^1(\widetilde{\Omega})\big\},\\
+H_\psi(\mathrm{div}^0_\varepsilon;\Omega_{\mathrm{cell}}) &:= \left\{\uv\in L^2(\Omega_{\mathrm{cell}};\C^3) : \int_{\Omega_{\mathrm{cell}}}\varepsilon\uv\cdot\overline{\nabla\phi}\dd V = 0 \;\;\forall\,\phi\in H_{0,\psi}^1(\Omega_{\mathrm{cell}})\right\},\\
+\mathcal{H}_{E,\psi}(\Omega_{\mathrm{cell}}) &:= \big\{\hv\in H_{0,\psi}(\mathrm{curl};\Omega_{\mathrm{cell}})\cap H_\psi(\mathrm{div}^0_\varepsilon;\Omega_{\mathrm{cell}}) : \curl\hv = \mathbf{0}\big\},
+\end{align*}
+so $H_{0,\psi}(\mathrm{curl};\Omega_{\mathrm{cell}})$ enforces $\nv\times\uv=\mathbf{0}$ on $\partial\Omega_{\mathrm{wall}}$ together with Bloch tangential trace matching across $\Sigma_\pm$, while $H_\psi(\mathrm{div}^0_\varepsilon;\Omega_{\mathrm{cell}})$ enforces $\divg(\varepsilon\uv)=0$ weakly together with Bloch normal-flux matching $(\varepsilon u_z)|_{\Sigma_+} = e^{i\psi}(\varepsilon u_z)|_{\Sigma_-}$ in $H^{-1/2}$.
+A time-harmonic eigenmode $(\E,\Hv)$ at angular frequency $\omega = ck > 0$ satisfies $\curl\E = i\omega\mu\Hv$ and $\curl\Hv = -i\omega\varepsilon\E$ weakly in $\Omega$ with $\nv\times\E=\mathbf{0}$ on $\partial\Omega_{\mathrm{wall}}$ and time-averaged stored energy $U := \tfrac{1}{4}\int_\Omega(\varepsilon|\E|^2 + \mu|\Hv|^2)\dd V > 0$. For a real standing-wave mode $\E_{\mathrm{phys}}(\xv,t) = \E_{\mathrm{pk}}(\xv)\cos(\omega t)$, $\Hv_{\mathrm{phys}}(\xv,t) = \Hv_{\mathrm{pk}}(\xv)\sin(\omega t)$ (corresponding to complex phasor $\E = \E_{\mathrm{pk}}$, $\Hv = i\Hv_{\mathrm{pk}}$), $U = \tfrac{1}{4}\int_\Omega(\varepsilon|\E_{\mathrm{pk}}|^2 + \mu|\Hv_{\mathrm{pk}}|^2)\dd V = \tfrac{1}{2}\int_\Omega\varepsilon|\E_{\mathrm{pk}}|^2\dd V = \tfrac{1}{2}\int_\Omega\mu|\Hv_{\mathrm{pk}}|^2\dd V$, so both conventions share identical quadratic integrals and every dimensionless ratio and impedance is convention-consistent. Throughout we use the accelerator \emph{linac} convention $(R/Q)_{\mathrm{linac}} := |V_{\mathrm{acc}}|^2/(\omega U)$, with the voltage $V_{\mathrm{acc}}$ of Theorem~\ref{thm:accel} (circuit convention $(R/Q)_{\mathrm{circuit}} = \tfrac{1}{2}(R/Q)_{\mathrm{linac}}$).
+
+\paragraph{Further symbols and abbreviations.}
+PEC stands for perfect electric conductor, TW and SW for traveling and standing wave, HOM for higher-order mode, WGM for whispering-gallery mode, and $\mathrm{HEM}_{11}$ for a hybrid mode of azimuthal order one, in which $E_z$ and $H_z$ are both nonzero. A quantity is called UV-finite if it stays bounded as the beam radius tends to $0$. The volume of $\Omega$ (in Case P, of $\Omega_{\mathrm{cell}}$) is $V$; voltages carry an index, as in $V_{\mathrm{acc}}$ and $V_\perp$. On a wall or an interface, $E_n=\E\cdot\nv$ is the normal component of $\E$, and $\E_\tau$, $\Hv_\tau$ are the tangential parts of $\E$ and $\Hv$. The point $\xv_0$ is the center of a star-shaped domain (in an identity, any point), and $\rv_\perp=(x,y,0)$ is the vector from the $z$-axis. The energies in the bore are $U_{E,\mathrm{bore}}:=\tfrac14\int_{\mathcal{B}_a}\varepsilon_0|\E|^2\dd V$ and $U_{H,\mathrm{bore}}:=\tfrac14\int_{\mathcal{B}_a}\mu_0|\Hv|^2\dd V$; an upper index $(m,n)$ means the same integral for a single harmonic of~\eqref{eq:bore_expansion}, and the index ``ext'' the integral over the rest of the cell, with $\varepsilon$ and $\mu$ in place of $\varepsilon_0$ and $\mu_0$. $L^2_\varepsilon$ is the space $L^2$ with weight $\varepsilon$, and $\oplus_\varepsilon$ the orthogonal sum in it. As usual, $J_\nu$ and $I_\nu$ are the Bessel and the modified Bessel functions, $j_{01}$ is the first positive zero of $J_0$ and $j'_{11}$ that of $J_1'$. Throughout, $\gamma=(1-\beta^2)^{-1/2}$ and $\kappa=k/(\beta\gamma)$, as in Theorem~\ref{thm:accel}, and in its part~(3) $\lambda_0=\kappa I_0(\kappa a)/(k^2I_1(\kappa a))$, which is $2/(k^2a)$ at $\beta=1$. In Theorem~\ref{thm:sumrules}, $b_1(\Omega)$ is the first Betti number of $\Omega$ (the number of independent loops that cannot be contracted), a mode is axion-bright if its form factor is positive, and $L_{\mathrm{ind}}(\Omega_{\mathrm{cell}};r_b):=I_0^{-2}\int\Jv^{(0)}\cdot\Av\dd V$ is the inductance that belongs to the vector potential $\Av$ of the beam current $\Jv^{(0)}$; in Part~B of that theorem $I_0$ is this current, and $\psi$ is the Bloch phase, whereas in Part~A $\psi$ is the warping potential. In Theorem~\ref{thm:dielectric}, $G_{\mathrm{side}}$ is the geometric factor with the loss counted on the side wall only.
+
+\begin{lemma}[Master Lemma: Self-Adjoint Vector-Maxwell Decomposition, Bore Projection \& Generalized Rellich Multiplier]\label{lem:master}
+Let $\Omega$ satisfy the standing hypotheses above (Case C or Case P).
+\begin{enumerate}
+\item[\textup{(A)}] \textbf{Self-adjoint spectral completeness, equipartition, and boundary positivity.} The curl--curl operator $\mathcal{L}_E \uv := \varepsilon^{-1}\curl(\mu^{-1}\curl\uv)$, defined via its closed sesquilinear form on the form domain $H_0(\mathrm{curl};\Omega)$ (resp.\ $H_{0,\psi}(\mathrm{curl};\Omega_{\mathrm{cell}})$) with self-adjoint operator domain $\mathcal{D}(\mathcal{L}_E) := \{\uv\in H_0(\mathrm{curl};\Omega) : \mu^{-1}\curl\uv\in H(\mathrm{curl};\Omega)\}$ (resp.\ $\{\uv\in H_{0,\psi}(\mathrm{curl};\Omega_{\mathrm{cell}}) : (\mu^{-1}\curl\uv)\,e^{-i\psi z/L}\in H(\mathrm{curl};\widetilde{\Omega})\}$), is self-adjoint and nonnegative in $L^2_\varepsilon(\Omega;\C^3)$ with $L^2_\varepsilon$-orthogonal kernel $\ker(\mathcal{L}_E) = \nabla H_0^1(\Omega) \oplus_\varepsilon \mathcal{H}_E(\Omega)$ in Case C and $\ker(\mathcal{L}_E) = \nabla H_{0,\psi}^1(\Omega_{\mathrm{cell}}) \oplus_\varepsilon \mathcal{H}_{E,\psi}(\Omega_{\mathrm{cell}})$ in Case P. On $V_\perp := \ker(\mathcal{L}_E)^\perp$, $\mathcal{L}_E$ has compact resolvent and discrete positive eigenvalues $0 < \omega_1^2 \le \omega_2^2 \le \cdots \to +\infty$ with an $L^2_\varepsilon$-orthonormal eigenbasis $\{\ev_n\}_{n=1}^\infty$. Every eigenmode $(\E,\Hv)$ with $\omega>0$ satisfies exact electric--magnetic equipartition
+\begin{equation}\label{eq:equipartition}
+U_E^{\mathrm{tot}} := \frac{1}{4}\int_\Omega \varepsilon|\E|^2\dd V = \frac{1}{4}\int_\Omega \mu|\Hv|^2\dd V =: U_H^{\mathrm{tot}} = \frac{1}{2}U > 0.
+\end{equation}
+Furthermore, if $\varepsilon,\mu$ are piecewise-$C^{1,1}$ across finitely many disjoint $C^{1,1}$ interfaces throughout $\Omega$ (and $C^{1,1}$ near a smooth patch of $\partial\Omega_{\mathrm{wall}}$) and $\Hv_\tau \in L^2(\partial\Omega_{\mathrm{wall}})$, then $\oint_{\partial\Omega_{\mathrm{wall}}} |\Hv_\tau|^2\dd S > 0$ strictly, so the conductor geometric factor $G := \omega\mu_0\int_\Omega|\Hv|^2\dd V / \oint_{\partial\Omega_{\mathrm{wall}}}|\Hv_\tau|^2\dd S \in (0,\infty)$ is strictly well-defined.
+
+\item[\textup{(B)}] \textbf{Orthogonal clear-bore cylindrical-Floquet projection.} In Case P with vacuum clear bore $\mathcal{B}_a \subset \Omega_{\mathrm{cell}}$ and Bloch phase $\psi\in(-\pi,\pi]$, any eigenmode admits an $L^2(\mathcal{B}_a)$-orthogonal Fourier--Floquet expansion
+\begin{equation}\label{eq:bore_expansion}
+(\E,\Hv)\big|_{\mathcal{B}_a} = \sum_{m\in\Z}\sum_{n\in\Z} \big(\widehat{\E}_{m,n}(r), \widehat{\Hv}_{m,n}(r)\big)\, e^{i(m\phi + k_n z)}, \qquad k_n := \frac{\psi + 2\pi n}{L},
+\end{equation}
+so that for every subset $\mathcal{I}\subset\Z^2$ of harmonics,
+\begin{equation}\label{eq:bore_floor}
+U = 2\max\!\big(U_E^{\mathrm{tot}}, U_H^{\mathrm{tot}}\big) \ge 2\max\!\big(U_{E,\mathrm{bore}}, U_{H,\mathrm{bore}}\big) \ge 2\max\!\left(\sum_{(m,n)\in\mathcal{I}} U_{E,\mathrm{bore}}^{(m,n)},\; \sum_{(m,n)\in\mathcal{I}} U_{H,\mathrm{bore}}^{(m,n)}\right).
+\end{equation}
+For any real standing-wave eigenmode ($\E\in e^{i\theta}\R^3$ for some global phase $\theta\in\R$, which forces $\psi\in\{0,\pi\}$ whenever $(\E,\Hv)|_{\Sigma_\pm}\not\equiv\mathbf{0}$), complex conjugation pairs $(m,k_n)\leftrightarrow(-m,-k_n)$ with identical bore energies whenever $k_n\neq 0$, doubling the synchronous bore energy floor relative to non-standing-wave modes ($\E\notin e^{i\theta}\R^3$, including all $\psi\notin\{0,\pi\}$ traveling waves and complex modes in degenerate $\psi\in\{0,\pi\}$ eigenspaces).
+
+\item[\textup{(C)}] \textbf{Generalized 3D vector-Maxwell stress-tensor Rellich--Morawetz identity.} Assume $\mu\equiv\mu_0$, $\Omega$ is $C^{1,1}$ or a bounded convex Lipschitz domain (in Case P, $\partial\Omega_\infty$ is $C^{1,1}$ or $\Omega_\infty = D\times\R$ with $D\subset\R^2$ bounded convex Lipschitz), and $\E,\Hv\in H^1(\Omega\setminus\Gamma;\C^3)$ piecewise across a $C^{1,1}$ dielectric interface $\Gamma = \partial\Omega_d \Subset \Omega$ (outward normal $\nv_d$ from $\Omega_d$, permittivity jumping from $\varepsilon_{\mathrm{in}}$ inside $\Omega_d$ to $\varepsilon_{\mathrm{out}}$ outside, and Lipschitz smooth elsewhere---and $L$-periodic on $\widetilde{\Omega}\setminus\Gamma$ in Case P, so $\varepsilon|_{\Sigma_+}=\varepsilon|_{\Sigma_-}$). Define the time-averaged Maxwell stress tensor $T_{ij} := \tfrac{1}{2}\ReOp[\varepsilon(E_i\overline{E}_j - \tfrac{1}{2}|\E|^2\delta_{ij}) + \mu_0(H_i\overline{H}_j - \tfrac{1}{2}|\Hv|^2\delta_{ij})]$. Then for every vector multiplier $\Xv\in W^{1,\infty}(\Omega;\R^3)$ (assumed $L$-periodic in $z$ in Case P),
+\begin{align}\label{eq:rellich_general}
+\oint_{\partial\Omega_{\mathrm{wall}}} (\Xv\cdot\nv)\,\frac{\mu_0|\Hv_\tau|^2 - \varepsilon|E_n|^2}{4}\dd S
+&+ \oint_\Gamma (\Xv\cdot\nv_d)\,\frac{\varepsilon_{\mathrm{in}} - \varepsilon_{\mathrm{out}}}{4}\left(|\E_\tau|^2 + \frac{|D_n|^2}{\varepsilon_{\mathrm{in}}\varepsilon_{\mathrm{out}}}\right)\dd S \nonumber\\
+&- \frac{1}{4}\int_{\Omega\setminus\Gamma} (\Xv\cdot\nabla\varepsilon)|\E|^2\dd V
+= -\int_\Omega T_{ij}\,\partial_j X_i\dd V,
+\end{align}
+where $D_n = \varepsilon_{\mathrm{in}}E_{n,\mathrm{in}} = \varepsilon_{\mathrm{out}}E_{n,\mathrm{out}}$ is the continuous normal displacement on $\Gamma$. In homogeneous vacuum ($\nabla\varepsilon\equiv 0$, $\Gamma=\emptyset$), this gives the bounded-domain radial Maxwell Rellich identity of~\cite{Slater1946,LambertiZaccaron2021} (see also~\cite{Lasenby2020}) and its periodic cylindrical counterpart:
+\begin{align}
+\text{\textup{(Case C, $\Xv = \xv - \xv_0$):}}\quad & \oint_{\partial\Omega} \big((\xv-\xv_0)\cdot\nv\big)\big(\mu_0|\Hv_\tau|^2 - \varepsilon_0|E_n|^2\big)\dd S = 4U, \label{eq:rellich_radial}\\
+\text{\textup{(Case C/P, $\Xv_\perp = (x,y,0)$):}}\quad & \oint_{\partial\Omega_{\mathrm{wall}}} (\rv_\perp\cdot\nv)\big(\mu_0|\Hv_\tau|^2 - \varepsilon_0|E_n|^2\big)\dd S \nonumber\\
+&\qquad = 2\int_\Omega \big(\varepsilon_0|E_z|^2 + \mu_0|H_z|^2\big)\dd V, \label{eq:rellich_cyl}
+\end{align}
+where in Case P the periodic end-plane fluxes across $\Sigma_+$ and $\Sigma_-$ cancel identically in pairs.
+\end{enumerate}
+\end{lemma}
+
+\noindent The complete proofs of Master Lemma~\ref{lem:master} and Theorems~\ref{thm:accel}--\ref{thm:dielectric} are presented in Sections~\ref{sec:master}--\ref{sec:thm5}, followed by a comparison with 31 published benchmarks and by numerical tests, including full 3D staggered-Yee vector-Maxwell simulations, in Sections~\ref{sec:data}--\ref{sec:numerics}.
+
+
+\section{Proof of Master Lemma~\texorpdfstring{\ref{lem:master}}{1}}\label{sec:master}
+
+\begin{proof}[Proof of Master Lemma~\ref{lem:master}]
+\textbf{Part (A):} Define the closed, symmetric, nonnegative sesquilinear form $a(\uv,\vv) := \int_\Omega \mu^{-1}(\curl\uv)\cdot\overline{(\curl\vv)}\dd V$ on the form domain $H_0(\mathrm{curl};\Omega)$ (resp.\ $H_{0,\psi}(\mathrm{curl};\Omega_{\mathrm{cell}})$), whose associated self-adjoint operator $\mathcal{L}_E$ has domain $\mathcal{D}(\mathcal{L}_E) := \{\uv\in H_0(\mathrm{curl};\Omega) : \mu^{-1}\curl\uv\in H(\mathrm{curl};\Omega)\}$ (resp.\ $\{\uv\in H_{0,\psi}(\mathrm{curl};\Omega_{\mathrm{cell}}) : (\mu^{-1}\curl\uv)\,e^{-i\psi z/L}\in H(\mathrm{curl};\widetilde{\Omega})\}$). By the Weber--Costabel compactness theorem~\cite{Costabel1990,Monk2003} (Monk, Thm.~3.47 \& Cor.~3.51), the embedding $H_0(\mathrm{curl};\Omega)\cap H(\mathrm{div}^0_\varepsilon;\Omega)\hookrightarrow L^2(\Omega;\C^3)$ is compact on every bounded Lipschitz domain, and likewise $H_{0,\psi}(\mathrm{curl};\Omega_{\mathrm{cell}})\cap H_\psi(\mathrm{div}^0_\varepsilon;\Omega_{\mathrm{cell}})\hookrightarrow L^2(\Omega_{\mathrm{cell}};\C^3)$ is compact on the compact periodic quotient $\widetilde{\Omega}=\Omega_\infty/L\Z$ (passing to $\widetilde{\uv}=\uv e^{-i\psi z/L}$ with shifted derivative $\curl + i(\psi/L)\zhat\times$). A field $\uv$ lies in $\ker(\mathcal{L}_E)$ iff $a(\uv,\uv)=0$, i.e.\ $\curl\uv=\mathbf{0}$ in $\Omega$ with $\uv\in H_0(\mathrm{curl};\Omega)$ (resp.\ $H_{0,\psi}(\mathrm{curl};\Omega_{\mathrm{cell}})$). By the $L^2_\varepsilon$-orthogonal Helmholtz--Hodge decomposition~\cite{Amrouche1998,Monk2003} (Monk, Thm.~3.45; Amrouche et al., Prop.~3.7) applied on $\Omega$ (resp.\ $\widetilde{\Omega}$ using the periodic weak-divergence condition in $H_\psi(\mathrm{div}^0_\varepsilon;\Omega_{\mathrm{cell}})$, which enforces Bloch normal-flux matching across $\Sigma_\pm$), $\ker(\mathcal{L}_E) = \nabla H_0^1(\Omega)\oplus_\varepsilon\mathcal{H}_E(\Omega)$ in Case C and $\nabla H_{0,\psi}^1(\Omega_{\mathrm{cell}})\oplus_\varepsilon\mathcal{H}_{E,\psi}(\Omega_{\mathrm{cell}})$ in Case P. On $V_\perp = \ker(\mathcal{L}_E)^\perp$, $a(\cdot,\cdot)$ is coercive by the Friedrichs--Maxwell inequality, so $\mathcal{L}_E|_{V_\perp}^{-1}$ is compact, self-adjoint, and strictly positive, yielding the $L^2_\varepsilon$-orthonormal eigenbasis $\{\ev_n\}_{n=1}^\infty$ with $0<\omega_1^2\le\omega_2^2\le\cdots\to+\infty$.
+
+For any eigenmode $(\E,\Hv)$ at $\omega>0$, taking the $L^2$-inner product of $\curl\Hv = -i\omega\varepsilon\E$ with $\E$ and integrating by parts using $\nv\times\E=\mathbf{0}$ on $\partial\Omega_{\mathrm{wall}}$ (and cancelling periodic fluxes of $\E\times\overline{\Hv}$ across $\Sigma_\pm$ in Case P) gives
+\[
+-i\omega\int_\Omega \varepsilon|\E|^2\dd V = \int_\Omega (\curl\Hv)\cdot\overline{\E}\dd V = \int_\Omega \Hv\cdot\overline{(\curl\E)}\dd V = -i\omega\int_\Omega \mu|\Hv|^2\dd V.
+\]
+Dividing by $-4i\omega$ yields exact equipartition~\eqref{eq:equipartition}. If $\Hv_\tau = \mathbf{0}$ a.e.\ on $\partial\Omega_{\mathrm{wall}}$ alongside $\nv\times\E=\mathbf{0}$, extending $(\E,\Hv)$ by zero across a smooth patch of $\partial\Omega_{\mathrm{wall}}$ produces a weak solution of the homogeneous time-harmonic Maxwell system vanishing on a nonempty open exterior set; because $\varepsilon,\mu$ are piecewise-$C^{1,1}$ across finitely many disjoint $C^{1,1}$ interfaces throughout connected $\Omega$, strong unique continuation for Maxwell's equations~\cite{Okaji2002} together with Cauchy-data continuity of $(\E_\tau,\Hv_\tau)$ across interfaces propagates $(\E,\Hv)\equiv(\mathbf{0},\mathbf{0})$ across all of $\Omega$, contradicting $U>0$. Hence $\oint_{\partial\Omega_{\mathrm{wall}}}|\Hv_\tau|^2\dd S > 0$. Note also that on star-shaped vacuum cavities, homogeneous wall-liner cavities, or smooth graded cavities with $\alpha<2$ (Theorems~\ref{thm:rellich} and~\ref{thm:dielectric}), the Rellich identities~\eqref{eq:rellich_radial}, \eqref{eq:diel_rellich}, and~\eqref{eq:graded_ceiling} themselves directly force $\oint_{\partial\Omega}\mu_0|\Hv_\tau|^2\dd S > 0$ even without a $C^{1,1}$ boundary patch (and for $\E,\Hv\in H^1(\Omega\setminus\overline{\Omega}_d)$ on a Lipschitz domain, standard Gauss--Green zero-extension across $\partial\Omega$ applies directly without a smooth patch).
+
+\medskip
+\noindent\textbf{Part (B):} Inside the open vacuum cylinder $\mathcal{B}_a$, $(\E,\Hv)$ is real-analytic (interior elliptic regularity for $(\Delta+k^2)\E=\mathbf{0}$) and $L$-Floquet periodic with phase $\psi$. Expanding in the complete orthogonal Fourier basis $\{e^{i(m\phi+k_n z)}\}_{(m,n)\in\Z^2}$ on $\mathbb{T}^1\times(-L/2,L/2)$ yields Parseval's identities $U_{E,\mathrm{bore}}=\sum_{m,n} U_{E,\mathrm{bore}}^{(m,n)}$ and $U_{H,\mathrm{bore}}=\sum_{m,n} U_{H,\mathrm{bore}}^{(m,n)}$ with nonnegative terms. Since $\mathcal{B}_a\subset\Omega_{\mathrm{cell}}$ and $\varepsilon,\mu > 0$ outside $\mathcal{B}_a$, $U_E^{\mathrm{tot}} \ge U_{E,\mathrm{bore}}$ and $U_H^{\mathrm{tot}} \ge U_{H,\mathrm{bore}}$, so~\eqref{eq:equipartition} implies~\eqref{eq:bore_floor}. For any real standing-wave eigenmode ($\E\in e^{i\theta}\R^3$ for a global phase $\theta\in\R$, which forces $\psi\in\{0,\pi\}$ whenever $(\E,\Hv)|_{\Sigma_\pm}\not\equiv\mathbf{0}$---while if $(\E,\Hv)|_{\Sigma_\pm}\equiv\mathbf{0}$ then vanishing Cauchy data on $\Sigma_\pm\cap\mathcal{B}_a$ forces $(\E,\Hv)|_{\mathcal{B}_a}\equiv(\mathbf{0},\mathbf{0})$ by Holmgren uniqueness, making all bore harmonic energies zero---and $\Hv\in ie^{i\theta}\R^3$), dividing by $e^{i\theta}$ and taking complex conjugates gives $\widehat{\E}_{-m,n^*}(r) = \overline{\widehat{\E}_{m,n}(r)}$ and $\widehat{\Hv}_{-m,n^*}(r) = -\overline{\widehat{\Hv}_{m,n}(r)}$ where $k_{n^*} = -k_n$ ($n^* = -n$ for $\psi=0$, $n^* = -n-1$ for $\psi=\pi$). Whenever $k_n\neq 0$, $(m,n)\neq(-m,n^*)$ are distinct orthogonal harmonics carrying identical bore energies.
+
+\medskip
+\noindent\textbf{Part (C):} In $\Omega\setminus\Gamma$, $\E,\Hv\in H^1(\Omega\setminus\Gamma;\C^3)$ satisfy $\curl\E = i\omega\mu_0\Hv$, $\curl\Hv = -i\omega\varepsilon\E$, $\divg(\varepsilon\E)=0$, and $\divg\Hv=0$. Using $\partial_j(\varepsilon E_i\overline{E}_j) = \varepsilon\overline{E}_j\partial_j E_i$ and $\ReOp[\varepsilon\overline{E}_j\partial_j E_i - \tfrac{1}{2}\partial_i(\varepsilon|\E|^2)] = -\tfrac{1}{2}(\partial_i\varepsilon)|\E|^2 - \ReOp[\varepsilon(\overline{\E}\times(\curl\E))_i]$, we obtain
+\[
+\partial_j T_{ij} = -\frac{1}{4}(\partial_i\varepsilon)|\E|^2 - \frac{1}{2}\ReOp\!\Big[\varepsilon\big(\overline{\E}\times(i\omega\mu_0\Hv)\big)_i + \mu_0\big(\overline{\Hv}\times(-i\omega\varepsilon\E)\big)_i\Big] = -\frac{1}{4}(\partial_i\varepsilon)|\E|^2,
+\]
+because $\overline{\E}\times\Hv - \overline{\Hv}\times\E = 2\ReOp(\overline{\E}\times\Hv)$ is real and multiplying by $i\omega\varepsilon\mu_0$ gives zero real part. Applying the divergence theorem to $\partial_j(X_i T_{ij}) = T_{ij}\partial_j X_i - \tfrac{1}{4}(\Xv\cdot\nabla\varepsilon)|\E|^2$ separately on $\Omega_d$ and $\Omega\setminus\overline{\Omega}_d$ (justified by the assumed piecewise regularity $\E,\Hv\in H^1(\Omega\setminus\Gamma)$ and $\Xv\in W^{1,\infty}(\Omega)$) and summing gives
+\begin{align*}
+&\oint_{\partial\Omega_{\mathrm{wall}}} X_i T_{ij} n_j\dd S + \oint_\Gamma X_i\big(T_{ij}^{\mathrm{in}} - T_{ij}^{\mathrm{out}}\big) n_{d,j}\dd S + \left(\int_{\Sigma_+} - \int_{\Sigma_-}\right) X_i T_{iz}\dd A \\
+&\qquad = \int_\Omega T_{ij}\partial_j X_i\dd V - \frac{1}{4}\int_{\Omega\setminus\Gamma}(\Xv\cdot\nabla\varepsilon)|\E|^2\dd V.
+\end{align*}
+In Case P, $T_{iz}$ is $L$-periodic in $z$ (Bloch factors $e^{\pm i\psi}$ cancel) and $\Xv$ is $L$-periodic in $z$, so the $\Sigma_\pm$ integrals cancel identically. On $\partial\Omega_{\mathrm{wall}}$, $\E = E_n\nv$ and $\Hv = \Hv_\tau$ ($\Hv\cdot\nv = 0$), yielding $T_{ij}n_j = \tfrac{1}{4}(\varepsilon|E_n|^2 - \mu_0|\Hv_\tau|^2)n_i$. Across $\Gamma$, $\E_\tau$, $D_n = \varepsilon E_n$, and all components of $\Hv$ are continuous; decomposing $\E = \E_\tau + (D_n/\varepsilon)\nv_d$, the magnetic and tangential--normal electric terms cancel identically, leaving
+\[
+\big(T_{ij}^{\mathrm{in}} - T_{ij}^{\mathrm{out}}\big)n_{d,j} = \frac{1}{2}\left[\frac{|D_n|^2}{2\varepsilon} - \frac{\varepsilon}{2}|\E_\tau|^2\right]_{\mathrm{out}}^{\mathrm{in}} n_{d,i} = -\frac{\varepsilon_{\mathrm{in}} - \varepsilon_{\mathrm{out}}}{4}\left(|\E_\tau|^2 + \frac{|D_n|^2}{\varepsilon_{\mathrm{in}}\varepsilon_{\mathrm{out}}}\right) n_{d,i}.
+\]
+Negating the summed identity yields~\eqref{eq:rellich_general}. Finally, in homogeneous vacuum: for $\Xv = \xv - \xv_0$, $\partial_j X_i = \delta_{ij}$ gives $-T_{ij}\partial_j X_i = -\tr(T) = \tfrac{1}{4}(\varepsilon_0|\E|^2 + \mu_0|\Hv|^2)$, whose integral multiplied by $4$ is $4U$, proving~\eqref{eq:rellich_radial}; for $\Xv_\perp = (x,y,0)$, $\partial_j X_{\perp,i} = \mathrm{diag}(1,1,0)$ gives $-T_{ij}\partial_j X_{\perp,i} = -(T_{xx}+T_{yy}) = \tfrac{1}{2}(\varepsilon_0|E_z|^2 + \mu_0|H_z|^2)$, whose integral multiplied by $4$ gives~\eqref{eq:rellich_cyl}.
+\end{proof}
+
+\section{Theorem 1: Clear-Bore Accelerating \texorpdfstring{$R/Q$}{R/Q} Ceiling and \texorpdfstring{$2\times$}{2x} TW/SW Ceiling Ratio}\label{sec:thm1}
+
+\begin{theorem}[Capacitive-Bore Law, Clear-Bore $R/Q$ Ceiling, and $2\times$ TW/SW Ceiling Ratio]\label{thm:accel}
+Let $\Omega_{\mathrm{cell}}\subset\R^3$ be a transversely bounded $L$-periodic Lipschitz PEC cavity cell (Case P) enclosing a circular vacuum clear bore $\mathcal{B}_a = \{r < a,\, z\in(-L/2,L/2)\}$ of radius $a>0$, optionally loaded outside $\mathcal{B}_a$ with arbitrary passive lossless inhomogeneous media $\varepsilon(\xv)\ge\varepsilon_0$, $\mu(\xv)\ge\mu_0$. Let $(\E,\Hv)$ be any time-harmonic eigenmode at $\omega = ck > 0$ with Bloch phase $\psi\in(-\pi,\pi]$ and stored energy $U > 0$. For a particle of velocity $v = \beta c$ ($\beta\in(0,1]$, $\gamma=(1-\beta^2)^{-1/2}$, transverse decay wavenumber $\kappa = k/(\beta\gamma) \ge 0$, dimensionless bore parameter $x=\kappa a$) synchronized with Bloch harmonic $k_0 = k/\beta = (\psi+2\pi n_0)/L$, define
+\[
+V_{\mathrm{acc}} := \int_{-L/2}^{L/2} E_z(0,0,z)\,e^{-ik_0 z}\dd z, \qquad E_{\mathrm{acc}} := \frac{V_{\mathrm{acc}}}{L}, \qquad \left(\frac{R}{Q}\right)_{\mathrm{linac}} := \frac{|V_{\mathrm{acc}}|^2}{\omega U},
+\]
+and define the exact Lommel modified-Bessel bore-energy factors
+\begin{align}
+\Phi_E(x,\beta) &:= \big(I_0(x)^2 - I_1(x)^2\big) + \gamma^2\left(I_1(x)^2 - I_0(x)^2 + \frac{2}{x}I_0(x)I_1(x)\right), \label{eq:PhiE}\\
+\Phi_H(x,\beta) &:= \beta^2\gamma^2\left(I_1(x)^2 - I_0(x)^2 + \frac{2}{x}I_0(x)I_1(x)\right), \label{eq:PhiH}
+\end{align}
+extended continuously at fixed $ka>0$ along $\beta\to 1^-$ ($x=\kappa a\to 0^+$) by $\Phi_E(0,1) = 1 + \tfrac{1}{8}(ka)^2$ and $\Phi_H(0,1) = \tfrac{1}{8}(ka)^2$. Then:
+\begin{enumerate}
+\item \textbf{Synchronous TM capacitive-bore law:} For all $\beta\in(0,1]$ and $ka>0$,
+\begin{equation}\label{eq:capacitive_bore}
+\Phi_E(\kappa a,\beta) - \Phi_H(\kappa a,\beta) = \frac{2}{\kappa a}\,I_0(\kappa a)I_1(\kappa a) > 0 \qquad \Big(\xrightarrow{\beta\to 1} 1\Big).
+\end{equation}
+Whenever $E_{\mathrm{acc}}\neq 0$, the synchronous $m=0$ TM bore projection is strictly electric-dominant: $U_{E,\mathrm{bore}}^{(0,n_0,\mathrm{TM})} - U_{H,\mathrm{bore}}^{(0,n_0,\mathrm{TM})} = \tfrac{1}{4}\varepsilon_0\pi a^2 L |E_{\mathrm{acc}}|^2(\Phi_E - \Phi_H) > 0$ (whereas an orthogonal $m=0$ TE harmonic with on-axis amplitude $H_0 = \widehat{H}_{z,0}(0)$ swaps $\Phi_E\leftrightarrow\Phi_H$ by electromagnetic duality, yielding $U_{E,\mathrm{bore}}^{(0,n_0)} - U_{H,\mathrm{bore}}^{(0,n_0)} = \tfrac{1}{4}\pi a^2 L(\varepsilon_0|E_{\mathrm{acc}}|^2 - \mu_0|H_0|^2)(\Phi_E - \Phi_H)$). Consequently, whenever the full bore energy difference remains positive ($U_{E,\mathrm{bore}} > U_{H,\mathrm{bore}}$, after summing all synchronous, non-synchronous, TE, and $m\neq 0$ hybrid bore harmonics), equipartition forces the exterior $\Omega_{\mathrm{ext}} = \Omega_{\mathrm{cell}}\setminus\mathcal{B}_a$ to be \emph{strictly inductive} ($U_{H,\mathrm{ext}} - U_{E,\mathrm{ext}} = U_{E,\mathrm{bore}} - U_{H,\mathrm{bore}} > 0$).
+\item \textbf{Geometry-free $R/Q$ ceiling and exact $2\times$ TW/SW ceiling ratio:} Every eigenmode obeys
+\begin{equation}\label{eq:rq_ceiling}
+\left(\frac{R}{Q}\right)_{\mathrm{linac}} \le \sigma_{\mathrm{wave}}\,\frac{\eta_0 (kL)}{\pi (ka)^2\,\Phi_E(\kappa a,\beta)}, \qquad \frac{1}{L}\left(\frac{R}{Q}\right)_{\mathrm{linac}} \le \sigma_{\mathrm{wave}}\,\frac{\eta_0 k}{\pi (ka)^2\,\Phi_E(\kappa a,\beta)},
+\end{equation}
+where $\sigma_{\mathrm{wave}}=1$ for every real standing-wave eigenmode ($\E\in e^{i\theta}\R^3$ for some global phase $\theta\in\R$, which forces $\psi\in\{0,\pi\}$ whenever $(\E,\Hv)|_{\Sigma_\pm}\not\equiv\mathbf{0}$) and $\sigma_{\mathrm{wave}}=2$ for every other eigenmode (including all traveling waves $\psi\notin\{0,\pi\}$ and complex eigenmodes in degenerate $\psi\in\{0,\pi\}$ eigenspaces). At $\beta=1$,
+\begin{equation}\label{eq:rq_beta1}
+\left(\frac{R}{Q}\right)_{\mathrm{linac}} \le \sigma_{\mathrm{wave}}\,\frac{\eta_0 (kL)}{\pi (ka)^2\big(1 + (ka)^2/8\big)}.
+\end{equation}
+\item \textbf{Asymptotic sharpness vs.\ vacuum unique-continuation gap:} Equality in~\eqref{eq:rq_ceiling} is approached to $100\%$ by a thin high-permeability ($\mu_r\to\infty$, thickness $\delta\to 0$ with exact PEC tuning $\mu_r\delta = \lambda(\delta) = \lambda_0 + O(\delta)$) inductive jacket around $r=a$. Conversely, for every empty vacuum PEC cavity ($\varepsilon\equiv\varepsilon_0,\mu\equiv\mu_0$),~\eqref{eq:rq_ceiling} is \emph{strict} whenever $V_{\mathrm{acc}}\neq 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+1. \emph{Exact synchronous monopole bore field.} In Master Lemma~\ref{lem:master}(B), the synchronous monopole harmonic $(m=0,n=n_0)$ with $k_0=k/\beta$ splits orthogonally into $m=0$ TM and $m=0$ TE sectors. The TM part satisfies $(\partial_r^2 + r^{-1}\partial_r - \kappa^2)\widehat{E}_{z,0}=0$ in $r\in[0,a)$ with unique regular solution $\widehat{E}_{z,0}(r) = E_{\mathrm{acc}} I_0(\kappa r)$, since $\widehat{E}_{z,0}(0) = L^{-1}\int_{-L/2}^{L/2} E_z(0,0,z)e^{-ik_0 z}\dd z = E_{\mathrm{acc}}$. From $\divg\E=0$ and $\curl\Hv=-i\omega\varepsilon_0\E$ in the $m=0$ TM sector, using $\int_0^r t I_0(\kappa t)\dd t = (r/\kappa)I_1(\kappa r)$,
+\[
+\widehat{E}_{r,0}(r) = -i\frac{k_0}{\kappa}\,E_{\mathrm{acc}} I_1(\kappa r), \qquad \widehat{H}_{\phi,0}(r) = -i\frac{k}{\eta_0\kappa}\,E_{\mathrm{acc}} I_1(\kappa r).
+\]
+By electromagnetic duality, any $m=0$ TE component $(\widehat{H}_{z,0},\widehat{H}_{r,0},\widehat{E}_{\phi,0})$ with $\widehat{H}_{z,0}(r)=H_0 I_0(\kappa r)$ is pointwise orthogonal, swaps $\Phi_E\leftrightarrow\Phi_H$, and only adds nonnegative electric energy to the bound in part~(2).
+
+2. \emph{Lommel radial integration and capacitive-bore identity.} By standard Lommel integrals~\cite{Watson1944},
+\[
+\frac{2}{x^2}\int_0^x t\,I_0(t)^2\dd t = I_0(x)^2 - I_1(x)^2, \qquad \frac{2}{x^2}\int_0^x t\,I_1(t)^2\dd t = I_1(x)^2 - I_0(x)^2 + \frac{2}{x}I_0(x)I_1(x).
+\]
+Using $k_0/\kappa = \gamma$ and $k/\kappa = \beta\gamma$, the synchronous $m=0$ TM bore energies evaluate exactly to
+\[
+U_{E,\mathrm{bore}}^{(0,n_0,\mathrm{TM})} = \frac{\varepsilon_0 \pi a^2 L}{4}|E_{\mathrm{acc}}|^2\,\Phi_E(\kappa a,\beta), \qquad U_{H,\mathrm{bore}}^{(0,n_0,\mathrm{TM})} = \frac{\varepsilon_0 \pi a^2 L}{4}|E_{\mathrm{acc}}|^2\,\Phi_H(\kappa a,\beta).
+\]
+Since $\gamma^2 - \beta^2\gamma^2 = 1$, subtracting~\eqref{eq:PhiH} from~\eqref{eq:PhiE} cancels $I_0^2 - I_1^2$ identically and gives~\eqref{eq:capacitive_bore}. Expanding $I_0(x)=1+\tfrac{1}{4}x^2+O(x^4)$ and $I_1(x)=\tfrac{1}{2}x+\tfrac{1}{16}x^3+O(x^5)$ with $\beta^2\gamma^2 = (ka/x)^2$ yields $\Phi_H(0,1)=(ka)^2/8$ and $\Phi_E(0,1)=1+(ka)^2/8$. Adding the dual $m=0$ TE contribution gives the stated total $(0,n_0)$ difference.
+
+3. \emph{Equipartition bound and $2\times$ TW/SW ceiling ratio.} For any non-standing-wave eigenmode ($\E\notin e^{i\theta}\R^3$, $\sigma_{\mathrm{wave}}=2$), Master Lemma~\ref{lem:master}(B) retaining $(0,n_0,\mathrm{TM})$ yields $U = 2U_E^{\mathrm{tot}} \ge 2 U_{E,\mathrm{bore}}^{(0,n_0,\mathrm{TM})} = \tfrac{1}{2}\varepsilon_0\pi a^2 L |E_{\mathrm{acc}}|^2 \Phi_E$. For any real standing-wave eigenmode ($\E = e^{i\theta}\E_{\mathrm{pk}}$ with $\E_{\mathrm{pk}}\in\R^3$, $\psi\in\{0,\pi\}$, $\sigma_{\mathrm{wave}}=1$), maximizing $V_{\mathrm{acc}}(\varphi_0) = \int_{-L/2}^{L/2} E_{\mathrm{pk},z}(0,0,z)\cos(k_0 z+\varphi_0)\dd z$ over $\varphi_0$ gives $|V_{\mathrm{acc}}| = L|c_{n_0}| = L|c_{n_0^*}|$, where $c_{n_0^*} = \overline{c_{n_0}}$ is the distinct backward harmonic ($k_{n_0^*} = -k_0 \neq k_0$). Retaining \emph{both} orthogonal harmonics $(0,n_0,\mathrm{TM})$ and $(0,n_0^*,\mathrm{TM})$ in $U = \tfrac{1}{2}\int_{\Omega_{\mathrm{cell}}}\varepsilon(\xv)|\E_{\mathrm{pk}}|^2\dd V \ge \tfrac{1}{2}\varepsilon_0\int_{\mathcal{B}_a}|\E_{\mathrm{pk}}|^2\dd V$ doubles the bore electric energy floor to $U \ge \varepsilon_0 \pi a^2 L |E_{\mathrm{acc}}|^2 \Phi_E$. Multiplying $U \ge \sigma_{\mathrm{wave}}^{-1}\varepsilon_0 \pi a^2 L |E_{\mathrm{acc}}|^2 \Phi_E$ by $\omega = ck$ and using $\varepsilon_0 c = \eta_0^{-1}$ and $|V_{\mathrm{acc}}| = L|E_{\mathrm{acc}}|$ yields~\eqref{eq:rq_ceiling}.
+
+4. \emph{Exact finite-$\delta$ sharpness vs.\ vacuum unique-continuation gap.} Consider an annular jacket $r\in[a,a+\delta]$ with $\varepsilon=\varepsilon_0$, $\mu=\mu_r\mu_0$, and PEC wall at $r=a+\delta$. Setting $\lambda:=\mu_r\delta>0$, $t:=(r-a)/\delta\in[0,1]$, $f(t):=E_z(a+\delta t)$, and $h(t):=i\eta_0 H_\phi(a+\delta t)$ in the exact $m=0$ TM Maxwell system (with $E_r = -i h/\beta$) yields
+\[
+f_t = -k\left(\lambda - \frac{\delta}{\beta^2}\right)h, \qquad h_t = \delta\left(k f - \frac{h}{a+\delta t}\right), \qquad \big(f(0),h(0)\big) = \left(I_0(\kappa a),\,\frac{k}{\kappa}I_1(\kappa a)\right)
+\]
+(with $\beta\to 1$ limit $(1,ka/2)$), matching $E_z(a)$ and $H_\phi(a)$ continuously across $r=a$. At $\delta=0$, $h(t)\equiv h(0)$ and $F(\lambda,0) := f(1;\lambda,0) = f(0) - k\lambda h(0)$ vanishes uniquely at $\lambda_0 = \tfrac{\kappa}{k^2}\tfrac{I_0(\kappa a)}{I_1(\kappa a)}$ ($\to\tfrac{2}{k^2 a}$ at $\beta=1$) with $\partial_\lambda F(\lambda_0,0) = -k h(0)\neq 0$. By the implicit function theorem, there exists a smooth curve $\lambda(\delta) = \lambda_0 + O(\delta)$ for $\delta\in(0,\delta_0)$ satisfying the exact PEC condition $f(1;\lambda(\delta),\delta)=0$ at finite $\delta>0$, with $|f|,|h|,|E_r| = O(1)$ uniformly on $[0,1]$. Hence $U_{E,\mathrm{ext}} = O(\delta)\to 0$ and $U = 2(U_{E,\mathrm{bore}}+U_{E,\mathrm{ext}})\to 2U_{E,\mathrm{bore}}$ ($100\%$ saturation for TW, and for SW via real superposition $\cos(k_0 z)$ of the degenerate $\pm k_0$ jacket modes for any compatible cell length $k_0 L \in \pi\Z$, i.e.\ $\psi\in\{0,\pi\}$, since the radial ODE depends only on $k_0^2$). Conversely, in an empty vacuum PEC cavity, saturation requires $U_{E,\mathrm{ext}}=0$, so $\E\equiv\mathbf{0}$ on the open exterior $\Omega_{\mathrm{ext}}$ (or PEC directly at $r=a$ forcing $E_{\mathrm{acc}}I_0(\kappa a)=0$); by unique continuation~\cite{Okaji2002}, $\E\equiv\mathbf{0}$ in $\mathcal{B}_a$ and $V_{\mathrm{acc}}=0$.
+\end{proof}
+
+\begin{corollary}[Finite Single Cavity with Infinite Below-Cutoff Beam Pipes]\label{cor:finite_pipe}
+Let $\Omega \subset \R^3$ be an open connected Lipschitz empty vacuum ($\varepsilon\equiv\varepsilon_0,\mu\equiv\mu_0$) PEC cavity enclosing the infinite circular beam pipe $\mathcal{B}_{a,\infty} := \{r < a,\, z\in\R\} \subset \Omega$ and satisfying $\Omega \setminus \{|z|\le L/2\} = \{r < a,\, |z| > L/2\}$ (a bounded body inside $|z|\le L/2$ joined across the open iris cylinder $\{r=a,\,|z|<L/2\}$ to $\mathcal{B}_{a,\infty}$), and let $(\E,\Hv)$ be a finite-energy trapped eigenmode ($U<\infty$, $\E\in H_0(\mathrm{curl};\Omega)$) operating below the $m=0$ TM pipe cutoff $ka < j_{01}\approx 2.4048$ (note that $ka < j'_{11}\approx 1.8412$ lies below all circular waveguide cutoffs including $\mathrm{TE}_{11}$, whereas only $U<\infty$ and $ka<j_{01}$ are needed for the $m=0$ TM projection). For $|k_z|>k$, set $\beta(k_z) := k/|k_z| \in (0,1)$, $\gamma(k_z) := (1-\beta(k_z)^2)^{-1/2}$, $\kappa(k_z) := \sqrt{k_z^2-k^2} > 0$, and $W_E(k_z;a) := \pi a^2 \Phi_E(\kappa(k_z)a,\beta(k_z)) / I_0(\kappa(k_z)a)^2 > 0$, extended continuously across the light line $|k_z|=k$ by $W_E(\pm k;a) = \pi a^2(1+(ka)^2/8)$ and analytically continued to $|k_z|<k$ via $\kappa(k_z) = i k_\perp$ ($k_\perp = \sqrt{k^2-k_z^2}$, $I_\nu(i k_\perp a)=i^\nu J_\nu(k_\perp a)$, pole-free since $ka<j_{01}$, with $k_z=0$ limit $W_E(0;a) = \pi a^2(J_0(ka)^2+J_1(ka)^2)/J_0(ka)^2$). For any target velocity $\beta\in(0,1]$, set $k_0 := k/\beta$, $\kappa_0 := k/(\beta\gamma)$, and $V_{\mathrm{acc}} := \int_{-\infty}^{\infty} E_z(0,0,z)\,e^{-ik_0 z}\dd z$, and for any ramp width $\delta>0$ let $\widehat{\chi}_\delta(\xi) := (L+\delta)\sinc\!\big(\tfrac{(L+\delta)\xi}{2}\big)\sinc\!\big(\tfrac{\delta\xi}{2}\big)$ (with unnormalized $\sinc(u):=(\sin u)/u$) be the Fourier transform of the continuous trapezoidal window equal to $1$ on $[-L/2,L/2]$ and $0$ outside $[-L/2-\delta,L/2+\delta]$. Then
+\begin{equation}\label{eq:finite_pipe}
+\left(\frac{R}{Q}\right)_{\mathrm{linac}} \le \inf_{\delta > 0} \frac{2}{\omega\varepsilon_0\,I_0(\kappa_0 a)^2}\int_{-\infty}^{\infty} \frac{|\widehat{\chi}_\delta(k_z - k_0)|^2}{W_E(k_z; a)}\,\frac{\dd k_z}{2\pi} < \infty.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+First, because $(\E,\Hv)$ is a finite-energy trapped mode ($U<\infty$, so $\E,\Hv\in L^2(\Omega)$ with vanishing propagating pipe modes and exponential cutoff decay for $|z|>L/2$), integrating $\divg(\E\times\overline{\Hv}) = \overline{\Hv}\cdot(\curl\E) - \E\cdot(\curl\overline{\Hv}) = i\omega(\mu_0|\Hv|^2 - \varepsilon_0|\E|^2)$ over $\Omega\cap\{|z|<Z\}$ with $\nv\times\E=\mathbf{0}$ on $\partial\Omega$ and letting $Z\to\infty$ establishes global electric--magnetic equipartition $U = \tfrac{1}{2}\varepsilon_0\int_\Omega|\E|^2\dd V = \tfrac{1}{2}\mu_0\int_\Omega|\Hv|^2\dd V$. Because $U<\infty$ and $ka<j_{01}$, the $m=0$ TM projection lies in $L^2(\mathcal{B}_{a,\infty})$, decays exponentially for $|z|>L/2$, and has bore-cylinder tangential trace $E_z^{(m=0)}(a,\cdot)\in H^{-1/2}(\R)$ supported in $[-L/2,L/2]$ (as reflected by $W_E(k_z;a)\sim 2\pi a/|k_z|$ as $|k_z|\to\infty$); since the continuous trapezoid $\chi_\delta\in W^{1,\infty}(\R)\cap H^1(\R)$ ($\delta>0$) equals $1$ on $[-L/2,L/2]$, for every $\varphi\in C_c^\infty(\R)$ the product $(1-\chi_\delta)\varphi$ vanishes on $[-L/2,L/2]$ and lies in $H_0^1(\R\setminus[-L/2,L/2])$ (approximable by smooth functions supported off $[-L/2,L/2]$), so pairing against $E_z^{(m=0)}(a,\cdot)$ vanishes and yields the distributional identity $E_z^{(m=0)}(a,z) = E_z^{(m=0)}(a,z)\chi_\delta(z)$ even across sharp iris corners. Taking the $z$-Fourier transform on the $m=0$ TM sector gives $\widehat{E}_z(r,k_z) = \widehat{E}_z(a,k_z) I_0(\kappa(k_z)r)/I_0(\kappa(k_z)a)$ (with $J_0(k_\perp a)>0$ for $|k_z|<k$ since $k_\perp\le k<j_{01}/a$). By Plancherel in $z$ and $m=0$ TM orthogonality, $U = \tfrac{1}{2}\varepsilon_0\int_\Omega|\E|^2\dd V \ge \tfrac{1}{2}\varepsilon_0\int_{-\infty}^\infty W_E(k_z;a)|\widehat{E}_z(a,k_z)|^2\frac{\dd k_z}{2\pi}$, with $W_E(k_z;a) \sim 2\pi a/|k_z|$ as $|k_z|\to\infty$. Meanwhile $V_{\mathrm{acc}} = \widehat{E}_z(0,k_0) = I_0(\kappa_0 a)^{-1}\int_{-\infty}^\infty \widehat{E}_z(a,k_z)\widehat{\chi}_\delta(k_0-k_z)\frac{\dd k_z}{2\pi}$. Applying Cauchy--Schwarz with weight $W_E(k_z;a)$ gives a convergent integral ($|\widehat{\chi}_\delta|^2/W_E = O(|k_z|^{-3})\in L^1(\R)$) and proves~\eqref{eq:finite_pipe}. Finally, for a real standing-wave trapped mode, dividing out any constant global phase makes $E_z(a,z)\in\R$ (so $\widehat{E}_z(a,-k_z)=\overline{\widehat{E}_z(a,k_z)}$ while $W_E(-k_z;a)=W_E(k_z;a)$). Choosing $\varphi_0\in\R$ with $e^{-i\varphi_0}V_{\mathrm{acc}}=|V_{\mathrm{acc}}|$ and symmetrizing the Cauchy--Schwarz kernel to $\tfrac{1}{2}(e^{-i\varphi_0}\widehat{\chi}_\delta(k_0-k_z)+e^{i\varphi_0}\widehat{\chi}_\delta(k_0+k_z))$ replaces the integral $I_{\mathrm{diag}}$ in~\eqref{eq:finite_pipe} by $\tfrac{1}{2}(I_{\mathrm{diag}}+\ReOp(e^{-2i\varphi_0}I_{\mathrm{cross}})) \le \tfrac{1}{2}(I_{\mathrm{diag}}+|I_{\mathrm{cross}}|)$, where $I_{\mathrm{cross}} := \int_{-\infty}^\infty \widehat{\chi}_\delta(k_0-k_z)\widehat{\chi}_\delta(k_0+k_z)W_E(k_z;a)^{-1}\frac{\dd k_z}{2\pi}$ vanishes relative to $I_{\mathrm{diag}}$ as $k_0 L\to\infty$ at fixed $(a,\delta)$, yielding an asymptotic factor-of-$2$ standing-wave tightening analogous to $\sigma_{\mathrm{wave}}\in\{1,2\}$ in Theorem~\ref{thm:accel}.
+\end{proof}
+
+\section{Theorem 2: Hybrid \texorpdfstring{$\mathrm{HEM}_{11}$}{HEM11} Dipole Deflecting Law and \texorpdfstring{$4\times$}{4x} Pure-E/B Penalty}\label{sec:thm2}
+
+\begin{theorem}[Relativistic Dipole Deflecting $R_\perp/Q$ Ceiling, In-Phase Cusp \& $4\times$ Pure-E/B Ceiling Ratio]\label{thm:crab}
+Under the periodic cavity hypotheses of Master Lemma~\ref{lem:master} (Case P, transversely bounded cell enclosing vacuum bore $\mathcal{B}_a$, passive lossless exterior $\varepsilon\ge\varepsilon_0$, $\mu\ge\mu_0$), consider a relativistic ($\beta=1$, $k_0=k$) particle traversing $r=0$ through an eigenmode $(\E,\Hv)$ synchronized at $k_0=k=(\psi+2\pi n_0)/L$ whose synchronous on-axis dipole kick is linearly polarized along $\xhat$ (in particular, every reflection-parity-adapted dipole eigenmode in a symmetry-plane deflecting cavity, whereas complex superpositions within a degenerate dipole eigenspace can be elliptically or circularly polarized; orthogonal $\yhat$-polarizing $m=\pm 1$ fields contribute zero $\xhat$-deflection and only add nonnegative energies to $U_{E,\mathrm{bore}}$ and $U_{H,\mathrm{bore}}$ separately before taking $\max$). Define the transverse deflecting voltage and linac transverse shunt impedance (by Panofsky--Wenzel~\cite{Panofsky1956})
+\begin{align*}
+V_\perp &:= \int_{-L/2}^{L/2}\big(E_x(0,0,z) - c B_y(0,0,z)\big)\,e^{-ikz}\dd z = \frac{1}{ik}\int_{-L/2}^{L/2}\partial_x E_z(0,0,z)\,e^{-ikz}\dd z, \\
+E_\perp &:= \frac{V_\perp}{L}, \qquad \left(\frac{R_\perp}{Q}\right)_{\mathrm{linac}} := \frac{|V_\perp|^2}{\omega U}.
+\end{align*}
+Let $u := \widehat{E}_{x,n_0}(0)$ and $v := \eta_0 \widehat{H}_{y,n_0}(0)$ denote the synchronous on-axis transverse electric and magnetic dipole amplitudes (so $E_\perp = u - v$), let $s := u + v$ be the \emph{TE/TM hybridization imbalance} ($s=0$ is exact $50/50$ electric--magnetic kick; $s=+E_\perp$ is pure-electric on-axis deflection $B_y(0)=0$; $s=-E_\perp$ is pure-magnetic on-axis deflection $E_x(0)=0$), and let $U_{E,\mathrm{bore}}^{(1,n_0)}, U_{H,\mathrm{bore}}^{(1,n_0)}$ denote the bore energies of the combined real azimuthal $|m|=1$ ($m=\pm 1$, $\cos\phi/\sin\phi$) $\xhat$-polarized synchronous dipole projection. Then:
+\begin{enumerate}
+\item \textbf{Exact hybrid $\mathrm{HEM}_{11}$ bore-energy decomposition:} For every $ka>0$ and $(E_\perp,s)\in\C^2$,
+\begin{align}
+\frac{U_{E,\mathrm{bore}}^{(1,n_0)}}{\frac{1}{4}\varepsilon_0 \pi a^2 L} &= |E_\perp|^2\,\frac{(ka)^4 + 12(ka)^2 + 12}{48} + \frac{1}{2}\ReOp(\overline{E}_\perp s) + \frac{1}{4}|s|^2, \label{eq:crab_UE}\\
+\frac{U_{H,\mathrm{bore}}^{(1,n_0)}}{\frac{1}{4}\varepsilon_0 \pi a^2 L} &= |E_\perp|^2\,\frac{(ka)^4 + 12(ka)^2 + 12}{48} - \frac{1}{2}\ReOp(\overline{E}_\perp s) + \frac{1}{4}|s|^2, \label{eq:crab_UH}
+\end{align}
+with exact bore imbalance $U_{E,\mathrm{bore}}^{(1,n_0)} - U_{H,\mathrm{bore}}^{(1,n_0)} = \tfrac{1}{4}\varepsilon_0\pi a^2 L\,\ReOp(\overline{E}_\perp s)$. Thus this synchronous dipole projection is strictly capacitive for $\ReOp(\overline{E}_\perp s)>0$, strictly inductive for $\ReOp(\overline{E}_\perp s)<0$, and self-resonant on the quadrature locus $\ReOp(\overline{E}_\perp s)=0$, while the equipartition floor $\max(U_{E,\mathrm{bore}}^{(1,n_0)}, U_{H,\mathrm{bore}}^{(1,n_0)})$ attains its unique global minimum at $s=0$.
+\item \textbf{In-phase cusp law and universal $R_\perp/Q$ ceiling:} Equipartition yields
+\begin{equation}\label{eq:crab_cusp}
+\omega U \ge \frac{1}{\sigma_{\mathrm{wave}}}\,\frac{\pi(ka)^2}{\eta_0(kL)}\left[\frac{(ka)^4 + 12(ka)^2 + 12}{48}|V_\perp|^2 + \frac{L^2}{2}\big|\ReOp(\overline{E}_\perp s)\big| + \frac{L^2}{4}|s|^2\right],
+\end{equation}
+exhibiting a non-smooth V-shaped cusp $\tfrac{1}{2}|\ReOp(\overline{E}_\perp s)|$ along the in-phase imbalance direction (and smooth quadratic growth $\tfrac{1}{4}|s|^2$ along the quadrature direction $\ReOp(\overline{E}_\perp s)=0$; at $E_\perp=0$ only the cusp vanishes while the quadratic $\tfrac{1}{4}|s|^2$ penalty remains) at the unique minimum $s=0$, and implying the universal ceiling
+\begin{equation}\label{eq:crab_ceiling}
+\left(\frac{R_\perp}{Q}\right)_{\mathrm{linac}} \le \sigma_{\mathrm{wave}}\,\frac{48\,\eta_0(kL)}{\pi(ka)^2\big((ka)^4 + 12(ka)^2 + 12\big)},
+\end{equation}
+where $\sigma_{\mathrm{wave}}=1$ for real standing-wave modes ($\E\in e^{i\theta}\R^3$) and $\sigma_{\mathrm{wave}}=2$ for all other eigenmodes.
+\item \textbf{Limiting $4\times$ subwavelength pure-electric / pure-magnetic ceiling ratio:} Any purely electric ($v=0$, $s=+E_\perp$) or purely magnetic ($u=0$, $s=-E_\perp$) on-axis deflector satisfies the tighter ceiling
+\begin{equation}\label{eq:crab_pureEB}
+\left(\frac{R_\perp}{Q}\right)_{\mathrm{linac}}^{\mathrm{pure\text{-}E/B}} \le \sigma_{\mathrm{wave}}\,\frac{48\,\eta_0(kL)}{\pi(ka)^2\big((ka)^4 + 12(ka)^2 + 48\big)},
+\end{equation}
+whose ratio to the hybrid ceiling~\eqref{eq:crab_ceiling} is $\frac{(ka)^4+12(ka)^2+12}{(ka)^4+12(ka)^2+48}\xrightarrow{ka\to 0} \tfrac{1}{4}$ (a factor of $3.67\times$ at $ka=0.352$ and $4\times$ in the subwavelength limit $ka\to 0$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+1. \emph{Complete regular $m=1$, $\beta=1$ bore field.} On the synchronous $k_z=k$ harmonic inside $\mathcal{B}_a$, $(\Delta + k^2)\mathbf{F} = \Delta_\perp \mathbf{F} = \mathbf{0}$. In the $m=1$ azimuthal sector orthogonal to all $m\neq\pm 1$ harmonics, $(E_z,E_r,H_\phi)\propto\cos\phi$ and $(H_z,E_\phi,H_r)\propto\sin\phi$ (the orthogonal $\yhat$-deflecting $m=1$ polarization contributes zero $\xhat$-deflection and only adds nonnegative bore energy), the radial harmonic equation $f_z'' + r^{-1}f_z' - r^{-2}f_z = 0$ forces $E_z = c_{Ez}r\cos\phi\,e^{ikz}$ and $\eta_0 H_z = c_{Hz}r\sin\phi\,e^{ikz}$. Solving the exact Maxwell curl and divergence equations with $\partial_z = ik$ uniquely fixes all six components in terms of $(u,v) = (E_x(0),\eta_0 H_y(0))$:
+\begin{align*}
+E_z &= ik(u-v)r\cos\phi\,e^{ikz}, & \eta_0 H_z &= -ik(u-v)r\sin\phi\,e^{ikz},\\
+E_r &= \Big(u + \tfrac{1}{4}k^2(u-v)r^2\Big)\cos\phi\,e^{ikz}, & E_\phi &= \Big(-u + \tfrac{1}{4}k^2(u-v)r^2\Big)\sin\phi\,e^{ikz},\\
+\eta_0 H_r &= \Big(v - \tfrac{1}{4}k^2(u-v)r^2\Big)\sin\phi\,e^{ikz}, & \eta_0 H_\phi &= \Big(v + \tfrac{1}{4}k^2(u-v)r^2\Big)\cos\phi\,e^{ikz}.
+\end{align*}
+Direct evaluation confirms $\partial_x E_z|_{r=0} = ik(u-v)e^{ikz} = ik E_\perp e^{ikz}$ (Panofsky--Wenzel identity).
+
+2. \emph{Exact bore integration.} Writing $u=\tfrac{1}{2}(E_\perp+s)$ and $v=\tfrac{1}{2}(s-E_\perp)$ and integrating over $\phi\in[0,2\pi)$, the cross-terms $\pm\tfrac{1}{2}k^2 r^2\ReOp(\overline{u}E_\perp)$ in $|E_r|^2$ and $|E_\phi|^2$ cancel identically:
+\[
+\int_0^{2\pi} |\E|^2\dd\phi = 2\pi\left(|u|^2 + \frac{k^4 r^4}{16}|E_\perp|^2\right) + \pi k^2 r^2|E_\perp|^2.
+\]
+Integrating against $r\dd r$ on $[0,a]$ gives $\frac{1}{\pi a^2}\int_{\mathcal{B}_a^{(1)}}|\E|^2\dd A = |u|^2 + \big(\tfrac{1}{4}(ka)^2 + \tfrac{1}{48}(ka)^4\big)|E_\perp|^2$. Expanding $|u|^2 = \tfrac{1}{4}|E_\perp|^2 + \tfrac{1}{2}\ReOp(\overline{E}_\perp s) + \tfrac{1}{4}|s|^2$ yields~\eqref{eq:crab_UE}; replacing $u\mapsto v$ flips the sign of $\ReOp(\overline{E}_\perp s)$ and yields~\eqref{eq:crab_UH}.
+
+3. \emph{Cusp minimization and $4\times$ penalty.} Taking the maximum of~\eqref{eq:crab_UE} and~\eqref{eq:crab_UH} gives $\max = \tfrac{(ka)^4+12(ka)^2+12}{48}|E_\perp|^2 + \tfrac{1}{2}|\ReOp(\overline{E}_\perp s)| + \tfrac{1}{4}|s|^2$, uniquely minimized at $s=0$ with a V-shaped cusp. Applying Master Lemma~\ref{lem:master}(B) with $\sigma_{\mathrm{wave}}=2$ (TW) and $\sigma_{\mathrm{wave}}=1$ (SW, doubling the bore energy via conjugation pairing $+k\leftrightarrow -k$ exactly as in Theorem~\ref{thm:accel}) yields~\eqref{eq:crab_cusp}--\eqref{eq:crab_ceiling}. Setting $v=0$ ($s=+E_\perp$) or $u=0$ ($s=-E_\perp$) adds $\tfrac{1}{2}+\tfrac{1}{4} = \tfrac{36}{48}$ to $\tfrac{12}{48}$, replacing $12\mapsto 48$ and proving~\eqref{eq:crab_pureEB}.
+\end{proof}
+
+\begin{remark}[Arbitrary-$\beta < 1$ Dipole Extension]\label{rem:crab_beta}
+For $\beta\in(0,1)$ ($\kappa = k/(\beta\gamma)>0$), the synchronous velocity-weighted Lorentz kick is $E_\perp := u - \beta v = L^{-1}\int_{-L/2}^{L/2}\big(E_x(0,0,z) - \beta c B_y(0,0,z)\big)e^{-ik_0 z}\dd z$ (reducing to $u-v$ at $\beta=1$), and the general regular $m=1$ bore field has $E_z = A I_1(\kappa r)\cos\phi\,e^{ik_0 z}$ and $\eta_0 H_z = B I_1(\kappa r)\sin\phi\,e^{ik_0 z}$. Since $I_1(\kappa r)=\tfrac{1}{2}\kappa r + O(r^3)$, on-axis evaluation gives $u = E_x(0) = -\tfrac{i\gamma}{2}(A+\beta B)$ and $v = \eta_0 H_y(0) = -\tfrac{i\gamma}{2}(\beta A+B)$, so $E_\perp = u - \beta v = -\tfrac{i}{2\gamma}A$ fixes $A = \tfrac{2ik_0}{\kappa}E_\perp = 2i\gamma E_\perp$ independent of $B$ (matching Panofsky--Wenzel and recovering $A I_1(\kappa r)\sim ikE_\perp r$ as $\beta\to 1$), leaving $B\in\C$ free. When $E_\perp = 0$ ($A=0$), $B=0$ uniquely minimizes both bore energies; for $E_\perp\neq 0$, writing $B = (\tau + i\sigma)A$ ($\tau,\sigma\in\R$, i.e.\ aligning the real parameter $\tau$ along $A = 2i\gamma E_\perp$, equivalently along $iE_\perp$, rather than along $E_\perp$), every transverse field component is a real linear combination of $A$ and $B$ up to a common factor $i$, so the orthogonal component $\sigma$ enters strictly quadratically and positively in both $U_{E,\mathrm{bore}}^{(1,n_0)}$ and $U_{H,\mathrm{bore}}^{(1,n_0)}$. The minimax over $B\in\C$ therefore occurs at $\sigma=0$, where $U_{E,\mathrm{bore}}^{(1,n_0)}(\tau A) \propto |A|^2(c_0 + 2c_1\tau + c_2\tau^2)$ and $U_{H,\mathrm{bore}}^{(1,n_0)}(\tau A) \propto |A|^2(c_2 + 2c_1\tau + c_0\tau^2)$ with radial integrals $0 < c_2 < c_0$ and $0 < c_1 < c_0$ (since $k_0 > k$). Its unique global minimum over $\tau\in\R$ is $\tau_{\mathrm{opt}} = \max(-1, -c_1/c_2) \in [-1,0)$. As $\beta\to 1^-$ at fixed $ka$, $c_1 - c_2 > 0$ for all $\beta$ sufficiently close to $1$, so $\tau_{\mathrm{opt}} = -1$ ($B = -A = -2i\gamma E_\perp$, giving $E_x(0) = -\eta_0 H_y(0) = E_\perp/(1+\beta) \to E_\perp/2$ and exact $U_E = U_H$), and the normalized bore-energy minimum $|A|^2(c_0 - 2c_1 + c_2)$ converges smoothly to $|E_\perp|^2\tfrac{(ka)^4 + 12(ka)^2 + 12}{48}$, continuously recovering~\eqref{eq:crab_ceiling}.
+\end{remark}
+
+\section{Theorem 3: 3D Periodic and Closed Rellich Boundary-Stress Laws}\label{sec:thm3}
+
+\begin{theorem}[Quantum $G$--$p_{\mathrm{surf}}$ Frontier, Axion $C\cdot G$ Ceiling, Corrugation-Immune $G\cdot(R/Q)$ Ceiling \& Radially Star-Shaped Wall-$B_{\mathrm{pk}}$ Floor]\label{thm:rellich}
+Let $\Omega\subset\R^3$ be an empty vacuum ($\varepsilon\equiv\varepsilon_0,\mu\equiv\mu_0$) PEC cavity of class $C^{1,1}$ or a bounded convex Lipschitz domain (in Case P, $\partial\Omega_\infty$ is $C^{1,1}$ or $\Omega_\infty = D\times\R$ with $D\subset\R^2$ bounded convex Lipschitz, so every eigenmode at $\omega=ck>0$ obeys $\E,\Hv\in H^1(\Omega;\C^3)$~\cite{Amrouche1998,CostabelDauge2000}) with well-defined $G = \omega\mu_0\int_\Omega|\Hv|^2\dd V / \oint_{\partial\Omega_{\mathrm{wall}}}|\Hv_\tau|^2\dd S \in (0,\infty)$.
+\begin{enumerate}
+\item[\textup{(a)}] \textbf{Superconducting quantum-cavity $G$--$p_{\mathrm{surf}}$ surface-stress frontier (Case C):} Suppose $\Omega$ is strictly star-shaped about $\xv_0\in\R^3$ with support bounds $0 < h_{\min} \le (\xv-\xv_0)\cdot\nv \le h_{\max} \le R_{\mathrm{out}} := \max_{\partial\Omega}|\xv-\xv_0|$ on $\partial\Omega$. For any oxide thickness $t_{\mathrm{ox}}>0$ and permittivity $\varepsilon_r^{\mathrm{ox}}>0$, define the surface-oxide dielectric participation ratio~\cite{Wang2015} $p_{\mathrm{surf}} := \frac{t_{\mathrm{ox}}}{\varepsilon_r^{\mathrm{ox}}}\frac{\oint_{\partial\Omega}|E_n|^2\dd S}{\int_\Omega|\E|^2\dd V} \ge 0$. Then every eigenmode satisfies
+\begin{equation}\label{eq:quantum_tradeoff}
+\frac{\eta_0 k h_{\max}}{2 G} - \frac{h_{\min}\,\varepsilon_r^{\mathrm{ox}}}{2 t_{\mathrm{ox}}}\,p_{\mathrm{surf}} \ge 1, \qquad\text{equivalently}\qquad G \le \frac{\frac{1}{2}\eta_0 k h_{\max}}{1 + \frac{h_{\min}\,\varepsilon_r^{\mathrm{ox}}}{2 t_{\mathrm{ox}}}\,p_{\mathrm{surf}}} \le \frac{1}{2}\eta_0 k R_{\mathrm{out}}.
+\end{equation}
+Equality holds \emph{identically for every eigenmode (both TE and TM) of a sphere of radius $R$} ($h_{\min}=h_{\max}=R$), with $G = \tfrac{1}{2}\eta_0 k R$ attained on every spherical $\mathrm{TE}_{mnl}$ mode ($p_{\mathrm{surf}}=0$).
+
+\item[\textup{(b)}] \textbf{Universal axion-haloscope $C\cdot G$ ceiling (Case C or P):} For uniform static field $\Bv_0 = B_0\zhat$ and Sikivie form factor $C := |\int_\Omega E_z\dd V|^2 / (V\int_\Omega|\E|^2\dd V) \in [0,1]$, suppose $\Omega$ is \emph{radially star-shaped} about a $\zhat$-parallel axis: $0 \le \rv_\perp\cdot\nv \le h_{\perp,\max} \le R_{\max} := \max_{\partial\Omega_{\mathrm{wall}}} r_\perp$ a.e.\ on $\partial\Omega_{\mathrm{wall}}$. Then every eigenmode satisfies
+\begin{equation}\label{eq:axion_cg}
+C \cdot G \le \frac{1}{2}\eta_0 k h_{\perp,\max} \le \frac{1}{2}\eta_0 k R_{\max}.
+\end{equation}
+In the infinite-length limit (or $z$-periodic geometry without metallic endcaps; finite metallic endcaps add nonnegative $\oint|\Hv_\tau|^2\dd S$ and reduce the ratio), a circular cylinder ($\mathrm{TM}_{010}$) achieves $4/j_{01}^2 \approx 69.17\%$ of $\tfrac{1}{2}\eta_0 k R$, and a square cylinder ($\mathrm{TM}_{110}$) achieves $64/\pi^4 \approx 65.70\%$ of $\tfrac{1}{2}\eta_0 k h_{\perp,\max}$. In the 1D $y,z$-periodic parallel-plate slab $|x|\le R$ of half-width $R$ carrying a $y,z$-invariant TM mode, the separate 1D multiplier $\Xv_x=(x,0,0)$ yields $C\cdot G \le \tfrac{1}{2}\eta_0 k R$, reached to $8/\pi^2 \approx 81.06\%$ by $E_z=\cos(\tfrac{\pi x}{2R})$.
+
+\item[\textup{(c)}] \textbf{Corrugation-immune periodic $G\cdot(R/Q)$ ceiling (Case P):} If $\Omega_{\mathrm{cell}}$ encloses clear bore $\mathcal{B}_a$ and is radially star-shaped ($0\le\rv_\perp\cdot\nv\le h_{\perp,\max}\le R_{\max}$), then every synchronous accelerating mode at velocity $\beta\in(0,1]$ obeys
+\begin{equation}\label{eq:grq_ceiling}
+G\cdot\left(\frac{R}{Q}\right)_{\mathrm{linac}} \le \sigma_{\mathrm{wave}}\,\frac{\eta_0^2 L\,h_{\perp,\max}}{2\pi a^2\big(I_0(\kappa a)^2 - I_1(\kappa a)^2\big)} \le \sigma_{\mathrm{wave}}\,\frac{\eta_0^2 L\,R_{\max}}{2\pi a^2\big(I_0(\kappa a)^2 - I_1(\kappa a)^2\big)},
+\end{equation}
+where $\sigma_{\mathrm{wave}}=1$ for real standing-wave modes ($\E\in e^{i\theta}\R^3$) and $\sigma_{\mathrm{wave}}=2$ otherwise, invariant under arbitrary surface-area corrugations preserving radial star-shapedness.
+
+\item[\textup{(d)}] \textbf{Surface wall-$B_{\mathrm{pk}}/|E_{\mathrm{acc}}|$ floor and re-entrant stress sign reversal (Case P):} Let $B_{\mathrm{pk}} := \mathrm{ess\,sup}_{\partial\Omega_{\mathrm{wall}}}\mu_0|\Hv_\tau|$ denote the phasor peak tangential wall magnetic field (equal to the physical peak $\mu_0|\Hv_{\mathrm{pk},\tau}|$ for every linearly polarized real standing wave and bounding $\max_t|\ReOp(\mu_0\Hv_\tau e^{-i\omega t})|\le B_{\mathrm{pk}}$ for any traveling wave). Under the clear-bore and exact-synchronism hypotheses of Theorem~\ref{thm:accel} and part~(c) ($k_0 = k/\beta = (\psi+2\pi n_0)/L$ for $\beta\in(0,1]$, with synchronous accelerating field $E_{\mathrm{acc}}\neq 0$, excluding non-synchronous transit integrals), on every radially star-shaped cell ($\rv_\perp\cdot\nv\ge 0$ a.e.\ on $\partial\Omega_{\mathrm{wall}}$),
+\begin{equation}\label{eq:bpk_floor}
+\frac{B_{\mathrm{pk}}^2}{|E_{\mathrm{acc}}|^2} \ge \frac{2}{\sigma_{\mathrm{wave}}\,c^2}\,\frac{\pi a^2 L}{|\Omega_{\mathrm{cell}}|}\big(I_0(\kappa a)^2 - I_1(\kappa a)^2\big) + \frac{1}{c^2}\,\frac{\oint_{\partial\Omega_{\mathrm{wall}}}(\rv_\perp\cdot\nv)|E_n|^2\dd S}{2|\Omega_{\mathrm{cell}}|\,|E_{\mathrm{acc}}|^2}.
+\end{equation}
+Hence on every radially star-shaped cell (all non-re-entrant elliptical SRF shapes with wall angle $\ge 90^\circ$), the integrated surface electric stress $\oint_{\partial\Omega_{\mathrm{wall}}}(\rv_\perp\cdot\nv)\varepsilon_0|E_n|^2\dd S \ge 0$ acts as a nonnegative penalty in~\eqref{eq:bpk_floor}; breaking radial star-shapedness ($\rv_\perp\cdot\nv < 0$ on electrically excited wall regions, as under a re-entrant nose cone) is \emph{mathematically necessary} to make this integrated surface-electric stress negative.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a):} Translating $\xv_0=\mathbf{0}$,~\eqref{eq:rellich_radial} and $h_{\min}\le\xv\cdot\nv\le h_{\max}$ give $h_{\max}\oint_{\partial\Omega}\mu_0|\Hv_\tau|^2\dd S - h_{\min}\oint_{\partial\Omega}\varepsilon_0|E_n|^2\dd S \ge 4U$. By equipartition~\eqref{eq:equipartition}, $\oint_{\partial\Omega}\mu_0|\Hv_\tau|^2\dd S = 2\eta_0 k U / G$ and $\oint_{\partial\Omega}\varepsilon_0|E_n|^2\dd S = 2(\varepsilon_r^{\mathrm{ox}}/t_{\mathrm{ox}})p_{\mathrm{surf}} U$; dividing by $4U>0$ yields~\eqref{eq:quantum_tradeoff}. On $\partial B_R(\mathbf{0})$, $\xv\cdot\nv\equiv R$ makes every step an exact equality.
+
+\emph{Part (b):} By Cauchy--Schwarz and~\eqref{eq:equipartition}, $C \le \int_\Omega|E_z|^2\dd V / \int_\Omega|\E|^2\dd V = \int_\Omega\varepsilon_0|E_z|^2\dd V/(2U)$. From~\eqref{eq:rellich_cyl} with $0\le\rv_\perp\cdot\nv\le h_{\perp,\max}$, dropping $\mu_0|H_z|^2\ge 0$ and $(\rv_\perp\cdot\nv)\varepsilon_0|E_n|^2\ge 0$ yields $h_{\perp,\max}\oint_{\partial\Omega_{\mathrm{wall}}}\mu_0|\Hv_\tau|^2\dd S \ge 2\int_\Omega\varepsilon_0|E_z|^2\dd V$. Multiplying by $G = 2\eta_0 k U/\oint_{\partial\Omega_{\mathrm{wall}}}\mu_0|\Hv_\tau|^2\dd S$ cancels $2U$ identically and gives~\eqref{eq:axion_cg}. For the 1D periodic slab $|x|\le R$ with $E_x=E_y=H_x=H_z=0$, $\Xv_x=(x,0,0)$ has $T_{xx} = -\tfrac{1}{4}(\varepsilon_0|E_z|^2+\mu_0|H_y|^2)$, so $-4T_{xx} = \varepsilon_0|E_z|^2+\mu_0|H_y|^2$, whose integral by equipartition equals $2\int\varepsilon_0|E_z|^2\dd V = 4U$, giving $R\oint\mu_0|H_y|^2\dd S = 2\int\varepsilon_0|E_z|^2\dd V$ and $C\cdot G \le \tfrac{1}{2}\eta_0 k R$.
+
+\emph{Part (c):} In both SW and TW conventions, the stored energy $U$ cancels identically, giving $G\cdot(R/Q)_{\mathrm{linac}} = 2|V_{\mathrm{acc}}|^2 / \oint_{\partial\Omega_{\mathrm{wall}}}|\Hv_\tau|^2\dd S$. Retaining only $E_z$ of the synchronous monopole bore harmonic(s) gives
+\[
+\int_{\Omega_{\mathrm{cell}}}\varepsilon_0|E_z|^2\dd V \ge \frac{2}{\sigma_{\mathrm{wave}}}\,\varepsilon_0\pi a^2 L |E_{\mathrm{acc}}|^2\big(I_0(\kappa a)^2-I_1(\kappa a)^2\big).
+\]
+Combining with $\oint_{\partial\Omega_{\mathrm{wall}}}\mu_0|\Hv_\tau|^2\dd S \ge (2/h_{\perp,\max})\int_{\Omega_{\mathrm{cell}}}\varepsilon_0|E_z|^2\dd V$ and $\mu_0/\varepsilon_0=\eta_0^2$ yields~\eqref{eq:grq_ceiling}.
+
+\emph{Part (d):} Since $\divg\Xv_\perp \equiv 2$ and $\Xv_\perp\cdot\zhat\equiv 0$ on $\Sigma_\pm$, the divergence theorem gives $\oint_{\partial\Omega_{\mathrm{wall}}}(\rv_\perp\cdot\nv)\dd S = 2|\Omega_{\mathrm{cell}}|$. For $\rv_\perp\cdot\nv\ge 0$, the left-hand side of~\eqref{eq:rellich_cyl} is bounded above by $(2|\Omega_{\mathrm{cell}}|/\mu_0)B_{\mathrm{pk}}^2$. Substituting the bore $E_z$ lower bound into~\eqref{eq:rellich_cyl} and dividing by $(2|\Omega_{\mathrm{cell}}|/\mu_0)|E_{\mathrm{acc}}|^2$ yields~\eqref{eq:bpk_floor}. On a non-star-shaped $C^{1,1}$ re-entrant cell,~\eqref{eq:rellich_cyl} shows that $\rv_\perp\cdot\nv < 0$ on a high-$|E_n|^2$ wall region is strictly required to make the surface-electric stress integral negative.
+\end{proof}
+
+\begin{remark}[Sharp Re-entrant Edges]\label{rem:corners}
+If $\partial\Omega_{\mathrm{wall}}$ has a sharp non-convex metallic edge (opening angle $\theta\in(\pi,2\pi)$), $\E$ can develop an $r^{\lambda-1}$ ($\lambda=\pi/\theta\in(\tfrac{1}{2},1)$) singularity outside $H^1(\Omega)$~\cite{CostabelDauge2000} (whenever the corresponding singular coefficient is nonzero), falling outside the $H^1(\Omega)$ regularity hypothesis of Theorem~\ref{thm:rellich} (an excised-edge stress flux scales as $r^{2\lambda-1}\to 0$ for $\lambda>\tfrac{1}{2}$, so $H^1$ failure alone does not guarantee a nonzero residue). Physical RF/SRF cavities have $C^{1,1}$ rounded iris fillets, where $\E,\Hv\in H^1(\Omega)$ and Theorem~\ref{thm:rellich} holds directly.
+\end{remark}
+
+\section{Theorem 4: 3D Moment-of-Inertia Axion Sum Rule and UV-Finite HOM Sum Rules}\label{sec:thm4}
+
+\begin{theorem}[Universal 3D Axion Spectral Sum Rule \& UV-Finite Excess-Inductance HOM Sum Rules]\label{thm:sumrules}
+\textbf{Part A (Axion Spectral Sum Rule on Arbitrary Bounded Lipschitz Domains):}
+Let $\Omega\subset\R^3$ be \emph{any} bounded, connected Lipschitz domain filled with vacuum ($\varepsilon\equiv\varepsilon_0,\mu\equiv\mu_0$)---allowing arbitrary non-convexity, internal tuning rods, floating conductors, and handles---with volume $V=|\Omega|$, centroid $\bar{\xv} = V^{-1}\int_\Omega\xv\dd V$, and centroidal moment of inertia $I_{zz}(\Omega) := \int_\Omega((x-\bar{x})^2+(y-\bar{y})^2)\dd V$. Let $\{\ev_n,\omega_n\}_{n=1}^\infty$ be the complete $L^2(\Omega)$-orthonormal positive-frequency PEC electric eigenbasis from Master Lemma~\ref{lem:master}(A) with form factors $C_n(\Omega) := V^{-1}|\int_\Omega e_{n,z}\dd V|^2$. Define $\Hv_0(\xv) := \tfrac{1}{2}\zhat\times(\xv-\bar{\xv})$, let $\psi\in H^1(\Omega)/\R$ solve the Neumann warping problem $\Delta\psi = 0$ in $\Omega$, $\partial_n\psi = +\Hv_0\cdot\nv$ on $\partial\Omega$, and let $\Pi_{\mathcal{H}_M(\Omega)}$ be the $L^2(\Omega)$-orthogonal projection onto $\mathcal{H}_M(\Omega)$. Then:
+\begin{enumerate}
+\item \textbf{Unconditional completeness:} $\sum_{n=1}^\infty C_n(\Omega) = 1$ (even when $\partial\Omega$ is disconnected and $\mathcal{H}_E(\Omega)\neq\{\mathbf{0}\}$).
+\item \textbf{Exact spectral moment-of-inertia identity and universal ceiling:}
+\begin{align}\label{eq:axion_sumrule}
+\sum_{n=1}^\infty \frac{C_n(\Omega)}{\omega_n(\Omega)^2} &= \frac{1}{c^2 V}\min_{\substack{\Hv\in H(\mathrm{curl};\Omega)\\ \curl\Hv=\zhat}}\int_\Omega |\Hv|^2\dd V \nonumber\\
+&= \frac{I_{zz}(\Omega)}{4c^2 V} - \frac{1}{c^2 V}\int_\Omega |\nabla\psi|^2\dd V - \frac{1}{c^2 V}\big\|\Pi_{\mathcal{H}_M(\Omega)}(\Hv_0)\big\|_{L^2(\Omega)}^2 \le \frac{I_{zz}(\Omega)}{4c^2 V}.
+\end{align}
+In particular, whenever $C_1(\Omega) > 0$, the bound $\omega_1(\Omega)^2 \ge \frac{4c^2 V}{I_{zz}(\Omega)} C_1(\Omega)$ provides a positive geometric lower bound replacing the failed 3D Maxwell Faber--Krahn inequality (being vacuous when $C_1(\Omega) = 0$, e.g.\ for a lowest TE mode in a tall cavity). When $\omega_1(\Omega)$ is degenerate, individual $C_n$ depend on the choice of orthonormal basis within the eigenspace, whereas the multiplet sum $C_{\mathrm{deg},1} := \sum_{\omega_n=\omega_1} C_n$ is basis-invariant (attained by the unique---up to a constant global phase---axion-bright unit eigenvector in the eigenspace whenever $C_{\mathrm{deg},1}>0$) and yields the stronger invariant bound $\omega_1(\Omega)^2 \ge \frac{4c^2 V}{I_{zz}(\Omega)} C_{\mathrm{deg},1}$.
+\item \textbf{Exact equality characterization and coaxial topological deficit:} Equality $\sum_{n=1}^\infty C_n/\omega_n^2 \allowbreak= I_{zz}/(4c^2 V)$ holds \emph{if and only if} $\Omega$ is a domain of revolution about its centroidal $\zhat$-axis ($\Hv_0\cdot\nv=0$ a.e.\ on $\partial\Omega$, so $\nabla\psi\equiv\mathbf{0}$) \textbf{and} $\Hv_0\perp\mathcal{H}_M(\Omega)$ (automatic whenever $\Omega$ is simply connected, $b_1(\Omega)=0$, including cylinders $\tfrac{R^2}{8c^2}$, spheres $\tfrac{R^2}{10c^2}$, and concentric spherical shells). On a concentric coaxial haloscope $\{a < r < R,\, 0 < z < L\}$ ($b_1(\Omega)=1$, axisymmetric with $\nabla\psi\equiv\mathbf{0}$), the azimuthal Neumann harmonic field $\hv_M\propto r^{-1}\phihat\in\mathcal{H}_M(\Omega)$ yields the exact topological tuning-rod deficit
+\begin{equation}\label{eq:coax_deficit}
+\sum_{n=1}^\infty \frac{C_n}{\omega_n^2} = \frac{R^2+a^2}{8c^2} - \frac{R^2-a^2}{8c^2\ln(R/a)} < \frac{I_{zz}}{4c^2 V} = \frac{R^2+a^2}{8c^2}.
+\end{equation}
+For any simply connected prism $\Omega = D\times(0,L)$, $\sum_{n=1}^\infty C_n/\omega_n^2 = J_t(D)/(4c^2|D|)$, where $J_t(D)$ is the Saint-Venant torsional rigidity~\cite{Polya1948}.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Part B (UV-Finite $k_z=0$ Excess-Inductance Monopole \& Dipole HOM Sum Rules):}
+To bound low-frequency inductive multi-mode coupling~\cite{Heifets1991,Kurennoy1995,Chao1993}, let $\Omega_{\mathrm{cell}}$ be a transversely bounded $L$-periodic vacuum PEC cell (Case P) with simply connected transverse cross-sections (excluding floating inner conductors so $\partial\widetilde{\Omega}$ is connected and $\mathcal{H}_{E,0}(\Omega_{\mathrm{cell}})=\{\mathbf{0}\}$) satisfying $\mathcal{B}_a \subset \Omega_{\mathrm{cell}} \subset \mathcal{B}_R$ for $0 < a \le R$, and let $\{\ev_n,\omega_n\}_{n=1}^\infty$ be the $L^2(\Omega_{\mathrm{cell}})$-orthonormal periodic ($\psi=0$) positive-frequency eigenbasis with spectral wavenumbers $\kappa_n := \omega_n/c$. For any finite beam radius $r_b\in(0,a)$:
+\begin{enumerate}
+\item[\textup{(4)}] \textbf{Monopole ($k_z=0$) excess-inductance HOM bound:} For real $I_0 \neq 0$, $\Jv^{(0)}(\xv)=\tfrac{I_0}{\pi r_b^2}\mathbf{1}_{r\le r_b}\,\zhat$, and $(R/Q)_n^{(0)}(\Omega_{\mathrm{cell}};r_b) := \tfrac{2}{\varepsilon_0\omega_n I_0^2}|\langle\Jv^{(0)},\ev_n\rangle|^2$, we have $\sum_{n=1}^\infty (R/Q)_n^{(0)}/\omega_n = 2 L_{\mathrm{ind}}(\Omega_{\mathrm{cell}};r_b)$, where $L_{\mathrm{ind}}(\mathcal{B}_\rho;r_b) = \tfrac{\mu_0 L}{2\pi}(\ln(\rho/r_b)+\tfrac{1}{4})$. Subtracting the beam-pipe self-inductance yields an excess inductance \emph{identically independent of $r_b\in(0,a)$}, cancelling $\ln(1/r_b)$ identically as $r_b\to 0^+$:
+\begin{equation}\label{eq:hom_monopole}
+0 \le \Delta L_{\mathrm{ind}}(\Omega_{\mathrm{cell}}) := \frac{1}{2}\lim_{r_b\to 0^+}\sum_{n=1}^\infty \left[\frac{(R/Q)_n^{(0)}(\Omega_{\mathrm{cell}};r_b)}{\omega_n(\Omega_{\mathrm{cell}})} - \frac{(R/Q)_n^{(0)}(\mathcal{B}_a;r_b)}{\omega_n(\mathcal{B}_a)}\right] \le \frac{\mu_0 L}{2\pi}\ln\!\left(\frac{R}{a}\right).
+\end{equation}
+\item[\textup{(5)}] \textbf{Dipole ($m=1$, $k_z=0$) excess-inductance HOM bound:} For real $p \neq 0$, $\Jv^{(1)}(\xv)=\tfrac{4p}{\pi r_b^4}r\cos\phi\,\mathbf{1}_{r\le r_b}\,\zhat$, and $L_\perp(\Omega_{\mathrm{cell}};r_b) := \tfrac{\mu_0}{p^2}\sum_{n=1}^\infty |\langle\Jv^{(1)},\ev_n\rangle|^2/\kappa_n^2$, subtracting $\mathcal{B}_a$ yields a quantity identically independent of $r_b\in(0,a)$, cancelling the $r_b^{-2}$ UV singularity identically:
+\begin{equation}\label{eq:hom_dipole}
+0 \le \Delta L_\perp(\Omega_{\mathrm{cell}}) := \lim_{r_b\to 0^+}\big(L_\perp(\Omega_{\mathrm{cell}};r_b) - L_\perp(\mathcal{B}_a;r_b)\big) \le \frac{\mu_0 L}{2\pi}\left(\frac{1}{a^2} - \frac{1}{R^2}\right).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part A:} Since $\Hv_0 = \tfrac{1}{2}\zhat\times(\xv-\bar{\xv})\in C^\infty(\overline{\Omega};\R^3)$ satisfies $\curl\Hv_0 = \zhat$, integration by parts in $H(\mathrm{curl};\Omega)\times H_0(\mathrm{curl};\Omega)$~\cite{Monk2003} (Thm.~3.29) yields for every $\hv\in\ker(\mathcal{L}_E)\subset H_0(\mathrm{curl};\Omega)$:
+\[
+\int_\Omega \zhat\cdot\overline{\hv}\dd V = \int_\Omega \Hv_0\cdot\overline{(\curl\hv)}\dd V - \oint_{\partial\Omega}(\nv\times\overline{\hv})\cdot\Hv_0\dd S = 0.
+\]
+Hence $\zhat\in V_\perp = \overline{\mathrm{span}\{\ev_n\}}$, and Parseval's identity $V = \sum_{n=1}^\infty |\langle\zhat,\ev_n\rangle|^2 = V\sum_{n=1}^\infty C_n$ gives $\sum_{n=1}^\infty C_n = 1$. Let $\uv\in H_0(\mathrm{curl};\Omega)\cap V_\perp$ be the unique solution of $\curl\curl\uv = \zhat$ and set $\wv := \curl\uv$. Then $\sum_{n=1}^\infty C_n/\omega_n^2 = (c^2 V)^{-1}\int_\Omega \zhat\cdot\uv\dd V = (c^2 V)^{-1}\int_\Omega|\wv|^2\dd V$. For any $\Hv\in H(\mathrm{curl};\Omega)$ with $\curl\Hv=\zhat$, $\boldsymbol{\eta} := \Hv - \wv$ is curl-free, so $\int_\Omega \wv\cdot\boldsymbol{\eta}\dd V = \int_\Omega\uv\cdot(\curl\boldsymbol{\eta})\dd V + \oint_{\partial\Omega}(\nv\times\uv)\cdot\boldsymbol{\eta}\dd S = 0$; hence $\int_\Omega|\wv|^2\dd V = \min_{\curl\Hv=\zhat}\int_\Omega|\Hv|^2\dd V$. Decomposing $\Hv_0 - \wv\in H(\mathrm{curl}^0;\Omega)$ orthogonally as $\Hv_0 - \wv = \nabla\psi + \hv_M$ with $\psi\in H^1(\Omega)/\R$ and $\hv_M\in\mathcal{H}_M(\Omega)$~\cite{Amrouche1998}, since $\wv\cdot\nv = (\curl\uv)\cdot\nv = -\mathrm{div}_\Gamma(\nv\times\uv) = 0$ and $\hv_M\cdot\nv = 0$ on $\partial\Omega$, taking divergence and normal trace shows $\Delta\psi=0$, $\partial_n\psi = +\Hv_0\cdot\nv$, and $\hv_M = \Pi_{\mathcal{H}_M(\Omega)}(\Hv_0)$. Since $\wv\perp(\nabla\psi,\hv_M)$ and $\int_\Omega|\Hv_0|^2\dd V = \tfrac{1}{4}I_{zz}(\Omega)$, Pythagoras yields~\eqref{eq:axion_sumrule}. Moreover, $\nabla\psi\equiv\mathbf{0}$ iff $\Hv_0\cdot\nv=0$ a.e.\ on $\partial\Omega$, i.e.\ the azimuthal field $\zhat\times(\xv-\bar{\xv})$ is tangent to $\partial\Omega$ ($\partial_\phi\mathbf{1}_\Omega = 0$ distributionally), characterizing domains of revolution about the centroidal $\zhat$-axis; on a simply connected prism $D\times(0,L)$, $\Hv_0\cdot\nv=0$ on $z\in\{0,L\}$ forces $\psi(x,y,z)=\psi_{2\mathrm{D}}(x,y)$ ($-\tfrac{1}{2}$ times the classical 2D Saint-Venant warping function under our sign convention $\partial_n\psi = +\Hv_0\cdot\nv$), giving $\int_\Omega|\Hv_0-\nabla\psi|^2\dd V = \tfrac{1}{4}L J_t(D)$ and $\sum_n C_n/\omega_n^2 = J_t(D)/(4c^2|D|)$. On the coaxial cylinder $\{a<r<R, 0<z<L\}$, $\Hv_0 = \tfrac{r}{2}\phihat$ obeys $\Hv_0\cdot\nv=0$ ($\nabla\psi\equiv\mathbf{0}$), while $\hv_M = r^{-1}\phihat$ spans $\mathcal{H}_M(\Omega)$ with $\langle\Hv_0,\hv_M\rangle = \tfrac{1}{2}\pi L(R^2-a^2)$ and $\|\hv_M\|^2 = 2\pi L\ln(R/a)$, giving~\eqref{eq:coax_deficit}.
+
+\emph{Part B:} Since $\mathcal{H}_{E,0}(\Omega_{\mathrm{cell}})=\{\mathbf{0}\}$ and $\divg\Jv = 0$ ($\Jv=\Jv^{(0)}$ or $\Jv^{(1)}$ with nonzero real normalization), $\Jv\perp\ker(\mathcal{L}_E)$, so the unique real magnetostatic potential $\Av\in H_{0,\mathrm{per}}(\mathrm{curl};\Omega_{\mathrm{cell}};\R^3)\cap V_\perp$ solving $\curl\curl\Av = \mu_0\Jv$ yields $2W_{\mathrm{mag}}(\Omega_{\mathrm{cell}};\Jv) := \int_{\Omega_{\mathrm{cell}}}\Jv\cdot\Av\dd V = \mu_0\sum_{n=1}^\infty |\langle\Jv,\ev_n\rangle|^2/\kappa_n^2$. Because $\divg\Jv=0$, the variational functional $\mathcal{F}_\Omega(\tilde{\Av}) := \ReOp\int_\Omega \Jv\cdot\overline{\tilde{\Av}}\dd V - \tfrac{1}{2\mu_0}\int_\Omega|\curl\tilde{\Av}|^2\dd V$ is gauge-invariant and maximized over real (or complex) trial fields $\tilde{\Av}\in H_{0,\mathrm{per}}(\mathrm{curl};\Omega)$ with value $W_{\mathrm{mag}}(\Omega;\Jv)$. Extending any $\tilde{\Av}\in H_{0,\mathrm{per}}(\mathrm{curl};\Omega_1)$ by $\mathbf{0}$ to $\Omega_2\supset\Omega_1$ preserves $H_{0,\mathrm{per}}(\mathrm{curl})$, proving $W_{\mathrm{mag}}(\mathcal{B}_a;\Jv) \le W_{\mathrm{mag}}(\Omega_{\mathrm{cell}};\Jv) \le W_{\mathrm{mag}}(\mathcal{B}_R;\Jv)$ for every fixed $r_b\in(0,a)$. Exact integration on $\mathcal{B}_\rho$ yields $L_{\mathrm{ind}}(\mathcal{B}_\rho;r_b) = \tfrac{\mu_0 L}{2\pi}(\ln(\rho/r_b)+\tfrac{1}{4})$ and $L_\perp(\mathcal{B}_\rho;r_b) = \tfrac{\mu_0 L}{2\pi}(\tfrac{4}{3r_b^2} - \tfrac{1}{\rho^2})$.
+
+To prove that the excess inductances $\Delta L_{\mathrm{ind}}(\Omega_{\mathrm{cell}};r_b)$ and $\Delta L_\perp(\Omega_{\mathrm{cell}};r_b)$ are \emph{identically independent of $r_b\in(0,a)$} (so the $r_b\to 0^+$ limits exist trivially), let $0 < r_1 < r_2 < a$, let $\Av_{\Omega,i}$ and $\Av_{a,i}$ ($i=1,2$) be the unique magnetostatic potentials for unit-normalized $\Jv_i$ in $\Omega_{\mathrm{cell}}$ and $\mathcal{B}_a$, and let $\widetilde{\Av}_{a,i}$ denote the zero extension of $\Av_{a,i}$ to $\Omega_{\mathrm{cell}}$. Because the straight-pipe solutions $\Av_{a,1}$ and $\Av_{a,2}$ coincide identically for $r\ge r_2$ (outside the larger beam, both equal $\tfrac{\mu_0}{2\pi}\ln(a/r)\zhat$ for monopole and $\tfrac{\mu_0}{2\pi}(r^{-1}-r/a^2)\cos\phi\,\zhat$ for dipole), their difference $\boldsymbol{\delta}\Av_a := \Av_{a,1}-\Av_{a,2}$ vanishes on $r\ge r_2$, so its zero extension $\widetilde{\boldsymbol{\delta}\Av}_a$ lies in $H_{0,\mathrm{per}}(\mathrm{curl};\Omega_{\mathrm{cell}})\cap V_\perp$ and solves $\curl\curl\widetilde{\boldsymbol{\delta}\Av}_a = \mu_0(\Jv_1-\Jv_2)$ in all of $\Omega_{\mathrm{cell}}$. By uniqueness, $\Av_{\Omega,1}-\Av_{\Omega,2} = \widetilde{\boldsymbol{\delta}\Av}_a$, so the regular excess potential $\Av_{\mathrm{ex}} := \Av_{\Omega,i}-\widetilde{\Av}_{a,i}$ is independent of $r_b$ and satisfies $\Delta\Av_{\mathrm{ex}} = -\curl\curl\Av_{\mathrm{ex}} + \nabla(\divg\Av_{\mathrm{ex}}) = \mathbf{0}$ throughout $\mathcal{B}_a$. By $L$-periodicity in $z$ ($\int_{-L/2}^{L/2}\partial_z^2 A_{\mathrm{ex},z}\dd z = 0$), its $z$-average $\bar{A}_{\mathrm{ex},z}(x,y) := L^{-1}\int_{-L/2}^{L/2} A_{\mathrm{ex},z}(x,y,z)\dd z$ is 2D harmonic ($\Delta_\perp \bar{A}_{\mathrm{ex},z} = 0$) on the entire disk $r<a$. Because $\Jv^{(0)}$ and $\Jv^{(1)}$ are $z$-independent, integrating over $z$ first and applying the 2D harmonic mean-value theorem (monopole) and $m=1$ angular orthogonality (dipole) gives $\Delta L_{\mathrm{ind}}(\Omega_{\mathrm{cell}};r_b) = \int_{\mathcal{B}_{r_b}}\Jv^{(0)}\cdot\Av_{\mathrm{ex}}\dd V = L\,\bar{A}_{\mathrm{ex},z}(0,0)$ and $\Delta L_\perp(\Omega_{\mathrm{cell}};r_b) = \int_{\mathcal{B}_{r_b}}\Jv^{(1)}\cdot\Av_{\mathrm{ex}}\dd V = L\,\partial_x \bar{A}_{\mathrm{ex},z}(0,0)$, both identically constant for all $r_b\in(0,a)$. Subtracting $\mathcal{B}_a$ cancels the $r_b$-dependent UV divergences identically and proves~\eqref{eq:hom_monopole}--\eqref{eq:hom_dipole}.
+\end{proof}
+
+\section{Theorem 5: Inhomogeneous Dielectric-Interface Rellich Dichotomy and Graded-Index Ceiling}\label{sec:thm5}
+
+\begin{theorem}[Dielectric Core-vs-Liner Dichotomy, Smooth Graded-Index Ceiling \& Total-$Q$ Relation]\label{thm:dielectric}
+Let $\Omega\subset\R^3$ be a closed star-shaped $C^{1,1}$ or bounded convex Lipschitz PEC cavity ($0\le(\xv-\xv_0)\cdot\nv\le h_{\max}\le R_{\mathrm{out}}$ on $\partial\Omega$), with $\mu\equiv\mu_0$, passive lossless isotropic permittivity $\varepsilon(\xv)>0$, and conductor geometric factor $G_c := \omega\mu_0\int_\Omega|\Hv|^2\dd V/\oint_{\partial\Omega}|\Hv_\tau|^2\dd S \in (0,\infty)$ (positivity of $\oint_{\partial\Omega}|\Hv_\tau|^2\dd S$ follows directly from~\eqref{eq:diel_rellich}--\eqref{eq:graded_ceiling} on star-shaped vacuum, homogeneous wall-liner, and $\alpha<2$ graded cavities even without a $C^{1,1}$ boundary patch).
+\begin{enumerate}
+\item[\textup{(a)}] \textbf{Piecewise-constant core-vs-liner dichotomy:} Let $\Omega_d\Subset\Omega$ be a $C^{1,1}$ subdomain star-shaped about the \emph{same} center $\xv_0$ as $\partial\Omega$ ($(\xv-\xv_0)\cdot\nv_d\ge 0$ on $\Gamma=\partial\Omega_d$) with $\varepsilon\equiv\varepsilon_{\mathrm{in}}$ in $\Omega_d$ and $\varepsilon\equiv\varepsilon_{\mathrm{out}}$ in $\Omega\setminus\overline{\Omega}_d$. Every eigenmode ($\E,\Hv\in H^1(\Omega\setminus\Gamma)$) obeys
+\begin{equation}\label{eq:diel_rellich}
+\begin{aligned}
+\oint_{\partial\Omega}\big((\xv-\xv_0)\cdot\nv\big)\big(\mu_0|\Hv_\tau|^2 - \varepsilon_{\mathrm{out}}|E_n|^2\big)\dd S + \mathcal{I}_\Gamma &= 4U, \\
+\mathcal{I}_\Gamma := \oint_\Gamma \big((\xv-\xv_0)\cdot\nv_d\big)(\varepsilon_{\mathrm{in}}-\varepsilon_{\mathrm{out}})&\left(|\E_\tau|^2 + \frac{|D_n|^2}{\varepsilon_{\mathrm{in}}\varepsilon_{\mathrm{out}}}\right)\dd S.
+\end{aligned}
+\end{equation}
+\begin{itemize}
+\item \emph{Homogeneous dielectric wall liner ($\varepsilon_{\mathrm{out}} > \varepsilon_{\mathrm{in}}$):} $\mathcal{I}_\Gamma \le 0$ never loosens the empty-cavity ceiling (and strictly tightens it whenever $\mathcal{I}_\Gamma < 0$, which fails only on fine-tuned modes whose electric field vanishes, $\E_\tau=\mathbf{0}$ and $D_n=0$, on the positive-support portion $\{(\xv-\xv_0)\cdot\nv_d > 0\}$ of $\Gamma$):
+\begin{equation}\label{eq:diel_liner}
+G_c \le \frac{\frac{1}{2}\eta_0 k h_{\max}}{1 + \frac{1}{4U}\oint_{\partial\Omega}((\xv-\xv_0)\cdot\nv)\varepsilon_{\mathrm{out}}|E_n|^2\dd S + \frac{|\mathcal{I}_\Gamma|}{4U}} \le \frac{1}{2}\eta_0 k h_{\max} \le \frac{1}{2}\eta_0 k R_{\mathrm{out}}.
+\end{equation}
+\item \emph{Dielectric core ($\varepsilon_{\mathrm{in}} > \varepsilon_{\mathrm{out}}$):} $\mathcal{I}_\Gamma \ge 0$ subtracts from $4U$: setting $D := 1 - \tfrac{\mathcal{I}_\Gamma}{4U} + \tfrac{1}{4U}\oint_{\partial\Omega}((\xv-\xv_0)\cdot\nv)\varepsilon_{\mathrm{out}}|E_n|^2\dd S \ge 0$ (strictly positive whenever $h_{\min}>0$),
+\begin{equation}\label{eq:diel_core}
+\frac{\eta_0 k h_{\max}}{2 G_c} \ge D = 1 - \frac{\mathcal{I}_\Gamma}{4U} + \frac{1}{4U}\oint_{\partial\Omega}\big((\xv-\xv_0)\cdot\nv\big)\varepsilon_{\mathrm{out}}|E_n|^2\dd S.
+\end{equation}
+Thus, for piecewise-constant permittivity, $\mathcal{I}_\Gamma > 0$ is \emph{mathematically necessary} (though not alone sufficient) to surpass $G_c > \tfrac{1}{2}\eta_0 k h_{\max}$. Moreover, if $\Omega$ is strictly star-shaped ($h_{\min} := \inf_{\partial\Omega}(\xv-\xv_0)\cdot\nv > 0$),~\eqref{eq:diel_rellich} yields the exact two-sided enclosure $\tfrac{1}{2}\eta_0 k h_{\min}/D \le G_c \le \tfrac{1}{2}\eta_0 k h_{\max}/D$, so metallic wall loss is suppressed and $G_c\to+\infty$ along any family of modes with $k h_{\min}\ge c_* > 0$ bounded below and $D\to 0^+$ (as in evanescently shielded high-order TE/WGM sapphire resonators at fixed cavity size). Likewise, for any $z$-invariant TM mode ($\E = E_z(x,y)\zhat$, $H_z\equiv 0$, $E_n=0$ on $\partial D$) in a finite-height cylinder $D\times(-L/2,L/2)$ ($L>0$) whose 2D cross-section $D\subset\R^2$ is star-shaped about a transverse center $\rv_0$ ($C^{1,1}$ or bounded convex Lipschitz, $0\le(\rv_\perp-\rv_0)\cdot\nv_\perp\le h_{\perp,\max}$) and contains an interior $C^{1,1}$ dielectric cross-section $D_d\Subset D$ star-shaped about the \emph{same} transverse center $\rv_0$ ($(\rv_\perp-\rv_0)\cdot\nv_{d,\perp}\ge 0$ on $\Gamma_{2\mathrm{D}} = \partial D_d$), applying the 2D cross-sectional radial Maxwell stress-tensor Rellich identity with $\Xv_\perp = \rv_\perp-\rv_0$ on $D\setminus\Gamma_{2\mathrm{D}}$ yields the identical core-vs-liner dichotomy for the sidewall factor $G_{\mathrm{side}}$ with $h_{\max}$ replaced by $h_{\perp,\max}\le R_{\max}$; since flat metallic endcaps $z=\pm L/2$ add nonnegative $\oint_{\mathrm{endcaps}}|\Hv_\tau|^2\dd S\ge 0$, the total conductor factor obeys $G_c \le G_{\mathrm{side}}$ for every $L>0$.
+\end{itemize}
+\item[\textup{(b)}] \textbf{Smooth radially graded permittivity ceiling:} If $\varepsilon\in W^{1,\infty}(\Omega;\R_{>0})$ ($\Gamma=\emptyset$) satisfies $-(\xv-\xv_0)\cdot\nabla\ln\varepsilon(\xv)\le\alpha$ a.e.\ in $\Omega$ with $\alpha \in [0,2)$ (note that for Lipschitz $\varepsilon$ bounded away from zero with $\xv_0\in\overline{\Omega}$, no profile can satisfy $-(\xv-\xv_0)\cdot\nabla\ln\varepsilon \le \alpha$ for $\alpha < 0$, while $\alpha=0$ covers every radially non-decreasing smooth liner), then
+\begin{equation}\label{eq:graded_ceiling}
+G_c \le \frac{\frac{1}{2}\eta_0 k h_{\max}}{1 - \alpha/2} \qquad \big(\alpha\in[0,2);\;\; \alpha=0 \implies G_c \le \tfrac{1}{2}\eta_0 k h_{\max}\big).
+\end{equation}
+\item[\textup{(c)}] \textbf{PEC-eigenfield dielectric-vs-conductor loss-functional bound:} For a dielectric subdomain $\Omega_{\mathrm{diel}}$ with material loss tangent $\tan\delta_d > 0$ and wall surface resistance $R_s > 0$, let $p_{e,\mathrm{diel}} := \int_{\Omega_{\mathrm{diel}}}\varepsilon|\E|^2\dd V / \int_\Omega\varepsilon|\E|^2\dd V$ (equal to $p_{e,\mathrm{core}} := \int_{\Omega_d}\varepsilon_{\mathrm{in}}|\E|^2\dd V/\int_\Omega\varepsilon|\E|^2\dd V$ for a dielectric core, and to $p_{e,\mathrm{liner}} := \int_{\Omega\setminus\overline{\Omega}_d}\varepsilon_{\mathrm{out}}|\E|^2\dd V/\int_\Omega\varepsilon|\E|^2\dd V = 1 - p_{e,\mathrm{core}}$ for a dielectric wall liner), and define the standard PEC-eigenfield loss functional
+\begin{equation}\label{eq:loss_functional}
+Q_{\mathrm{tot}}^{-1}[\E,\Hv] := p_{e,\mathrm{diel}}\tan\delta_d + \frac{R_s}{G_c}.
+\end{equation}
+By part~(a), for every nonzero lossless PEC eigenmode $(\E,\Hv)$ of any homogeneous (piecewise-constant) dielectric wall liner star-shaped about the common center $\xv_0$,
+\begin{equation}\label{eq:liner_loss_floor}
+Q_{\mathrm{tot}}^{-1}[\E,\Hv] \ge p_{e,\mathrm{liner}}[\E]\tan\delta_d + \frac{2 R_s}{\eta_0 k h_{\max}}
+\end{equation}
+holds unconditionally. Equivalently, on any $m$-dimensional energy-orthonormal degenerate PEC eigenspace with projected Hermitian positive-semidefinite dissipation matrix $(\mathbf{M}_{\mathrm{loss}})_{ab} := \frac{\tan\delta_d}{2U}\int_{\Omega_{\mathrm{diel}}}\varepsilon\overline{\E}_a\cdot\E_b\dd V + \frac{R_s}{2\omega U}\oint_{\partial\Omega}\overline{\Hv}_{a,\tau}\cdot\Hv_{b,\tau}\dd S$ (so $Q_{\mathrm{tot}}^{-1}[\E,\Hv] = x^\dagger \mathbf{M}_{\mathrm{loss}} x$ for unit $x\in\C^m$), every Rayleigh quotient and every eigenvalue of $\mathbf{M}_{\mathrm{loss}}$ obeys~\eqref{eq:liner_loss_floor}, so such a wall liner cannot reduce the metallic-loss term below the empty-cavity floor $2R_s/(\eta_0 k h_{\max})$ while incurring the additional dielectric loss $p_{e,\mathrm{liner}}\tan\delta_d$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Setting $\xv_0=\mathbf{0}$ and $\Xv=\xv$ in Master Lemma~\ref{lem:master}(C)~\eqref{eq:rellich_general} multiplies by $4$ to give
+\[
+\oint_{\partial\Omega}(\xv\cdot\nv)\big(\mu_0|\Hv_\tau|^2-\varepsilon|E_n|^2\big)\dd S + \mathcal{I}_\Gamma - \int_{\Omega\setminus\Gamma}(\xv\cdot\nabla\varepsilon)|\E|^2\dd V = 4U.
+\]
+For piecewise-constant $\varepsilon$, $\nabla\varepsilon\equiv\mathbf{0}$ gives~\eqref{eq:diel_rellich}; bounding $\oint_{\partial\Omega}(\xv\cdot\nv)\mu_0|\Hv_\tau|^2\dd S \le (2\eta_0 k h_{\max}/G_c)U$ (and $\ge (2\eta_0 k h_{\min}/G_c)U$ when $h_{\min}>0$) and inspecting the sign of $\mathcal{I}_\Gamma$ proves~\eqref{eq:diel_liner}--\eqref{eq:diel_core} and the two-sided enclosure. For Lipschitz $\varepsilon\ge\varepsilon_->0$ ($\Gamma=\emptyset$), $\divg(\varepsilon\E)=0$ implies $\divg\E = -\E\cdot\nabla\ln\varepsilon \in L^2(\Omega)$, so $\E\in H_0(\mathrm{curl};\Omega)\cap H(\mathrm{div};\Omega)\subset H^1(\Omega)$ and $\Hv\in H(\mathrm{curl};\Omega)\cap H_0(\mathrm{div};\Omega)\subset H^1(\Omega)$ on $C^{1,1}$ or bounded convex Lipschitz domains~\cite{Amrouche1998}, justifying~\eqref{eq:rellich_general}. Then with $\xv\cdot\nabla\varepsilon = (\xv\cdot\nabla\ln\varepsilon)\varepsilon \ge -\alpha\varepsilon$ ($\alpha\in[0,2)$), equipartition $\int_\Omega\varepsilon|\E|^2\dd V = 2U$ gives $\int_\Omega(\xv\cdot\nabla\varepsilon)|\E|^2\dd V \ge -2\alpha U$, so $(2\eta_0 k h_{\max}/G_c)U \ge 4U - 2\alpha U = 2(2-\alpha)U$, proving~\eqref{eq:graded_ceiling}. For part~(c), substituting~\eqref{eq:diel_liner} directly into~\eqref{eq:loss_functional} yields~\eqref{eq:liner_loss_floor} for every nonzero lossless PEC eigenmode $(\E,\Hv)$. On any $m$-dimensional degenerate PEC eigenspace with energy-orthonormal basis $\{(\E_a,\Hv_a)\}_{a=1}^m$ ($\tfrac{1}{2}\int_\Omega\varepsilon\overline{\E}_a\cdot\E_b\dd V = \tfrac{1}{2}\int_\Omega\mu_0\overline{\Hv}_a\cdot\Hv_b\dd V = U\delta_{ab}$), every unit vector $x\in\C^m$ defines a lossless PEC eigenmode $(\E,\Hv) = \sum_{a=1}^m x_a(\E_a,\Hv_a)$ of stored energy $U$ satisfying $Q_{\mathrm{tot}}^{-1}[\E,\Hv] = x^\dagger\mathbf{M}_{\mathrm{loss}}x$, so~\eqref{eq:liner_loss_floor} holds for every Rayleigh quotient and hence every eigenvalue of $\mathbf{M}_{\mathrm{loss}}$.
+\end{proof}
+
+\begin{remark}[Small-Loss Perturbative Interpretation]\label{rem:loss_interp}
+In standard small-loss microwave perturbation theory~\cite{Johnson2002} ($\tan\delta_d\ll 1$, $R_s\ll\eta_0$ under a Leontovich surface-impedance model), the PEC-eigenfield functional $Q_{\mathrm{tot}}^{-1}[\E,\Hv]$ of Theorem~\ref{thm:dielectric}(c) is the conventional first-order approximation to the inverse quality factor of a non-degenerate lossy mode. On an $m$-dimensional degenerate eigenspace, first-order perturbed complex eigenfrequencies are governed by the full projected complex perturbation matrix $K - i\mathbf{M}_{\mathrm{loss}}/2$ (combining any Hermitian reactive surface-impedance shift matrix $K$ with the Hermitian dissipation matrix $\mathbf{M}_{\mathrm{loss}}$), which reduces to the eigenvalues of $\mathbf{M}_{\mathrm{loss}}$ alone only for purely dissipative perturbations ($K=0$) or when $K$ commutes with $\mathbf{M}_{\mathrm{loss}}$; nevertheless, for every right eigenvector $x$ of $K - i\mathbf{M}_{\mathrm{loss}}/2$ normalized to $x^\dagger x = 1$, $-2\ImOp\lambda = x^\dagger\mathbf{M}_{\mathrm{loss}}x$ still obeys~\eqref{eq:liner_loss_floor}. Because deriving a rigorous complex-pole expansion requires specifying a particular lossy boundary-value model, reactive surface impedance, and interface/boundary perturbation regularity, Theorem~\ref{thm:dielectric}(c) is stated and proved strictly as an unconditional bound on the PEC-eigenfield loss functional~\eqref{eq:loss_functional} and its projected dissipation matrix $\mathbf{M}_{\mathrm{loss}}$.
+\end{remark}
+
+\begin{remark}[Nested Dielectric Interfaces and Anisotropic Cores]\label{rem:diel_ext}
+Theorem~\ref{thm:dielectric}(a) extends immediately in two directions needed for real microwave hardware:
+\begin{enumerate}
+\item \emph{Nested piecewise-constant interfaces:} For finitely many disjoint $C^{1,1}$ interfaces $\Gamma_1,\dots,\Gamma_M\Subset\Omega$ star-shaped about the common center $\xv_0$ (such as concentric hollow sapphire shells), where $\nv_j$ points outward from the inner side ($\varepsilon_{j,\mathrm{in}}$) to the outer side ($\varepsilon_{j,\mathrm{out}}$), summing the divergence theorem over subdomains replaces $\mathcal{I}_\Gamma$ by $\sum_{j=1}^M \oint_{\Gamma_j}((\xv-\xv_0)\cdot\nv_j)(\varepsilon_{j,\mathrm{in}}-\varepsilon_{j,\mathrm{out}})(|\E_\tau|^2 + |D_n|^2/(\varepsilon_{j,\mathrm{in}}\varepsilon_{j,\mathrm{out}}))\dd S$.
+\item \emph{Anisotropic symmetric positive-definite core $\boldsymbol{\varepsilon}_{\mathrm{in}} \succeq \varepsilon_{\mathrm{out}}\mathbf{I}$:} Defining $T_{ij} := \tfrac{1}{2}\ReOp[E_i\overline{D}_j - \tfrac{1}{2}(\E\cdot\overline{\Dv})\delta_{ij} + \mu_0(H_i\overline{H}_j - \tfrac{1}{2}|\Hv|^2\delta_{ij})]$ with $\Dv = \boldsymbol{\varepsilon}\E$, $\partial_j T_{ij}=0$ holds identically in homogeneous anisotropic subdomains, and across $\Gamma$ (using $\E_\tau^{\mathrm{in}}=\E_\tau^{\mathrm{out}}$ and $D_n^{\mathrm{in}}=D_n^{\mathrm{out}}$) the interface density equals
+\[
+\E_{\mathrm{in}}^\dagger(\boldsymbol{\varepsilon}_{\mathrm{in}} - \varepsilon_{\mathrm{out}}\mathbf{I})\E_{\mathrm{in}} + \varepsilon_{\mathrm{out}}\big|E_{n,\mathrm{in}} - E_{n,\mathrm{out}}\big|^2 \ge 0
+\]
+pointwise for every $\boldsymbol{\varepsilon}_{\mathrm{in}}\succeq\varepsilon_{\mathrm{out}}\mathbf{I}$ and every interface normal $\nv_d$, directly covering uniaxial single-crystal sapphire ($\boldsymbol{\varepsilon}_{\mathrm{in}}/\varepsilon_0 = \mathrm{diag}(9.27,9.27,11.35)\succ\mathbf{I}$).
+\end{enumerate}
+\end{remark}
+
+\section{Comparison with Published Design and Experimental Benchmarks}\label{sec:data}
+
+To evaluate our bounds against engineered cavities across the electromagnetic spectrum ($101\,\mathrm{MHz}$ to $11.93\,\mathrm{GHz}$), we compiled 31 benchmarks from primary open-access accelerator, haloscope, quantum-memory, and sapphire-resonator publications~\cite{Shemelin2022,Juntong2009,Geng2019,VerduAndres2018,Xiao2015,VerduAndres2018eRHIC,Brubaker2018,Alesini2019,DiVora2022,Reagor2013,Romanenko2020,Oxborrow2007}, verifying the defining conventions of every quantitatively tested metric ($R/Q$ linac vs.\ circuit, $G = R_s Q_0$, $C$) while keeping Reagor et al.'s~\cite{Reagor2013} separately defined literature dielectric-participation estimate $p_{\mathrm{diel}}$ distinct from Theorem~\ref{thm:rellich}(a)'s vacuum-field functional $p_{\mathrm{surf}}$, and distinguishing for each observable whether it is an EM-simulated RF parameter, an analytical reconstruction, a nominal sensitivity-model parameter, or a measured quality factor. Below we separate the eight direct theorem benchmarks of Theorems~\ref{thm:accel} and~\ref{thm:rellich}(b) (six positive-clearance periodic SRF accelerating-cell simulations in Table~\ref{tab:accel_data} and two empty haloscopes: one analytical cylinder reference and one EM-simulated $(C,G)$ cavity design, so across all eight direct benchmarks the tested theorem observables derive from published EM simulations or analytical reconstruction) from 23 finite-multicell, zero-clearance limit-case, and contextual hardware benchmarks (one re-entrant cell with zero clearance $L_{\mathrm{half}}-A=0$ between the half-cell length $L_{\mathrm{half}}$ and the horizontal half-axis $A$ of its equatorial ellipse, two finite-multicell LSF cavities, four finite-length crab cavities, three data sets for two dielectric sapphire resonators, one of them at two temperatures, and 13 further published data sets, not tabulated here, documenting ILC field ratios, low-$\beta$ QWR, rodded haloscopes with nominal modeled parameters, and experimental quantum-memory lifetimes).
+
+\subsection{Accelerating SRF Cavities (Theorem~\texorpdfstring{\ref{thm:accel}}{1} and Theorem~\texorpdfstring{\ref{thm:rellich}}{3})}
+
+Table~\ref{tab:accel_data} evaluates Theorem~\ref{thm:accel} ($\beta=1$) across six positive-clearance ($L_{\mathrm{half}}-A \ge 5\,\mathrm{mm}$) periodic standing-wave (TESLA) and traveling-wave (ILC $105^\circ$ and $90^\circ$ cells with iris radii $a = 20$--$35\,\mathrm{mm}$) 1.3\,GHz SRF designs~\cite{Shemelin2022}, alongside the zero-clearance ($L_{\mathrm{half}}-A=0$) re-entrant ILC $105^\circ$ limit case~\cite{Shemelin2022} (classified as contextual because adjacent equatorial arcs touch tangentially, failing Case P's Lipschitz boundary hypothesis; Table~I of~\cite{Shemelin2022} also tabulates a $1\,\mathrm{mm}$-clearance Lipschitz re-entrant variant at $1{,}967\,\Omega/\mathrm{m}$, ratio $0.218$, $B_{\mathrm{pk}}/E_{\mathrm{acc}}=2.833\,\mathrm{mT}/(\mathrm{MV/m})$) and two finite-multicell comparisons (JLab/KEK LSF 5-cell and 9-cell structures~\cite{Geng2019}, where mean per-cell $R/Q$ is formed by dividing whole-cavity $R/Q = 628$ and $1{,}158\,\Omega$ by cell count and compared against the periodic reference ceiling; the 31 benchmarks also include, as context, five ILC shape variants~\cite{Juntong2009} and the 101.28\,MHz HIE-ISOLDE low-$\beta$ QWR~\cite{VerduAndres2018eRHIC}, for which we have no inputs for the periodic $R/Q$ ceiling). Every tabulated periodic accelerating cell satisfies the geometry-free ceiling~\eqref{eq:rq_beta1} with wide margin for vacuum PEC walls ($11\%$--$31\%$ of the inductive-jacket ceiling in Table~\ref{tab:accel_data} and Fig.~\ref{fig:accel_crab}(a), reflecting the unique-continuation gap of Theorem~\ref{thm:accel}(3)). As Shemelin et al.~\cite{Shemelin2022} transition from SW ($\sigma_{\mathrm{wave}}=1$) to TW ($\sigma_{\mathrm{wave}}=2$) at fixed iris $a=35\,\mathrm{mm}$, $(R/Q)'_{\mathrm{linac}}$ rises $1.62\times$ ($993 \to 1{,}607\,\Omega/\mathrm{m}$, reaching $49.8\%$ of the standing-wave inductive-jacket ceiling and $24.9\%$ of the $2\times$-higher traveling-wave ceiling); at $a=30\,\mathrm{mm}$, shifting from a star-shaped cell ($\alpha=90.23^\circ$, $L_{\mathrm{half}}-A=5\,\mathrm{mm}$) to the contextual zero-clearance re-entrant cell ($\alpha=71.81^\circ$, breaking radial star-shapedness $\rv_\perp\cdot\nv < 0$ as analyzed in Theorem~\ref{thm:rellich}(d)) raises $(R/Q)'$ from $1{,}820$ to $1{,}995\,\Omega/\mathrm{m}$ while lowering $B_{\mathrm{pk}}/E_{\mathrm{acc}}$ from $3.027$ to $2.848\,\mathrm{mT}/(\mathrm{MV/m})$.
+
+\begin{table}[t]
+\centering
+\caption{Comparison of Theorem~\ref{thm:accel} ($\beta=1$ clear-bore $(R/Q)'_{\mathrm{linac}}$ ceiling) on six positive-clearance ($L_{\mathrm{half}}-A\ge 5\,\mathrm{mm}$) periodic 1.3\,GHz SRF SW/TW accelerating cells~\cite{Shemelin2022}, one contextual zero-clearance ($L_{\mathrm{half}}-A=0$, tangential equatorial self-contact failing Case P's Lipschitz hypothesis; marked $\ddagger$) re-entrant design~\cite{Shemelin2022}, and two finite-multicell LSF structures (mean per-cell $R/Q$, marked $\dagger$)~\cite{Geng2019}. In Table~II of~\cite{Shemelin2022}, the \texttt{ILC TW 105$^\circ$ ($a=25$)} entry prints \texttt{2.048} under an $\Omega/\mathrm{m}$ header and is interpreted here as $2{,}048\,\Omega/\mathrm{m}$ in agreement with Table~III ($2{,}029\,\Omega/\mathrm{m}$).}
+\label{tab:accel_data}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Cavity} & \textbf{Wave} & $a$ (mm) & $R_{\max}$ (mm) & $(R/Q)'$ ($\Omega$/m) & \textbf{Thm.~\ref{thm:accel} Ceil.} ($\Omega$/m) & \textbf{Ratio} & $B_{\mathrm{pk}}/E_{\mathrm{acc}}$ (mT/(MV/m)) \\
+\midrule
+TESLA SW~\cite{Shemelin2022} & SW & 35.0 & 103.35 & 993 & 3,226 & 0.308 & 4.16 \\
+LSF 5-cell SW$^\dagger$~\cite{Geng2019} & SW & 30.0 & 99.00 & 1,089 & 4,513 & 0.241 & 3.78 \\
+LSF 9-cell SW$^\dagger$~\cite{Geng2019} & SW & 30.0 & 99.00 & 1,116 & 4,513 & 0.247 & 3.71 \\
+ILC TW $105^\circ$ ($a=35$)~\cite{Shemelin2022} & TW & 35.0 & 101.33 & 1,607 & 6,452 & 0.249 & 3.22 \\
+ILC TW $105^\circ$ Star ($a=30$)~\cite{Shemelin2022} & TW & 30.0 & 100.26 & 1,820 & 9,027 & 0.202 & 3.03 \\
+ILC TW $105^\circ$ Re-ent.$^\ddagger$ ($a=30$)~\cite{Shemelin2022} & TW & 30.0 & 95.53 & 1,995 & 9,027 & 0.221 & 2.85 \\
+ILC TW $105^\circ$ ($a=25$)~\cite{Shemelin2022} & TW & 25.0 & 99.04 & 2,048 & 13,312 & 0.154 & 2.86 \\
+ILC TW $90^\circ$ ($a=25$)~\cite{Shemelin2022} & TW & 25.0 & 96.46 & 2,151 & 13,312 & 0.162 & 2.90 \\
+ILC TW $90^\circ$ ($a=20$)~\cite{Shemelin2022} & TW & 20.0 & 97.99 & 2,367 & 21,219 & 0.112 & 2.73 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Crab/Deflecting Cavities, Axion Haloscopes, Quantum Memories \& Sapphire WGM (Theorems~\texorpdfstring{\ref{thm:crab}}{2}, \texorpdfstring{\ref{thm:rellich}}{3}, \texorpdfstring{\ref{thm:dielectric}}{5})}
+
+Table~\ref{tab:multi_data} summarizes the remaining four cavity domains, distinguishing direct theorem tests from contextual hardware comparisons:
+\begin{enumerate}
+\item \textbf{Compact HL-LHC and eRHIC crab cavities (contextual comparison with Theorem~\ref{thm:crab}):} Because these four single-cell standing-wave crab cavities are finite structures (with mechanical/flange-to-flange lengths giving $kL/\pi \in \{0.90, 1.76, 1.76, 3.77\}$ rather than periodic integer-$kL/\pi$ cells; for the PoP DQW~\cite{Xiao2015} we adopt the contextual $659.60\,\mathrm{mm}$ SPS-series length from~\cite{VerduAndres2018}), Table~\ref{tab:multi_data} compares their published $R_\perp/Q$ against the periodic $\beta=1$ reference ceilings~\eqref{eq:crab_ceiling} and~\eqref{eq:crab_pureEB} evaluated at the cavity length $L$ ($ka = 0.35$--$0.355$). All four lie well below both ceilings. Contextually, compact TEM-like DQW~\cite{VerduAndres2018} and $\mathrm{TE}_{11}$-like RFD~\cite{DeSilva2013} designs are electric-kick-dominated finite structures whereas squashed-elliptical $\mathrm{TM}_{110}$ crab cavities such as KEKB~\cite{VerduAndres2016} are magnetic-kick-dominated, without satisfying exact periodic synchronism or the idealized $v=0$ / $u=0$ pure-limit conditions (indeed, our 3D periodic DQW-like analogue in Section~\ref{sec:num_yee} has $s/E_\perp = +1.79$ rather than $+1$). Theorem~\ref{thm:crab}(3) supplies the exact idealized periodic benchmark (Fig.~\ref{fig:accel_crab}(b)): in the subwavelength limit $ka\to 0$, restricting the synchronous bore kick to purely electric ($v=0$, $s=+E_\perp$) or purely magnetic ($u=0$, $s=-E_\perp$) incurs a $4\times$ ceiling penalty ($3.67\times$ at $ka=0.352$) relative to an ideal 50/50 hybrid $\mathrm{HEM}_{11}$ bore field.
+\item \textbf{Empty vs.\ dielectric-core axion haloscopes and sapphire WGM (Theorems~\ref{thm:rellich}(b), \ref{thm:dielectric} \& Remark~\ref{rem:diel_ext}):} Empty radially star-shaped vacuum haloscopes directly obey $C\cdot G \le \tfrac{1}{2}\eta_0 k R_{\max}$: an ideal empty cylindrical $\mathrm{TM}_{010}$ reference model matching ADMX's unrodded cavity ($f=460\,\mathrm{MHz}$, $R=249.44\,\mathrm{mm}$, $L=1\,\mathrm{m}$~\cite{Brubaker2018}) sits at $69.2\%$ of the infinite-cylinder ceiling ($55.4\%$ including endcaps, $C\cdot G=250.8\,\Omega$ vs.\ $453.0\,\Omega$), and the QUAX NbTi conical-endcap haloscope~\cite{Alesini2019} (using its EM-simulated $C_{010}=0.589$ and $G=447.7\,\Omega$ from Sec.~II.A of~\cite{Alesini2019}, distinct from the separately measured experimental quality factor $Q_0=4.5\times 10^5$) sits at $56.4\%$. As contextual reference-scale illustrations of high-index sapphire cores ($\varepsilon_r \approx 11.2$) activating positive dielectric-interface stress $\mathcal{I}_\Gamma > 0$ (Theorem~\ref{thm:dielectric}(a) and Remark~\ref{rem:diel_ext}): the QUAX concentric-tube sapphire $\mathrm{TM}_{030}$ haloscope~\cite{DiVora2022,Alesini2022} (built with finite sapphire tubes, support pins, and current-suppressing conical endcaps rather than an infinite $z$-invariant cylinder) yields a conductor-only FEM geometric factor $G_c = 5.31$--$5.40\times 10^4\,\Omega$ (from simulated copper-loss $Q_{\mathrm{Cu}}=1.10\times 10^7$ in Table~I of~\cite{DiVora2022}, distinct from the measured total $Q_{0,\mathrm{exp}}=6.23\times 10^6$, and varying by only $1.7\%$ between 4.2\,K and 293\,K), exceeding the cylindrical empty reference $\tfrac{1}{2}\eta_0 k R_{\max} = 1{,}179\,\Omega$ by $45.1\times$--$46.0\times$ (and the 3D closed-cavity reference $\tfrac{1}{2}\eta_0 k(L/2) = 8{,}684\,\Omega$ by $6.12\times$, with $C_{030}G_c = 1{,}705\,\Omega$ at $1.45\times$--$1.48\times$ the cylindrical empty haloscope ceiling). Likewise, the simulated UWA uniaxial-sapphire $\mathrm{WGE}_{14,0,0}$ resonator~\cite{Oxborrow2007} ($\varepsilon_\perp=9.27$, $\varepsilon_\parallel=11.35$, $p_e = 0.9812$, simulated wall-loss $Q=3.5\times 10^{11}$ with assumed surface resistance and model-derived $G_c$, illustrating Remark~\ref{rem:diel_ext}) yields $G_c = 2.45\times 10^9\,\Omega$, which is $2.08\times 10^6\times$ above the crystal-radius scale $\tfrac{1}{2}\eta_0 k R_{\mathrm{sap}} = 1{,}176\,\Omega$ ($R_{\mathrm{sap}}=24.985\,\mathrm{mm}$) and $\sim 1.3$--$1.4\times 10^6\times$ above the enclosing metal-shield reference scale ($\tfrac{1}{2}\eta_0 k R_{\mathrm{shield}}\approx 1{,}765$--$1{,}883\,\Omega$ for estimated shield radius $R_{\mathrm{shield}}\approx 37.5$--$40\,\mathrm{mm}$ from Fig.~2(a) of~\cite{Oxborrow2007}, distinct from the full 3D support distance $R_{\mathrm{out}}$).
+\item \textbf{3D superconducting quantum resonators (contextual comparison with Theorem~\ref{thm:rellich}(a)):} Real 3D superconducting quantum cavities operate in the surface-loss regime governed by $Q_{\mathrm{int}}^{-1} = R_s/G + p_{\mathrm{surf}}\tan\delta_{\mathrm{ox}} + Q_{\mathrm{seam}}^{-1}$~\cite{Wang2015,Kudra2020}, where Theorem~\ref{thm:rellich}(a) bounds the achievable $(G, p_{\mathrm{surf}})$ frontier on every strictly star-shaped $C^{1,1}$ or bounded convex Lipschitz vacuum enclosure. For an ideal unperturbed cylindrical $\mathrm{TE}_{011}$ mode, $E_n \equiv 0$ on $\partial\Omega$, so Theorem~\ref{thm:rellich}(a) gives $p_{\mathrm{surf}} = 0$ identically (sitting on the $p_{\mathrm{surf}} = 0$ axis of~\eqref{eq:quantum_tradeoff}). In Reagor et al.~\cite{Reagor2013}, bulk 5N5 aluminum cylindrical cavities (C1, C2, with lifted $\mathrm{TE}_{011}$/$\mathrm{TM}_{111}$ degeneracy) reach $Q_{\mathrm{int}} = 6.09$--$7.40\times 10^8$ on $\mathrm{TE}_{011}$ (where Reagor et al.\ discuss seam/surface-current loss as a possible non-dielectric mechanism behind their $43.5\times$ gap over $\mathrm{TM}_{111}$ requiring further investigation); their Eq.~(1) defines a separate literature dielectric-participation estimate $p_{\mathrm{diel}} = \varepsilon_r t \int_{\partial\Omega}|E|^2\dd S / \int_\Omega|E|^2\dd V$ (quoted as $2\times 10^{-6}$ for rectangular $\mathrm{TE}_{101}$ and $4\times 10^{-10}$ for a shape-perturbed cylindrical $\mathrm{TE}_{011}$ cavity at $\varepsilon_r=10, t=1\,\mathrm{nm}$), which differs by $\varepsilon_r^2$ from Theorem~\ref{thm:rellich}(a)'s vacuum-field normal-displacement functional $p_{\mathrm{surf}} = (t/\varepsilon_r)\int_{\partial\Omega}|E_{n,\mathrm{vac}}|^2\dd S / \int_\Omega|\E|^2\dd V$~\cite{Wang2015} unless $E$ in~\cite{Reagor2013} is evaluated inside the oxide ($E_{n,\mathrm{ox}}=E_{n,\mathrm{vac}}/\varepsilon_r$), and is therefore treated strictly as a separately defined literature estimate, without numerical identification with $p_{\mathrm{surf}}$. Meanwhile, vacuum oxide-dissolution baking of 1.3\,GHz TESLA Nb cavities~\cite{Romanenko2020} ($G=268\,\Omega$) achieves photon lifetimes up to $\tau \approx 2\,\mathrm{s}$ ($Q_0 = \omega\tau \approx 1.6\times 10^{10}$) in the millikelvin few-photon regime and $Q_0 > 2\times 10^{11}$ at $T\approx 1.4\,\mathrm{K}$.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Comparison of Theorems~\ref{thm:crab}, \ref{thm:rellich}(b), and~\ref{thm:dielectric} (with Remark~\ref{rem:diel_ext}) against published crab/deflecting cavities (EM-simulated RF designs; contextual periodic reference bounds at cavity length $L$), axion haloscopes, and cryogenic sapphire WGM resonators, indicating the provenance of each tested observable.}
+\label{tab:multi_data}
+\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.09\textwidth}>{\raggedright\arraybackslash}p{0.1\textwidth}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}@{}}
+\toprule
+\textbf{Cavity / Resonator} & \textbf{Metric} & \textbf{Published} & \textbf{Reference / Exact Bound} & \textbf{Ratio} & \textbf{Scope \& Provenance} \\
+\midrule
+HL-LHC DQW SPS (401\,MHz)~\cite{VerduAndres2018} & $R_\perp/Q$ ($\Omega$) & 429.3 & 18,967 (pure-E: 5,175) & 0.083 (pure-E) & Contextual Thm.~\ref{thm:crab} (sim.) \\
+HL-LHC DQW PoP (400\,MHz, SPS $L$)~\cite{Xiao2015} & $R_\perp/Q$ ($\Omega$) & 406.0 & 19,013 (pure-E: 5,186) & 0.078 (pure-E) & Contextual Thm.~\ref{thm:crab} (sim.) \\
+eRHIC DQW (338\,MHz)~\cite{VerduAndres2018eRHIC} & $R_\perp/Q$ ($\Omega$) & 364.0 & 9,615 (pure-E: 2,625) & 0.139 (pure-E) & Contextual Thm.~\ref{thm:crab} (sim.) \\
+eRHIC WOW (338\,MHz)~\cite{VerduAndres2018eRHIC} & $R_\perp/Q$ ($\Omega$) & 344.0 & 40,143 (pure-E: 10,961) & 0.031 (pure-E) & Contextual Thm.~\ref{thm:crab} (sim.) \\
+\midrule
+ADMX Empty Cyl.\ $\mathrm{TM}_{010}$ (460\,MHz)~\cite{Brubaker2018} & $C\cdot G$ ($\Omega$) & 250.8 & 453.0 ($\tfrac{1}{2}\eta_0 k R_{\max}$) & 0.554 (69.2\% $\infty$) & Direct Thm.~\ref{thm:rellich}(b) (anal.) \\
+QUAX NbTi $\mathrm{TM}_{010}$ (9.08\,GHz)~\cite{Alesini2019} & $C\cdot G$ ($\Omega$) & 263.7 & 467.8 ($\tfrac{1}{2}\eta_0 k R_{\max}$) & 0.564 & Direct Thm.~\ref{thm:rellich}(b) (EM sim.) \\
+\midrule
+QUAX Sapphire $\mathrm{TM}_{030}$ (4.2\,K)~\cite{DiVora2022} & $G_c$ ($\Omega$) & $5.31\times 10^4$ & 1,179 (cyl.\ ref.) & $45.1\times$ above ref. & Contextual Thm.~\ref{thm:dielectric} (FEM $Q_c$) \\
+UWA Sapphire $\mathrm{WGE}_{14,0,0}$~\cite{Oxborrow2007} & $G_c$ ($\Omega$) & $2.45\times 10^9$ & 1,176 ($R_{\mathrm{sap}}$; $\sim 1.8\,\mathrm{k}\Omega$ shield) & $2.08\times 10^6\times$ ($R_{\mathrm{sap}}$) & Contextual Thm.~\ref{thm:dielectric} (FEM/model) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Independent Symbolic and Full 3D Vector-Maxwell Numerical Verification}\label{sec:numerics}
+
+To complement the analytical proofs and published cavity benchmarks, we perform two independent computational checks: (i) symbolic and closed-form verification of selected Bessel/Lommel integrals, $\mathrm{HEM}_{11}$ bore-energy quadratic forms, stress-tensor divergence identities, and coaxial, warping, and dielectric limits; and (ii) independent finite-element and full 3D non-axisymmetric staggered-Yee curl--curl eigenvalue simulations across geometries with no closed-form analytical solution.
+
+\subsection{Analytical \& Symbolic Benchmarks}\label{sec:num_analytic}
+Selected analytical identities and closed-form benchmarks from Master Lemma~\ref{lem:master} and Theorems~\ref{thm:accel}--\ref{thm:dielectric} have been cross-checked symbolically (exact algebraic zero) and numerically (to $10^{-7}$--$10^{-16}$ relative accuracy on closed-form Bessel/Fourier identities and $2.8\times 10^{-6}$--$1.2\times 10^{-5}$ on 1D radial finite-difference graded-sphere solves, distinct from the 40-case dielectric-sphere sweep (32 exact concentric-interface solutions, 4 empty controls, and 4 graded $P_1$-FEM spheres) in Section~\ref{sec:num_fem}):
+\begin{itemize}
+\item \textbf{Theorem~\ref{thm:accel}:} Symbolic verification of the Lommel integrals, $\Phi_E - \Phi_H = \tfrac{2}{\kappa a}I_0(\kappa a)I_1(\kappa a)$, and $\beta\to 1$ limits, exact finite-$\delta$ convergence of the inductive-jacket model (evaluated at $ka = 0.953$, $\mu_r = 10 \to 10^4$ converging from $78.99\%$ to $99.98\%$ of the Theorem~\ref{thm:accel} ceiling with equipartition error $<10^{-6}$), and tail-converged evaluation of Corollary~\ref{cor:finite_pipe} on a single-cell $1.3\,\mathrm{GHz}$ open-pipe geometry ($a=35\,\mathrm{mm}$, $L=115.38\,\mathrm{mm}$: $899.31\,\Omega$ finite open-pipe ceiling at optimal ramp $\delta = 13.99\,\mathrm{mm}$, integrated to cutoff $64{,}000\,\mathrm{m}^{-1}$ and converged within $10^{-3}\,\Omega$, for contextual comparison with the published 9-cell TESLA per-cell $R/Q = 115.1\,\Omega$, i.e.\ $1{,}036\,\Omega/9$~\cite{Padamsee2008}, distinct from the periodic-cell $993\,\Omega/\mathrm{m}$ value in~\cite{Shemelin2022}).
+\item \textbf{Theorem~\ref{thm:crab}:} Symbolic verification of all eight vacuum Maxwell equations, the complex-$s$ $\mathrm{HEM}_{11}$ bore-energy quadratic forms~\eqref{eq:crab_UE}--\eqref{eq:crab_UH}, the in-phase cusp $|\ReOp(\overline{E}_\perp s)|$ at $s=0$, and the $4\times$ pure-E/B ceiling ratio as $ka\to 0$, together with symbolic and numerical verification of Remark~\ref{rem:crab_beta}'s arbitrary-$\beta$ phase reduction $B = \tau A$ along $A = 2i\gamma E_\perp$ (at $\beta=0.99$, $ka=0.352$, $B=-A$ achieves balanced $U_E = U_H = 0.2846$ vs.\ $2526.8$ at $B=0$, the real-$B$ constrained minimum for real $E_\perp$, converging smoothly to Theorem~\ref{thm:crab}'s $\beta=1$ minimum $0.2813$ as $\beta\to 1^-$).
+\item \textbf{Theorem~\ref{thm:rellich}:} Symbolic verification of the 3D Maxwell stress divergence $\partial_j T_{ij} = -\tfrac{1}{4}(\partial_i\varepsilon)|\E|^2$, numerical verification of $\tfrac{\eta_0 k R}{2G} - \tfrac{R\varepsilon_r^{\mathrm{ox}}}{2t_{\mathrm{ox}}}p_{\mathrm{surf}} = 1$ to machine precision ($|\mathrm{LHS}-1| \le 4.44\times 10^{-16}$) on non-unit-radius spherical $\mathrm{TE}_{101}$, $\mathrm{TE}_{201}$, $\mathrm{TM}_{101}$, and $\mathrm{TM}_{201}$ modes, alongside exact verification of Helmholtz interior-to-wall field ratios (spherical $\mathrm{TM}_{101}$: $|\Bv|$ $+12.57\%$, $|\E|$ $+136.04\%$; spherical $\mathrm{TE}_{101}$: $|\Bv|$ $+206.89\%$; infinite cylindrical $\mathrm{TM}_{010}$ sidewall: $|\Bv|$ $+12.08\%$, whereas closed pillbox endcaps attain the interior peak).
+\item \textbf{Theorem~\ref{thm:sumrules}:} Closed-form multi-mode summation checks on (i) circular cylinder ($95.68\%$ single-mode saturation of $R^2/(8c^2)$), (ii) sphere ($C_n = 4/(x_n^2-2)$ gives $\sum_{n=1}^{120} C_n/x_n^2 = 0.0999999922$ vs.\ $1/10$, absolute error $7.82\times 10^{-9}$, relative error $7.82\times 10^{-8}$, $96.12\%$ single-mode saturation on the $\zhat$-aligned axion-bright $m=0$ mode of the 3-fold degenerate $\mathrm{TM}_{1m1}$ multiplet), (iii) square prism $[-1,1]^2$ (exact Saint-Venant warping deficit $15.6538\%$ of $I_{zz}/(4c^2 V)$, matching the double-Fourier eigenmode sum to relative error $1.22\times 10^{-8}$), and (iv) concentric coaxial tuning-rod cylinder ($a/R=0.3$: topological $\mathcal{H}_M$ deficit $\tfrac{R^2-a^2}{8c^2\ln(R/a)}$ accounts for $69.34\%$ of $I_{zz}/(4c^2 V)$, matching 80 exact Bessel--Neumann $\mathrm{TM}_{0n0}$ modes to relative error $3.13\times 10^{-7}$), plus symbolic verification (exact algebraic zero) of both straight-pipe formulas $L_{\mathrm{ind}}(\mathcal{B}_\rho;r_b) = \tfrac{\mu_0 L}{2\pi}(\ln(\rho/r_b)+\tfrac{1}{4})$ and $L_\perp(\mathcal{B}_\rho;r_b) = \tfrac{\mu_0 L}{2\pi}(\tfrac{4}{3r_b^2} - \tfrac{1}{\rho^2})$ together with exact $r_b$-cancellation in $\Delta L_{\mathrm{ind}}$ and $\Delta L_\perp$.
+\item \textbf{Theorem~\ref{thm:dielectric}:} Symbolic verification of the anisotropic Loewner interface jump identity (Remark~\ref{rem:diel_ext}) and concentric dielectric-sphere TE and TM boundary-value solutions ($\varepsilon_r=10$, $b/R=0.5$) matching~\eqref{eq:diel_rellich} to $\le 2.7\times 10^{-15}$ ($G_c/(\tfrac{1}{2}\eta_0 k R_{\mathrm{out}}) = 5.46$ TE core vs.\ $0.71$ TE liner; $1.31$ TM core vs.\ $0.51$ TM liner), while 1D radial finite-difference eigenmodes of smoothly graded spheres $\varepsilon(r)=(1+(r/R)^2)^{-\gamma}$ match the radial Rellich identity to $2.8\times 10^{-6}$--$1.24\times 10^{-5}$ ($1.305 \le 2.00$ for $\gamma=+1$ core with $\alpha=1$; $0.778 \le 1.00$ for $\gamma=-1$ radially increasing liner with $\alpha=0$), complementing the 40-case $P_1$-FEM regularized power-law sweep below.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_accel_crab.pdf}
+\caption{\textbf{Accelerator and crab-cavity clear-bore ceilings (Theorems~\ref{thm:accel} and~\ref{thm:crab}).} (a)~Theorem~\ref{thm:accel} standing-wave ($\sigma_{\mathrm{wave}}=1$) and traveling-wave ($\sigma_{\mathrm{wave}}=2$) clear-bore $(R/Q)'_{\mathrm{linac}}$ ceilings at $1.3\,\mathrm{GHz}$ ($\beta=1$) versus iris radius $a$, compared against published 1.3\,GHz SW/TW SRF cavities~\cite{Shemelin2022,Geng2019} and our $H^1_{\mathrm{axi}}$-conforming $P_1$-FEM sweeps ($f=0.73$--$1.20\,\mathrm{GHz}$, $\beta_{\mathrm{sync}}=0.56$--$0.93$ SW; $1.10$--$1.16\,\mathrm{GHz}$, $\beta_{\mathrm{sync}}=0.85$--$0.89$ TW). (b)~Theorem~\ref{thm:crab} hybrid $\mathrm{HEM}_{11}$ bore-energy floor along the real in-phase imbalance section $\theta=\ReOp(s/E_\perp)$ ($\ImOp(s/E_\perp)=0$) at $ka=0.352$ (HL-LHC DQW), showing the non-smooth V-shaped cusp at the 50/50 kick optimum ($s=0$) and the $3.67\times$ ($\to 4\times$ as $ka\to 0$) ceiling ratio at the idealized pure-E/B endpoints ($s/E_\perp = \pm 1$).}
+\label{fig:accel_crab}
+\end{figure}
+
+\subsection{Axisymmetric FEM, Dielectric-Sphere \& 11-Geometry Spectral Sweeps}\label{sec:num_fem}
+
+To test our boundary-stress, warping, topological, and dielectric laws on non-trivial cavity shapes lacking closed-form solutions, we performed three systematic numerical sweeps:
+\begin{enumerate}
+\item \textbf{Periodic axisymmetric FEM accelerating-cell sweep (Theorems~\ref{thm:accel} and~\ref{thm:rellich}):} Using a custom $H^1_{\mathrm{axi}}$-conforming linear ($P_1$) triangular axisymmetric TM curl--curl eigensolver formulated in $u = r^2 w$ ($H_\phi = r w$) with exact 7-point degree-5 Dunavant Gauss quadrature (eliminating any $1/r$ axis singularity; calibrated on the closed $\mathrm{TM}_{010}$ pillbox at $h=0.0035\,\mathrm{m}$ to $f=1300.007\,\mathrm{MHz}$ vs.\ exact $1300.000\,\mathrm{MHz}$, $R/Q=195.92\,\Omega$, $G=256.58\,\Omega$, and Rellich residual $1.41\times 10^{-5}$), we solved 12 periodic SW ($\psi=180^\circ$) and TW ($\psi=120^\circ$) runs covering 11 distinct smooth $C^\infty(\R)$ periodic geometries (with 8 distinct radially star-shaped ones, since the $d_{\mathrm{re}}=0$ re-entrant baseline duplicates the $a=30\,\mathrm{mm}$ elliptical cell), all with $r'(\pm L/2)=0$ identically (zero corners anywhere, strictly inside Theorem~\ref{thm:rellich}'s $C^{1,1}$ hypothesis): smooth elliptical profiles $r(z)=a+(R_{\mathrm{eq}}-a)\cos^2(\pi z/L)$ ($a=30,35,45\,\mathrm{mm}$, $R_{\mathrm{eq}}=130,135,142\,\mathrm{mm}$), smoothly windowed corrugated walls $r(z)=a+(R_{\mathrm{eq}}-a)\cos^2(\pi z/L)(0.85+0.15\cos(2\pi m z/L))$ ($m=3,5$, $R_{\mathrm{eq}}=138\,\mathrm{mm}$, sampled polygon $\min r n_r \ge +16.9\,\mathrm{mm}>0$), and a single continuous $C^\infty(\R)$ re-entrant fold family parametrized on $t\in[0,\pi]$ by $r(t)=a+(R_{\mathrm{eq}}-a)\frac{1+\cos t}{2}$, $z(t)=\frac{L}{2}(\frac{t}{\pi}+d_{\mathrm{re}}\sin(2t))$ ($a=30\,\mathrm{mm}$, $R_{\mathrm{eq}}=130\,\mathrm{mm}$, $d_{\mathrm{re}}\in\{0.00,0.25,0.35,0.45\}$, whose $d_{\mathrm{re}}=0$ limit coincides identically with the $a=30\,\mathrm{mm}$ smooth elliptical cell; Table~\ref{tab:sim_axi} and Fig.~\ref{fig:reentrant_quantum}(a)). Two-level mesh refinement ($h=0.0070\to 0.0035\,\mathrm{m}$), using exact Sutherland--Hodgman triangle clipping against the constant-radius bore $r=a$ with $6\times 6$ tensor Gauss--Legendre Duffy quadrature (exact on triangles through polynomial degree 10; $a_{\mathrm{eff}}=a$ to $2\times 10^{-16}$, empirical backward-harmonic leakage $7.86\times 10^{-17}$ on the synthetic test mode $E_z = I_0(\kappa r)e^{-i\pi z/L}$, and cross-checked against direct on-axis $r=0$ integration to $<0.5\%$), yields pillbox Rellich convergence $5.29\times 10^{-5}\to 1.41\times 10^{-5}$ (factor $3.74\times$, empirical order $1.90$, frequency drift $1.44\times 10^{-5}$, $R/Q$ drift $0.002\%$, $B_{\mathrm{pk}}/|E_{\mathrm{acc}}|$ drift $0.044\%$) and periodic-cell convergence orders $0.77$--$1.54$ (elliptical SW cell with $a=35\,\mathrm{mm}$: Rellich $1.35\times 10^{-3}\to 4.83\times 10^{-4}$, order $1.48$, frequency drift $2.57\times 10^{-4}$, $R/Q$ drift $0.255\%$, $B_{\mathrm{pk}}/|E_{\mathrm{acc}}|$ drift $0.143\%$; re-entrant cell with $d_{\mathrm{re}}=0.25$: Rellich $7.74\times 10^{-4}\to 4.54\times 10^{-4}$, order $0.77$, frequency drift $4.93\times 10^{-4}$, $R/Q$ drift $0.025\%$, $B_{\mathrm{pk}}/|E_{\mathrm{acc}}|$ drift $0.132\%$; re-entrant cell with $d_{\mathrm{re}}=0.35$: Rellich $1.14\times 10^{-3}\to 3.90\times 10^{-4}$, order $1.54$, frequency drift $1.21\times 10^{-3}$, $R/Q$ drift $0.040\%$, $B_{\mathrm{pk}}/|E_{\mathrm{acc}}|$ drift $0.310\%$). Across all 12 smooth periodic cells the discrete Rellich identity residual spans $0.027\%$--$1.50\%$ ($0.027\%$--$0.11\%$ on SW elliptical and re-entrant cells, $0.14\%$--$1.50\%$ on TW and $m=3,5$ corrugated cells). All 12 periodic cells obey Theorem~\ref{thm:accel} (Fig.~\ref{fig:accel_crab}(a)), and strictly all 9 radially star-shaped $C^\infty$ periodic cells obey Theorem~\ref{thm:rellich}(c) ($G\cdot(R/Q)$ ratios $0.021$--$0.065$) and the nonnegative-stress radially star-shaped floor~\eqref{eq:bpk_floor} ($B_{\mathrm{pk}}/|E_{\mathrm{acc}}|$ is at least the square root of the right-hand side; neither the closed pillbox nor the 3 non-star-shaped re-entrant cells $d_{\mathrm{re}}\in\{0.25,0.35,0.45\}$ fall under those periodic star-shaped hypotheses). Across the four sampled fold values $d_{\mathrm{re}}\in\{0.00,0.25,0.35,0.45\}$ along this $C^\infty$ wall family (cell volume $2.77\to 3.41\times 10^{-3}\,\mathrm{m}^3$; sampled $\min r n_r: +20.5\to -46.9\,\mathrm{mm}$; resonant frequency $1138.7\to 732.6\,\mathrm{MHz}$, $\beta_{\mathrm{sync}}=0.876\to 0.564$), the integrated surface-electric Rellich stress fraction $\mathcal{I}_E/(4U) := \oint r n_r \varepsilon_0|E_n|^2\dd S / (4U)$ decreases monotonically across zero from $+0.355$ ($d_{\mathrm{re}}=0$) through $+0.060$ ($d_{\mathrm{re}}=0.25$) to $-0.075$ ($d_{\mathrm{re}}=0.35$) and $-0.211$ ($d_{\mathrm{re}}=0.45$)---while peak wall $B_{\mathrm{pk}}/|E_{\mathrm{acc}}|$ increases across these four samples ($5.37\to 5.78\to 6.28\to 7.00\,\mathrm{mT}/(\mathrm{MV/m})$) due to geometric field concentration on the smooth fold---cleanly illustrating Theorem~\ref{thm:rellich}(d)'s necessity condition (breaking $r n_r\ge 0$ is necessary for $\mathcal{I}_E < 0$, and negative $\mathcal{I}_E$ does not by itself guarantee lower $B_{\mathrm{pk}}/|E_{\mathrm{acc}}|$). Conversely, $m=3,5$ smooth wall corrugations ($R_{\mathrm{eq}}=138\,\mathrm{mm}$, $a=35\,\mathrm{mm}$) give lower $G$ ($140.8, 127.1\,\Omega$, vs.\ $178.0\,\Omega$ on the $a=35\,\mathrm{mm}$, $R_{\mathrm{eq}}=135\,\mathrm{mm}$ smooth elliptical cell) while remaining strictly below the corrugation-immune $G\cdot(R/Q)$ ceiling~\eqref{eq:grq_ceiling} (ratios $0.041$ and $0.038$ using exact $R_{\max}=138.0\,\mathrm{mm}$).
+
+\item \textbf{11-geometry Saint-Venant warping \& coaxial $\mathcal{H}_M$ deficit sweep (Theorem~\ref{thm:sumrules}):} Solving the 2D Dirichlet Laplacian and Neumann warping PDEs across 7 simply connected cross-sections (circle, hexagon, ellipses, square, stadium, equilateral triangle) and 4 coaxial tuning-rod annuli ($a/R\in\{0.1,0.2,0.3,0.5\}$, using 45-mode 1D radial $P_1$-FEM eigensolutions; Fig.~\ref{fig:axion_sumrule}) confirms~\eqref{eq:axion_sumrule}--\eqref{eq:coax_deficit} to $0.08\%$--$0.81\%$ on 2D FEM polygons (normalized by $I_{zz}/(4A)$), with 45-mode coaxial modal sums matching~\eqref{eq:coax_deficit} to relative error $3.28\times 10^{-6}$--$4.35\times 10^{-6}$ (relative to $\sum C_n/k_n^2$; static-FEM identity residual $2.2\times 10^{-7}$--$1.6\times 10^{-6}$ normalized by $I_{zz}/(4A)$). The warping deficit rises monotonically from $0.00\%$ (circle) through $4.19\%$ (hexagon), $15.54\%$ (square), and $35.44\%$ (stadium) to $39.70\%$ (equilateral triangle; exact continuum $40.00\%$), while inserting an axisymmetric coaxial tuning rod ($b_1=1$, $\nabla\psi\equiv\mathbf{0}$) creates a purely topological $\mathcal{H}_M$ deficit climbing from $42.57\%$ ($a/R=0.1$) to $69.34\%$ ($a/R=0.3$) and $86.56\%$ ($a/R=0.5$) of $I_{zz}/(4c^2 V)$.
+
+\item \textbf{40-case piecewise and smoothly graded dielectric-sphere sweep (Theorems~\ref{thm:rellich}(a) and~\ref{thm:dielectric}):} Solving the exact concentric dielectric-sphere TE/TM boundary-value problem across 32 dielectric-interface cases ($\varepsilon_{\mathrm{in}}/\varepsilon_{\mathrm{out}}\in[1/15,15]\setminus\{1\}$ and $b/R\in\{0.5,0.7\}$) plus 4 empty-sphere controls and 4 smoothly graded power-law spheres ($\alpha\in\{0,0.5,1.0,1.5\}$ via 1D radial $P_1$-FEM at $N=500$, distinct from the 1D finite-difference checks in Section~\ref{sec:num_analytic}; Fig.~\ref{fig:dielectric_dichotomy}) matches the piecewise interface Rellich identity~\eqref{eq:diel_rellich} to $10^{-14}$--$10^{-16}$ (and the 1D $P_1$-FEM graded-sphere identity to $\le 5.3\times 10^{-5}$). Every wall-liner mode stays strictly below the empty ceiling with $G_c/(\tfrac{1}{2}\eta_0 k R_{\mathrm{out}})\in[0.328,0.803] < 1$, whereas dielectric cores range from $0.872\times$ (low-contrast $\mathrm{TM}_{101}$, $\varepsilon_{\mathrm{in}}=2, b/R=0.7$, illustrating that $\mathcal{I}_\Gamma>0$ is necessary rather than unconditionally sufficient) up to $6.25\times$ ($\mathrm{TE}_{101}$, $\varepsilon_{\mathrm{in}}=15$). Moreover, smoothly graded spheres numerically approach the Theorem~\ref{thm:dielectric}(b) ceiling $1/(1-\alpha/2)$ to $99.995\%$ ($\alpha=0$), $99.57\%$ ($\alpha=0.5$), $98.07\%$ ($\alpha=1.0$), and $89.50\%$ ($\alpha=1.5$), demonstrating numerical near-saturation of~\eqref{eq:graded_ceiling}.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{$H^1_{\mathrm{axi}}$-conforming $P_1$-FEM verification of Theorems~\ref{thm:accel} and~\ref{thm:rellich}(c)--(d) on 9 representative cells out of all 12 smooth $C^\infty(\R)$ periodic elliptical, smoothly windowed corrugated ($r n_r > 0$, $R_{\max}=138.0\,\mathrm{mm}$), and smooth re-entrant fold ($d_{\mathrm{re}}\in\{0.00,0.25,0.35,0.45\}$, fixed $R_{\mathrm{eq}}=130\,\mathrm{mm}$) accelerating cells (not shown: the elliptical SW cell with $a=45\,\mathrm{mm}$, which attains the quoted $G\cdot(R/Q)$ maximum ratio $0.065$, and the elliptical TW $120^\circ$ cells with $a=35$ and $45\,\mathrm{mm}$); $\min(r n_r)$ reports sampled mesh-polygon boundary minima, $B_{\mathrm{pk}}/|E_{\mathrm{acc}}|$ is a sampled FEM wall estimate evaluated at two interior Gauss points per boundary edge, and $G\cdot(R/Q)$ ceiling ratios are reported strictly on radially star-shaped $C^\infty$ periodic cells (``---'' denotes non-star-shaped cells outside Theorem~\ref{thm:rellich}(c)).}
+\label{tab:sim_axi}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Simulated Cell} & \textbf{Wave} & $\min(r n_r)$ (mm) & $R/Q$ ($\Omega$) & $R/Q$ / Ceil. & $G\cdot(R/Q)$ / Ceil. & $B_{\mathrm{pk}}/|E_{\mathrm{acc}}|$ ($\mathrm{mT}/(\mathrm{MV/m})$) & Surf.-$E_n$ Frac. \\
+\midrule
+Elliptical ($a=30$\,mm) & SW & $+20.46$ & 90.5 & 0.158 & 0.045 & 5.37 & $+0.355$ \\
+Elliptical ($a=30$\,mm) & TW $120^\circ$ & $+14.48$ & 81.5 & 0.108 & 0.021 & 4.66 & $+0.393$ \\
+Elliptical ($a=35$\,mm) & SW & $+22.72$ & 78.2 & 0.190 & 0.052 & 5.62 & $+0.381$ \\
+Corrugated ($m=3$, $a=35$) & SW & $+20.59$ & 81.8 & 0.210 & 0.041 & 6.41 & $+0.528$ \\
+Corrugated ($m=5$, $a=35$) & SW & $+16.95$ & 85.3 & 0.218 & 0.038 & 5.98 & $+0.406$ \\
+Re-entrant $d_{\mathrm{re}}=0.00$ & SW & $+20.46$ & 90.5 & 0.158 & 0.045 & 5.37 & $+0.355$ \\
+Re-entrant $d_{\mathrm{re}}=0.25$ & SW & $-16.78$ & 79.8 & 0.118 & --- & 5.78 & $+0.060$ \\
+Re-entrant $d_{\mathrm{re}}=0.35$ & SW & $-33.44$ & 74.2 & 0.100 & --- & 6.28 & $-0.075$ \\
+Re-entrant $d_{\mathrm{re}}=0.45$ & SW & $-46.86$ & 67.2 & 0.081 & --- & 7.00 & $-0.211$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig2_reentrant_quantum.pdf}
+\caption{\textbf{3D Rellich boundary-stress laws (Theorem~\ref{thm:rellich}).} (a)~Four-point smooth $C^\infty(\R)$ re-entrant fold sweep ($H^1_{\mathrm{axi}}$-conforming $P_1$-FEM, $R_{\mathrm{eq}}=130\,\mathrm{mm}$, $f=1138.7\to 732.6\,\mathrm{MHz}$ across $d_{\mathrm{re}}\in\{0.00,0.25,0.35,0.45\}$) demonstrating the $r n_r < 0$ sign flip of the integrated surface-electric Rellich stress fraction (from $+0.355$ down to $-0.211$) while peak wall $B_{\mathrm{pk}}/|E_{\mathrm{acc}}|$ increases across the four samples ($5.37\to 7.00\,\mathrm{mT}/(\mathrm{MV/m})$). (b)~Theorem~\ref{thm:rellich}(a) superconducting quantum-resonator $G$--$p_{\mathrm{surf}}$ frontier, with $X_{\mathrm{ox}}:=\tfrac{h_{\min}\varepsilon_r^{\mathrm{ox}}}{2t_{\mathrm{ox}}}p_{\mathrm{surf}}$ evaluated independently from the exact wall normal-electric field integral and attained identically (to $4.4\times 10^{-16}$) across the spherical TE and TM eigenmodes.}
+\label{fig:reentrant_quantum}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig3_axion_sumrule.pdf}
+\caption{\textbf{Exact 3D moment-of-inertia axion spectral sum rule (Theorem~\ref{thm:sumrules}).} (a)~Normalized spectral budget across 11 cavity cross-sections showing fundamental-mode saturation, higher modes, Saint-Venant warping deficit (up to $39.7\%$ FEM / $40.0\%$ exact in an equilateral triangle), and topological $\mathcal{H}_M$ tuning-rod deficit (up to $86.6\%$ at $a/R=0.5$). (b)~Exact coaxial tuning-rod formula~\eqref{eq:coax_deficit} versus 45-mode 1D radial $P_1$-FEM summation (relative error $3.28\times 10^{-6}$--$4.35\times 10^{-6}$).}
+\label{fig:axion_sumrule}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig4_dielectric_dichotomy.pdf}
+\caption{\textbf{Inhomogeneous dielectric-interface Rellich dichotomy and graded-index ceiling (Theorem~\ref{thm:dielectric}).} (a)~32 concentric-interface dielectric-sphere cases separating homogeneous wall liners ($\varepsilon_{\mathrm{in}}/\varepsilon_{\mathrm{out}}<1$, strictly below $1.0$) from dielectric cores ($\varepsilon_{\mathrm{in}}/\varepsilon_{\mathrm{out}}>1$, reaching up to $6.25\times$ on spheres and $>10^6\times$ relative to the crystal-radius reference scale $R_{\mathrm{sap}}$ in sapphire WGM models, distinct from the outer enclosure radius $R_{\mathrm{out}}$ of Theorem~\ref{thm:dielectric}; the 4 empty-sphere controls sit at the $\varepsilon_{\mathrm{in}}/\varepsilon_{\mathrm{out}}=1$ intersection, plotted in Fig.~\ref{fig:reentrant_quantum}(b)). (b)~4 smoothly graded 1D $P_1$-FEM spheres ($\alpha\in[0,1.5]$) numerically approaching the Theorem~\ref{thm:dielectric}(b) ceiling $1/(1-\alpha/2)$ to $89.5\%$--$99.995\%$.}
+\label{fig:dielectric_dichotomy}
+\end{figure}
+
+\subsection{Full 3D Non-Axisymmetric Staggered-Yee Curl--Curl Simulations}\label{sec:num_yee}
+
+To test Theorems~\ref{thm:accel}, \ref{thm:crab}, \ref{thm:rellich}(a)--(b), \ref{thm:sumrules}(A), and the empty-ceiling core-vs-liner breakout/suppression behavior of Theorem~\ref{thm:dielectric} on three-dimensional and non-axisymmetric cavities (including twisted, ellipsoidal, and periodic 3D cells lacking analytical or 2D-reduced solutions, alongside extruded-prism calibration geometries; while Theorem~\ref{thm:rellich}(c)--(d) and the full dielectric interface identity~\eqref{eq:diel_rellich} are verified by the smooth axisymmetric FEM and 32-case concentric-sphere sweeps above, and Theorem~\ref{thm:sumrules}(B)'s straight-pipe monopole and dipole inductance formulas are verified symbolically on $\mathcal{B}_\rho$), we implemented a mimetic $64^3$ staggered-Yee vector-Maxwell eigensolver ($811{,}200$ allocated edge entries on closed $64^3$ boxes and $802{,}880$ on $z$-periodic cells, with $216{,}859$--$565{,}326$ active degrees of freedom after PEC masking; FP64 for closed/standing-wave domains and complex128 for Bloch-periodic traveling waves) and applied it to 23 cavities (each verified to lie strictly inside the computational box with zero outer-face truncation). By discrete exterior calculus construction, the Yee curl ($C$) and gradient ($G$) operators satisfy $CG=0$ algebraically, verified numerically via randomized probe vectors to residual $\max\|CG\mathbf{v}\|/\|G\mathbf{v}\| \le 7.6\times 10^{-14}$ ($7.56\times 10^{-14}$) across all 23 simulated cavities; coupling Inverse-Operator Lanczos ($A_S^{-1}$) with Jacobi-preconditioned solenoidal Helmholtz--Hodge projection suppresses spurious gradient modes to $\max\mathrm{div\_err} \le 1.7\times 10^{-12}$ ($1.70\times 10^{-12}$, and $4.25\times 10^{-13}$ at $\varepsilon_r = 20$) with eigenmode residuals $\le 5.3\times 10^{-8}$ ($5.264\times 10^{-8}$) on all 17 vacuum/periodic cavities ($\le 1.24\times 10^{-10}$ on 16/17, max $1.233\times 10^{-10}$) and $\le 3.4\times 10^{-5}$ ($3.372\times 10^{-5}$) on all 6 high-contrast dielectric cavities. Crucially, solving the discrete linear system $A_S\uv = \zhat$ evaluates the discrete $64^3$-grid resolvent sum over all positive solenoidal modes, $\sum_{n=1}^{N_{\mathrm{sol}}} C_n/k_n^2 = V^{-1}\langle\zhat, A_S^{-1}\zhat\rangle$ (where the active edge counts above include gradient-kernel degrees of freedom), directly without modal truncation to requested CG tolerance $10^{-9}$ (achieved relative residuals $6.81\times 10^{-10}$--$9.53\times 10^{-10}$ across all 10 haloscope cavities, all $<10^{-9}$).
+
+Table~\ref{tab:sim_3d} summarizes representative outcomes across all 23 simulated 3D cavities (21 non-axisymmetric / 3D-warped geometries plus 2 axisymmetric calibration controls, the circular cylinder and the centered coaxial rod with $a/R=0.3$, with no violation of a bound where the hypotheses of the theorem hold):
+\begin{enumerate}
+\item \textbf{10 3D haloscope and quantum cavities (Theorems~\ref{thm:rellich} and~\ref{thm:sumrules}):} The ten are square, $1.4{:}1$ rectangular, hexagonal and equilateral prisms, a circular and an elliptical cylinder, a centered and an off-center coaxial rod, a triaxial ellipsoid, and a twisted square cavity. Volume-integrated 3D spectral sums (Theorem~\ref{thm:sumrules}, with $k_{\mathrm{ax}}$ denoting the selected brightest axion-coupling $\arg\max C_{n,h}$ eigenmode in the computed discrete Yee spectrum---where exact orthonormal discrete solenoidal eigenvectors have discrete form factors $C_{n,h}$ with $\sum_n C_{n,h}\le1$ by Bessel's inequality, so finding a converged Ritz vector with $C_{\max,h}>1/2$ across all 10 cavities provides strong numerical evidence of discrete single-mode dominance without asserting a rigorous continuum or near-degenerate eigenvector error certificate, e.g.\ $\mathrm{TM}_{110}$ at $k_{\mathrm{ax}}=4.902\,\mathrm{m}^{-1}$ on the tall square prism rather than the lower $C=0$ $\mathrm{TE}_{101}$ mode at $4.087\,\mathrm{m}^{-1}$) reproduce the exact $64/\pi^4 = 0.6570$ square-prism form factor ($C=0.6564$, $\mathrm{def}_{3\mathrm{D}} = 15.71\%$ vs.\ exact $15.65\%$, $0.06$ percentage points on the grid-aligned mesh) and establish the $64^3$ curved-wall Cartesian voxel-staircasing baseline on a circular cylinder ($\mathrm{def}_{3\mathrm{D}} = 3.93\%$ vs.\ exact continuum $0.00\%$ for any simply connected domain of revolution, Theorem~\ref{thm:sumrules}(3)). On non-axisymmetric curved 3D domains, the triaxial ellipsoid ($a=0.58, b=0.48$) yields $C=0.7180$ and $\mathrm{def}_{3\mathrm{D}} = 7.25\%$ (single-mode saturation $96.43\%$; exact continuum warping deficit $(a^2-b^2)^2/(a^2+b^2)^2 = 3.50\%$ via the exact 3D harmonic polynomial $\psi(x,y,z)=\tfrac{a^2-b^2}{2(a^2+b^2)}xy$ solving $\Delta\psi=0$, $\partial_n\psi=\Hv_0\cdot\nv$ for any $c_z>0$, with the $+3.76\%$ offset comparable to the $3.93\%$ circular-cylinder staircasing baseline), while a $57.8^\circ$ axially twisted square cavity ($0.7\,\mathrm{rad/m}$ twist over $L=1.44\,\mathrm{m}$) gives $\mathrm{def}_{3\mathrm{D}} = 18.04\%$ ($94.77\%$ single-mode, including an unseparated voxel-staircasing contribution) and an equilateral prism strictly enclosed inside the computational box ($I_{zz}/(4V) = 0.0224$ vs.\ exact continuum $0.0225$, $0.35\%$ geometry accuracy) gives $\mathrm{def}_{3\mathrm{D}} = 43.27\%$ (exact continuum $40.00\%$, with the $+3.27\%$ offset comparable to the $3.93\%$ circular-cylinder staircasing baseline), alongside large total numerical resolvent deficits on the centered coaxial tuning-rod cavity ($a/R=0.3$: total $64^3$ numerical deficit $\mathrm{def}_{3\mathrm{D}} = 72.27\%$ vs.\ exact continuum purely topological $\mathcal{H}_M$ deficit $69.34\%$ from~\eqref{eq:coax_deficit}, with the $+2.93$ percentage-point offset consistent with the $3.93\%$ circular-cylinder voxel-staircasing baseline; $98.20\%$ single-mode) and the off-center tuning-rod cavity (total $64^3$ numerical deficit $\mathrm{def}_{3\mathrm{D}} = 57.68\%$, combining the topological $\mathcal{H}_M$ deficit, non-axisymmetric warping from the rod displacement, and Cartesian staircasing). Because Cartesian voxel staircasing artificially biases tangential wall-surface $|\Hv_\tau|$ on curved PEC boundaries (whereas exact analytical spherical modes verify curved-wall $G$ and $G$--$p_{\mathrm{surf}}$ to $4.4\times 10^{-16}$, and smooth $H^1_{\mathrm{axi}}$-conforming $P_1$-FEM yields periodic Rellich residuals of $0.027\%$--$1.50\%$), we restrict our quantitative surface-$G_c$, $C\cdot G$, and $G$--$p_{\mathrm{surf}}$ comparisons strictly to grid-aligned outer-wall 3D boxes using the exact box support radii $h_{\max}=\max(L_x,L_y,L_z)/2$, $h_{\min}=\min(L_x,L_y,L_z)/2$, and $h_{\perp,\max}=\max(L_x,L_y)/2$: both the tall square prism ($C\cdot G/\text{ceil}=0.501$, $G$--$p_{\mathrm{surf}}$ $\mathrm{LHS}=1.785\ge 1$) and the $1.4{:}1$ rectangular prism ($C\cdot G/\text{ceil}=0.386$, $G$--$p_{\mathrm{surf}}$ $\mathrm{LHS}=1.631\ge 1$) obey Theorem~\ref{thm:rellich} with wide margin.
+\item \textbf{7 non-axisymmetric periodic 3D accelerating and deflecting cells (Theorems~\ref{thm:accel} and~\ref{thm:crab}):} Evaluating the $\pi$-mode ($\psi=\pi$) and $2\pi/3$-mode ($\psi=2\pi/3$) spatial harmonics on matched non-axisymmetric outer cross-sections with symmetric axis straddling across $(0,0)$ and exact inscribed voxel clear-bore radii $a_{\mathrm{grid}}$ ($a_{\mathrm{nom}}=35.0\,\mathrm{mm}$, giving $a_{\mathrm{grid}}=33.18\,\mathrm{mm}$ on the square-outer cell and $32.49\,\mathrm{mm}$ on the elliptical-outer cell) tuned to genuinely subluminal synchronous velocities ($\beta_{\mathrm{sync}} = kL/\psi = 0.942$ SW and $0.956$ TW on the square-outer cell; $0.912$ SW and $0.924$ TW on the elliptical-outer cell), switching from SW to TW increases $(R/Q)'_{\mathrm{linac}}$ by $+30.9\%$ on the square-outer cell ($1{,}114\to 1{,}458\,\Omega/\mathrm{m}$) and $+33.5\%$ on the elliptical-outer cell ($1{,}075\to 1{,}435\,\Omega/\mathrm{m}$), strictly below the exact subluminal Theorem~\ref{thm:accel} ceilings evaluated at $a_{\mathrm{grid}}$ ($3{,}766 / 7{,}463\,\Omega/\mathrm{m}$ and $4{,}031 / 7{,}991\,\Omega/\mathrm{m}$). All three 3D non-axisymmetric periodic dipole deflectors ($a_{\mathrm{nom}}=42.0\,\mathrm{mm}$, $a_{\mathrm{grid}}=38.27\,\mathrm{mm}$) are tuned to $|\beta_{\mathrm{sync}}-1|\le 1.7\times 10^{-4}$ for approximate $\beta\approx 1$ reference comparisons against the exact $\beta=1$ hybrid and pure-E/B ceilings of Theorem~\ref{thm:crab}, using the exact Theorem~\ref{thm:crab} Panofsky--Wenzel sign $V_\perp = \tfrac{1}{ik_z}\nabla_\perp V_z$ (rounded real-part parity ratio $\ReOp(V_\perp/(L E_\perp))\in[0.9998,1.0000]$ across all three cavities), full complex $(V_x,V_y)$ recording verifying true linear polarization ($|\ImOp(\overline{V}_x V_y)|/(|V_x|^2+|V_y|^2) \le 9.6\times 10^{-11}$), and symmetric axis straddling ($|\ImOp(s/E_\perp)| \le 1.5\times 10^{-11}$): capacitive-plate DQW-like ($ka_{\mathrm{grid}}=0.312$, $\beta=1.0002$, $\theta_{\mathrm{pol}}=+0.0^\circ$, $R_\perp/Q=355.3\,\Omega$, electric-dominated $s/E_\perp=+1.79 + 2.1\times 10^{-12}i$), inductive-pole ($ka_{\mathrm{grid}}=0.505$, $\beta=0.9999$, $\theta_{\mathrm{pol}}=-90.0^\circ$, $R_\perp/Q=236.9\,\Omega$, near-balanced $s/E_\perp=-0.009 + 5.1\times 10^{-12}i$), and square-outer $\mathrm{HEM}_{11}$ ($ka_{\mathrm{grid}}=0.720$, $\beta=1.0000$, $\theta_{\mathrm{pol}}=+17.9^\circ$ within the degenerate square dipole subspace, $R_\perp/Q=73.5\,\Omega$, $s/E_\perp=-0.58 - 1.4\times 10^{-11}i$); all three lie strictly below both the universal hybrid and pure-E/B ceilings evaluated at $a_{\mathrm{grid}}$ (as well as the $s$-dependent cusp ceiling~\eqref{eq:crab_cusp}).
+\item \textbf{6 non-axisymmetric 3D box cavities, one empty and five with a dielectric (Theorem~\ref{thm:dielectric}):} Inside the same grid-aligned rectangular metal box (represented half-widths $(0.54375, 0.43750, 0.39375)\,\mathrm{m}$, exact maximal support $h_{\max}=0.54375\,\mathrm{m}$, zero outer-wall staircasing; empty-box $k_1=4.6077\,\mathrm{m}^{-1}$ matches exact $\mathrm{TM}_{110}$ $4.6083\,\mathrm{m}^{-1}$ to $0.013\%$), evaluating the exact support ceiling $\tfrac{1}{2}\eta_0 k h_{\max}$ gives $0.545\times$ on the empty box. The smooth triaxial ellipsoidal core ($\varepsilon_r = 15$, $p_e=0.940$, smooth $C^\infty$ continuum interface) exceeds $\tfrac{1}{2}\eta_0 k h_{\max}$ by $6.55\times$ ($G_c = 2{,}306\,\Omega$ vs.\ $351.8\,\Omega$; note that for this 3D run we report only $G_c$ and $\tfrac{1}{2}\eta_0 k h_{\max}$, and not the surface-interface integral $\mathcal{I}_\Gamma$ or the wall-$E_n$ stress needed to evaluate~\eqref{eq:diel_rellich}--\eqref{eq:diel_core} directly; these relations are verified to $10^{-14}$--$10^{-16}$ across all 32 smooth concentric-sphere solutions in Section~\ref{sec:num_fem}). As numerical illustrations with sharp-edged rectangular interfaces beyond Theorem~\ref{thm:dielectric}(a)'s $C^{1,1}$-interface hypothesis (complementing the 32 smooth-$C^{1,1}$ dielectric-interface concentric-sphere cases above), the 6-wall dielectric liners ($\varepsilon_r = 4, 9.4$) stay strictly below $\tfrac{1}{2}\eta_0 k h_{\max}$ ($0.352\times$ and $0.273\times$), the low-filling-factor off-center core ($\varepsilon_r=9.4$, $p_e=0.256$) sits at $0.897\times < 1$ (illustrating that $\mathcal{I}_\Gamma>0$ is necessary rather than unconditionally sufficient), and the high-confinement off-center core ($\varepsilon_r = 20$, $p_e=0.964$) exceeds $\tfrac{1}{2}\eta_0 k h_{\max}$ by $4.50\times$ ($G_c = 1{,}185\,\Omega$ vs.\ $263.2\,\Omega$).
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Representative results from the 23-cavity $64^3$ double-precision staggered-Yee 3D vector-Maxwell simulations (randomized probe residual $\max\|CG\mathbf{v}\|/\|G\mathbf{v}\|\le 7.6\times 10^{-14}$, $\max\mathrm{div\_err}\le 1.7\times 10^{-12}$, no violation of a bound where the hypotheses hold; surface $G_c$ reported exclusively on grid-aligned outer PEC boxes using exact support $h_{\max}$; $^*$denotes sharp-edged rectangular dielectric interfaces serving as numerical illustrations beyond Theorem~\ref{thm:dielectric}(a)'s $C^{1,1}$ interface hypothesis).}
+\label{tab:sim_3d}
+\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.1\textwidth}@{}}
+\toprule
+\textbf{3D Cavity (Non-Axisymmetric \& Controls)} & \textbf{Law} & \textbf{Key Computed Observable} & \textbf{Exact Bound / Invariant} & \textbf{Ratio / Deficit} & \textbf{Outcome} \\
+\midrule
+Square / rect.\ ($1.4{:}1$) prisms ($64^3$) & Thm.~\ref{thm:rellich},\ref{thm:sumrules} & $C\cdot G=209.5$ / $196.5\,\Omega$ & $418.4$ / $509.0\,\Omega$; $\mathrm{LHS}=1.79,1.63$ & $\mathrm{def}_{3\mathrm{D}}=15.71\%$ / $24.28\%$ & obeyed \\
+Triaxial ellipsoid ($64^3$) & Thm.~\ref{thm:sumrules} & $C=0.718$, $\sum C_n/k_n^2=0.0263$ & $I_{zz}/(4V)=0.0283$ (exact warp $3.50\%$) & $\mathrm{def}_{3\mathrm{D}}=7.25\%$ ($96.4\%$ 1-mode) & obeyed \\
+Twisted square 3D ($57.8^\circ$, $64^3$) & Thm.~\ref{thm:sumrules} & $C=0.648$, $\sum C_n/k_n^2=0.0241$ & $I_{zz}/(4V)=0.0294$ (3D volume) & $\mathrm{def}_{3\mathrm{D}}=18.04\%$ ($94.8\%$ 1-mode) & obeyed \\
+Equilateral prism ($64^3$) & Thm.~\ref{thm:sumrules} & $C=0.590$, $\sum C_n/k_n^2=0.0127$ & $I_{zz}/(4V)=0.0224$ (exact warp $40.0\%$) & $\mathrm{def}_{3\mathrm{D}}=43.27\%$ ($92.4\%$ 1-mode) & obeyed \\
+Coaxial off-center / $a/R=0.3$ ($64^3$) & Thm.~\ref{thm:sumrules} & $C=0.533$ / $0.775$ (total grid def.) & $I_{zz}/(4V)=0.0380$ / $0.0398$ (exact $\mathcal{H}_M$: $69.34\%$) & $\mathrm{def}_{3\mathrm{D}}=57.68\%$ / $72.27\%$ & obeyed \\
+\midrule
+3D square accel.\ SW / TW ($\beta=0.94,0.96$) & Thm.~\ref{thm:accel} & $(R/Q)'=1{,}114$ / $1{,}458\,\Omega/\mathrm{m}$ & $3{,}766$ / $7{,}463\,\Omega/\mathrm{m}$ ($a_{\mathrm{grid}}$) & $0.296$ / $0.195$ ($+30.9\%$ TW) & obeyed \\
+3D ellip.-outer accel.\ SW / TW ($\beta=0.91,0.92$) & Thm.~\ref{thm:accel} & $(R/Q)'=1{,}075$ / $1{,}435\,\Omega/\mathrm{m}$ & $4{,}031$ / $7{,}991\,\Omega/\mathrm{m}$ ($a_{\mathrm{grid}}$) & $0.267$ / $0.180$ ($+33.5\%$ TW) & obeyed \\
+3D DQW-like / inductive / $\mathrm{HEM}_{11}$ ($|\beta-1|\le 1.7\times 10^{-4}$) & Thm.~\ref{thm:crab} & $R_\perp/Q=355.3$ / $236.9$ / $73.5\,\Omega$ & $14{,}105$ / $4{,}697$ / $1{,}888\,\Omega$ ($a_{\mathrm{grid}}$) & $0.025$ / $0.050$ / $0.039$ & reference at $\beta\approx 1$ \\
+\midrule
+3D box empty / edged liners$^*$ ($\varepsilon_r=4,9.4$) & Thm.~\ref{thm:dielectric} & $G_c=257.1$ / $123.5$ / $74.1\,\Omega$ & $471.9$ / $351.1$ / $271.1\,\Omega$ ($h_{\max}$) & $0.545$ / $0.352$ / $0.273 < 1$ & obeyed / illustration \\
+3D box edged core$^*$ ($\varepsilon_r=9.4$, $p_e=0.256$) & Thm.~\ref{thm:dielectric} & $G_c=299.6\,\Omega$ & $334.0\,\Omega$ ($h_{\max}$ ceil.) & $0.897\times < 1$ (low fill) & illustration \\
+3D box edged core$^*$ ($\varepsilon_r=20$, $p_e=0.964$) & Thm.~\ref{thm:dielectric} & $G_c=1{,}185.3\,\Omega$ & $263.2\,\Omega$ ($h_{\max}$ ceil.) & $\mathbf{4.50\times}$ core enhanc. & illustration \\
+3D box triaxial core ($\varepsilon_r=15$, $p_e=0.940$) & Thm.~\ref{thm:dielectric} & $G_c=2{,}305.5\,\Omega$ & $351.8\,\Omega$ ($h_{\max}$ ceil.) & $\mathbf{6.55\times}$ core enhanc. & consistent \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion and Limitations}\label{sec:discussion}
+
+Our five theorems organize a wide range of previously empirical cavity-engineering observations under a single self-adjoint 3D vector-Maxwell framework:
+\begin{enumerate}
+\item \textbf{Traveling-wave vs.\ standing-wave ceilings and the vacuum exterior gap:} Theorem~\ref{thm:accel} proves that the $2\times$ ratio between traveling-wave and real standing-wave clear-bore ceilings is a structural consequence of conjugation pairing of $\pm k_0$ harmonics in standing waves, independent of iris shape, while unique continuation prevents empty vacuum PEC walls from zeroing exterior electric energy.
+\item \textbf{Why idealized pure-field deflectors face a $4\times$ subwavelength ceiling penalty:} Theorem~\ref{thm:crab} shows that the relativistic Panofsky--Wenzel kick minimizes bore energy at an exact 50/50 split between $E_x$ and $-c B_y$ ($s=0$); enforcing the idealized pure-electric ($v=0$, $s=+E_\perp$) or pure-magnetic ($u=0$, $s=-E_\perp$) synchronous on-axis limit incurs a limiting factor-of-$4$ ceiling overhead as $ka\to 0$, providing a quantitative reference scale when contextualizing electric-dominated (TEM-like DQW, $\mathrm{TE}_{11}$-like RFD~\cite{DeSilva2013}) and magnetic-dominated (squashed-elliptical $\mathrm{TM}_{110}$ KEKB~\cite{VerduAndres2016}) finite crab-cavity designs.
+\item \textbf{Surface-electric stress in SRF and quantum cavities:} Theorem~\ref{thm:rellich} shows that surface normal electric stress $(\Xv\cdot\nv)\varepsilon_0|E_n|^2$ enters as a nonnegative penalty on every star-shaped metallic wall---either vanishing when $E_n=0$ (as in spherical $\mathrm{TE}_{mnl}$ or cylindrical $\mathrm{TE}_{0mn}$ quantum cavities, since general cylindrical $\mathrm{TE}_{lmn}$ modes with $l\neq 0$ can have $E_n\neq 0$) or reversing sign only when radial star-shapedness is broken ($\rv_\perp\cdot\nv < 0$ on electrically excited nose-cone regions).
+\item \textbf{Centroidal moment-of-inertia sum rule for 3D Maxwell cavities:} Theorem~\ref{thm:sumrules} replaces volume-constrained eigenvalue minimization with the exact inverse-$\omega^2$ sum rule $\sum_n C_n/\omega_n^2 \le I_{zz}/(4c^2 V)$, quantifying both non-axisymmetric Saint-Venant warping and the topological tuning-rod deficit $\mathcal{H}_M(\Omega)$ inherent to coaxial axion haloscopes.
+\item \textbf{Core-versus-liner design principle for dielectric resonators:} Theorem~\ref{thm:dielectric} and Remark~\ref{rem:diel_ext} prove that on a closed star-shaped $C^{1,1}$ or bounded convex Lipschitz cavity at constant permeability $\mu\equiv\mu_0$, within the piecewise-constant ($C^{1,1}$-interface, piecewise-$H^1$) and Lipschitz permittivity classes covered by Theorem~\ref{thm:dielectric} (excluding singular-continuous profiles outside $W^{1,\infty}$), surpassing the empty-cavity ceiling $G_c \le \tfrac{1}{2}\eta_0 k h_{\max}$ requires either a positive dielectric-interface jump $\mathcal{I}_\Gamma > 0$ (requiring a dielectric core $\varepsilon_{\mathrm{in}} > \varepsilon_{\mathrm{out}}$ whenever $\Gamma$ is star-shaped about $\xv_0$) or an inward-increasing radial permittivity gradient ($-(\xv-\xv_0)\cdot\nabla\ln\varepsilon > 0$, bounded by $(1-\alpha/2)^{-1}$ for $\alpha\in[0,2)$ and becoming unconstrained by~\eqref{eq:graded_ceiling} once $\alpha\ge 2$); by contrast, any homogeneous (piecewise-constant) dielectric wall liner whose $C^{1,1}$ interface is star-shaped about the \emph{same} center $\xv_0$ as the outer wall---as well as nested homogeneous outward-increasing shells about $\xv_0$ or radially non-decreasing Lipschitz liners with $(\xv-\xv_0)\cdot\nabla\varepsilon\ge 0$---can never surpass the empty-cavity ceiling $\tfrac{1}{2}\eta_0 k h_{\max}$ (whereas a radially graded coating with an inward permittivity gradient, such as $\varepsilon_r(r)\propto r^{-2}$ at $\alpha=2$, can overcome the negative interface jump and exceed $\tfrac{1}{2}\eta_0 k h_{\max}$, consistent with~\eqref{eq:rellich_general}).
+\end{enumerate}
+
+\paragraph{Scope and limitations.}
+All five laws assume passive, lossless, linear, time-invariant media ($\varepsilon,\mu > 0$, negligible dispersion/nonlinearity in the eigenmode limit) and ideal PEC boundary conditions for the modal field prior to perturbative surface-resistance ($R_s$) and loss-tangent ($\tan\delta$) evaluation. Theorems~\ref{thm:rellich} and~\ref{thm:dielectric} require $H^1(\Omega\setminus\Gamma)$ modal regularity, which is guaranteed for vacuum or Lipschitz-$\varepsilon$ closed $C^{1,1}$ or bounded convex Lipschitz cavities and for periodic $C^{1,1}$ continued waveguide walls $\partial\Omega_\infty$ or straight convex guides $\Omega_\infty = D\times\R$, and is assumed piecewise across interior $C^{1,1}$ dielectric interfaces $\Gamma\Subset\Omega$ in Master Lemma~\ref{lem:master}(C) and Theorem~\ref{thm:dielectric}(a) (whereas sharp non-convex metallic edges, including periodically continued cells whose walls kink at $z=\pm L/2$, fall outside the $H^1$ hypothesis; Remark~\ref{rem:corners}). Finally, Theorem~\ref{thm:accel}(2) and Theorem~\ref{thm:crab}(2) bound the synchronous clear-bore energy without adding the vacuum exterior energy forced by unique continuation; obtaining tighter shape-dependent lower bounds on the vacuum exterior energy remains an attractive open problem.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{49}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Padamsee et~al.(2008)Padamsee, Knobloch, and Hays]{Padamsee2008}
+Hasan Padamsee, Jens Knobloch, and Tom Hays.
+\newblock \emph{RF Superconductivity for Accelerators}.
+\newblock Wiley-VCH, Weinheim, 2nd edition, 2008.
+
+\bibitem[Verd{\'u}-Andr{\'e}s et~al.(2018)Verd{\'u}-Andr{\'e}s, Artoos,
+  Belomestnykh, Ben-Zvi, Boulware, Burt, Calaga, Capelli, Delayen, Grimm,
+  et~al.]{VerduAndres2018}
+S.~Verd{\'u}-Andr{\'e}s, K.~Artoos, S.~Belomestnykh, I.~Ben-Zvi, C.~Boulware,
+  G.~Burt, R.~Calaga, O.~Capelli, J.~Delayen, T.~Grimm, et~al.
+\newblock Design and vertical tests of double-quarter wave cavity prototypes
+  for the high-luminosity {LHC} crab cavity system.
+\newblock \emph{Physical Review Accelerators and Beams}, 21:\penalty0 082002,
+  2018.
+\newblock \doi{10.1103/PhysRevAccelBeams.21.082002}.
+
+\bibitem[Shemelin et~al.(2022)Shemelin, Padamsee, and Yakovlev]{Shemelin2022}
+V.~Shemelin, H.~Padamsee, and V.~Yakovlev.
+\newblock Optimization of a traveling wave superconducting rf cavity for
+  upgrading the {I}nternational {L}inear {C}ollider.
+\newblock \emph{Physical Review Accelerators and Beams}, 25:\penalty0 021001,
+  2022.
+\newblock \doi{10.1103/PhysRevAccelBeams.25.021001}.
+
+\bibitem[Sikivie(1983)]{Sikivie1983}
+P.~Sikivie.
+\newblock Experimental tests of the ``invisible'' axion.
+\newblock \emph{Physical Review Letters}, 51:\penalty0 1415--1417, 1983.
+\newblock \doi{10.1103/PhysRevLett.51.1415}.
+
+\bibitem[Sikivie(1985)]{Sikivie1985}
+P.~Sikivie.
+\newblock Detection rates for ``invisible''-axion searches.
+\newblock \emph{Physical Review D}, 32:\penalty0 2988--2991, 1985.
+\newblock \doi{10.1103/PhysRevD.32.2988}.
+
+\bibitem[Brubaker(2018)]{Brubaker2018}
+Benjamin~M. Brubaker.
+\newblock First results from the {HAYSTAC} axion search, 2018.
+\newblock arXiv:1801.00835.
+
+\bibitem[Alesini et~al.(2019)Alesini, Braggio, Carugno, Crescini, D'Agostino,
+  Di~Gioacchino, Di~Vora, Falferi, Gallo, Gambardella, Gatti, Iannone, Lamanna,
+  Ligi, Lombardi, Mezzena, Ortolan, Pengo, Pompeo, Rettaroli, Ruoso, Silva,
+  Speake, Taffarello, and Tocci]{Alesini2019}
+D.~Alesini, C.~Braggio, G.~Carugno, N.~Crescini, D.~D'Agostino,
+  D.~Di~Gioacchino, R.~Di~Vora, P.~Falferi, S.~Gallo, U.~Gambardella, C.~Gatti,
+  G.~Iannone, G.~Lamanna, C.~Ligi, A.~Lombardi, R.~Mezzena, A.~Ortolan,
+  R.~Pengo, N.~Pompeo, A.~Rettaroli, G.~Ruoso, E.~Silva, C.~C. Speake,
+  L.~Taffarello, and S.~Tocci.
+\newblock Galactic axions search with a superconducting resonant cavity.
+\newblock \emph{Physical Review D}, 99:\penalty0 101101, 2019.
+\newblock \doi{10.1103/PhysRevD.99.101101}.
+
+\bibitem[Jeong et~al.(2022)Jeong, Youn, Bae, Kim, Seong, Kim, and
+  Semertzidis]{Jeong2022}
+Junu Jeong, SungWoo Youn, Sungjae Bae, Jinsu Kim, Taehyeon Seong, Jihn~E. Kim,
+  and Yannis~K. Semertzidis.
+\newblock Analytical considerations for optimal axion haloscope design.
+\newblock \emph{Journal of Physics G: Nuclear and Particle Physics},
+  49:\penalty0 055201, 2022.
+\newblock \doi{10.1088/1361-6471/ac58b4}.
+
+\bibitem[Di~Vora et~al.(2022)Di~Vora, Alesini, Braggio, Carugno, Crescini,
+  D'Agostino, Di~Gioacchino, Falferi, Gambardella, Gatti, et~al.]{DiVora2022}
+R.~Di~Vora, D.~Alesini, C.~Braggio, G.~Carugno, N.~Crescini, D.~D'Agostino,
+  D.~Di~Gioacchino, P.~Falferi, U.~Gambardella, C.~Gatti, et~al.
+\newblock High-{$Q$} microwave dielectric resonator for axion dark-matter
+  haloscopes.
+\newblock \emph{Physical Review Applied}, 17:\penalty0 054013, 2022.
+\newblock \doi{10.1103/PhysRevApplied.17.054013}.
+
+\bibitem[Reagor et~al.(2013)Reagor, Paik, Catelani, Sun, Axline, Holland, Pop,
+  Masluk, Brecht, Frunzio, Devoret, Glazman, and Schoelkopf]{Reagor2013}
+Matthew Reagor, Hanhee Paik, Gianluigi Catelani, Luyan Sun, Christopher Axline,
+  Eric Holland, Ioan~M. Pop, Nicholas~A. Masluk, Teresa Brecht, Luigi Frunzio,
+  Michel~H. Devoret, Leonid Glazman, and Robert~J. Schoelkopf.
+\newblock Reaching 10 ms single photon lifetimes for superconducting aluminum
+  cavities.
+\newblock \emph{Applied Physics Letters}, 102:\penalty0 192604, 2013.
+\newblock \doi{10.1063/1.4807015}.
+
+\bibitem[Wang et~al.(2015)Wang, Axline, Gao, Brecht, Chu, Frunzio, Devoret, and
+  Schoelkopf]{Wang2015}
+Chen Wang, Christopher Axline, Yvonne~Y. Gao, Teresa Brecht, Yiwen Chu, Luigi
+  Frunzio, M.~H. Devoret, and R.~J. Schoelkopf.
+\newblock Surface participation and dielectric loss in superconducting qubits.
+\newblock \emph{Applied Physics Letters}, 107:\penalty0 162601, 2015.
+\newblock \doi{10.1063/1.4934486}.
+
+\bibitem[Kudra et~al.(2020)Kudra, Bizn{\'a}rov{\'a}, Fadavi~Roudsari, Burnett,
+  Niepce, Gasparinetti, Wickman, and Delsing]{Kudra2020}
+M.~Kudra, J.~Bizn{\'a}rov{\'a}, A.~Fadavi~Roudsari, J.~J. Burnett, D.~Niepce,
+  S.~Gasparinetti, B.~Wickman, and P.~Delsing.
+\newblock High quality three-dimensional aluminum microwave cavities.
+\newblock \emph{Applied Physics Letters}, 117:\penalty0 070601, 2020.
+\newblock \doi{10.1063/5.0016463}.
+
+\bibitem[Romanenko et~al.(2020)Romanenko, Pilipenko, Zorzetti, Frolov, Awida,
+  Belomestnykh, Posen, and Grassellino]{Romanenko2020}
+A.~Romanenko, R.~Pilipenko, S.~Zorzetti, D.~Frolov, M.~Awida, S.~Belomestnykh,
+  S.~Posen, and A.~Grassellino.
+\newblock Three-dimensional superconducting resonators at {$T < 20$ mK} with
+  photon lifetimes up to {$\tau = 2$ s}.
+\newblock \emph{Physical Review Applied}, 13:\penalty0 034032, 2020.
+\newblock \doi{10.1103/PhysRevApplied.13.034032}.
+
+\bibitem[Oxborrow(2007)]{Oxborrow2007}
+Mark Oxborrow.
+\newblock Traceable 2-{D} finite-element simulation of the whispering-gallery
+  modes of axisymmetric electromagnetic resonators.
+\newblock \emph{IEEE Transactions on Microwave Theory and Techniques},
+  55:\penalty0 1209--1218, 2007.
+\newblock \doi{10.1109/TMTT.2007.897850}.
+
+\bibitem[Gluckstern(1989)]{Gluckstern1989}
+R.~L. Gluckstern.
+\newblock Longitudinal impedance of a periodic structure at high frequency.
+\newblock \emph{Physical Review D}, 39:\penalty0 2780--2783, 1989.
+\newblock \doi{10.1103/PhysRevD.39.2780}.
+
+\bibitem[Bane(2003)]{Bane2003}
+Karl L.~F. Bane.
+\newblock Short-range dipole wakefields in accelerating structures for the
+  {NLC}.
+\newblock Technical Report SLAC-PUB-9663, Stanford Linear Accelerator Center,
+  2003.
+
+\bibitem[Miller(1986)]{Miller1986}
+Roger~H. Miller.
+\newblock Comparison of standing-wave and traveling-wave structures.
+\newblock In \emph{Proceedings of the 1986 Linear Accelerator Conference (LINAC
+  '86)}, pages 200--205, Stanford, CA, 1986.
+\newblock SLAC-PUB-3935.
+
+\bibitem[Panofsky and Wenzel(1956)]{Panofsky1956}
+W.~K.~H. Panofsky and W.~A. Wenzel.
+\newblock Some considerations concerning the transverse deflection of charged
+  particles in radio-frequency fields.
+\newblock \emph{Review of Scientific Instruments}, 27:\penalty0 967, 1956.
+\newblock \doi{10.1063/1.1715427}.
+
+\bibitem[Paramonov and Floettmann(2020)]{Paramonov2020}
+V.~Paramonov and K.~Floettmann.
+\newblock Lower limit of the transverse emittance growth in deflecting rf
+  fields.
+\newblock \emph{Physical Review Accelerators and Beams}, 23:\penalty0 014401,
+  2020.
+\newblock \doi{10.1103/PhysRevAccelBeams.23.014401}.
+
+\bibitem[Slater(1946)]{Slater1946}
+J.~C. Slater.
+\newblock Microwave electronics.
+\newblock \emph{Reviews of Modern Physics}, 18:\penalty0 441--512, 1946.
+\newblock \doi{10.1103/RevModPhys.18.441}.
+
+\bibitem[Lamberti and Zaccaron(2021)]{LambertiZaccaron2021}
+Pier~Domenico Lamberti and Michele Zaccaron.
+\newblock Shape sensitivity analysis for electromagnetic cavities.
+\newblock \emph{Mathematical Methods in the Applied Sciences}, 44:\penalty0
+  10477--10500, 2021.
+\newblock \doi{10.1002/mma.7423}.
+
+\bibitem[Lasenby(2020)]{Lasenby2020}
+Robert Lasenby.
+\newblock Microwave cavity searches for low-frequency axion dark matter.
+\newblock \emph{Physical Review D}, 102:\penalty0 015008, 2020.
+\newblock \doi{10.1103/PhysRevD.102.015008}.
+
+\bibitem[McAllister et~al.(2016)McAllister, Parker, and Tobar]{McAllister2016}
+Ben~T. McAllister, Stephen~R. Parker, and Michael~E. Tobar.
+\newblock {3D} lumped {LC} resonators as low mass axion haloscopes.
+\newblock \emph{Physical Review D}, 94:\penalty0 042001, 2016.
+\newblock \doi{10.1103/PhysRevD.94.042001}.
+
+\bibitem[Lasenby(2021)]{Lasenby2021}
+Robert Lasenby.
+\newblock Parametrics of electromagnetic searches for axion dark matter.
+\newblock \emph{Physical Review D}, 103:\penalty0 075007, 2021.
+\newblock \doi{10.1103/PhysRevD.103.075007}.
+
+\bibitem[Heifets and Kheifets(1991)]{Heifets1991}
+S.~A. Heifets and S.~A. Kheifets.
+\newblock Coupling impedance in modern accelerators.
+\newblock \emph{Reviews of Modern Physics}, 63:\penalty0 631--673, 1991.
+\newblock \doi{10.1103/RevModPhys.63.631}.
+
+\bibitem[Kurennoy et~al.(1995)Kurennoy, Gluckstern, and Stupakov]{Kurennoy1995}
+Sergey~S. Kurennoy, Robert~L. Gluckstern, and Gennady~V. Stupakov.
+\newblock Coupling impedances of small discontinuities: {A} general approach.
+\newblock \emph{Physical Review E}, 52:\penalty0 4354--4360, 1995.
+\newblock \doi{10.1103/PhysRevE.52.4354}.
+
+\bibitem[Chao(1993)]{Chao1993}
+Alexander~Wu Chao.
+\newblock \emph{Physics of Collective Beam Instabilities in High Energy
+  Accelerators}.
+\newblock Wiley, New York, 1993.
+
+\bibitem[Johnson et~al.(2002)Johnson, Ibanescu, Skorobogatiy, Weisberg,
+  Joannopoulos, and Fink]{Johnson2002}
+Steven~G. Johnson, M.~Ibanescu, M.~A. Skorobogatiy, O.~Weisberg, J.~D.
+  Joannopoulos, and Y.~Fink.
+\newblock Perturbation theory for {M}axwell's equations with shifting material
+  boundaries.
+\newblock \emph{Physical Review E}, 65:\penalty0 066611, 2002.
+\newblock \doi{10.1103/PhysRevE.65.066611}.
+
+\bibitem[Kottke et~al.(2008)Kottke, Farjadpour, and Johnson]{Kottke2008}
+Chris Kottke, Ardavan Farjadpour, and Steven~G. Johnson.
+\newblock Perturbation theory for anisotropic dielectric interfaces, and
+  application to subpixel smoothing of discretized numerical methods.
+\newblock \emph{Physical Review E}, 77:\penalty0 036611, 2008.
+\newblock \doi{10.1103/PhysRevE.77.036611}.
+
+\bibitem[Chaumont-Frelet et~al.(2023)Chaumont-Frelet, Moiola, and
+  Spence]{ChaumontFrelet2023}
+Th{\'e}ophile Chaumont-Frelet, Andrea Moiola, and Euan~A. Spence.
+\newblock Explicit bounds for the high-frequency time-harmonic {M}axwell
+  equations in heterogeneous media.
+\newblock \emph{Journal de Math{\'e}matiques Pures et Appliqu{\'e}es},
+  179:\penalty0 183--218, 2023.
+\newblock \doi{10.1016/j.matpur.2023.09.004}.
+
+\bibitem[Lamberti et~al.(2024)Lamberti, Luzzini, and
+  Zaccaron]{LambertiLuzziniZaccaron2024}
+Pier~Domenico Lamberti, Paolo Luzzini, and Michele Zaccaron.
+\newblock On the optimization of {M}axwell's eigenvalues as functions of the
+  electric permittivity in a cavity.
+\newblock \emph{Mathematical Methods in the Applied Sciences}, 47:\penalty0
+  12507--12525, 2024.
+\newblock \doi{10.1002/mma.10270}.
+
+\bibitem[Rellich(1940)]{Rellich1940}
+Franz Rellich.
+\newblock Darstellung der {E}igenwerte von {$\Delta u + \lambda u = 0$} durch
+  ein {R}andintegral.
+\newblock \emph{Mathematische Zeitschrift}, 46:\penalty0 635--636, 1940.
+\newblock \doi{10.1007/BF01181459}.
+
+\bibitem[Pauly(2019)]{Pauly2019}
+Dirk Pauly.
+\newblock On the {M}axwell and {F}riedrichs/{P}oincar{\'e} constants in
+  {$N$}{D}.
+\newblock \emph{Mathematische Zeitschrift}, 293:\penalty0 957--987, 2019.
+\newblock \doi{10.1007/s00209-018-2218-7}.
+
+\bibitem[Krej{\v{c}}i{\v{r}}{\'i}k et~al.(2025)Krej{\v{c}}i{\v{r}}{\'i}k,
+  Lamberti, and Zaccaron]{Krejcirik2025}
+David Krej{\v{c}}i{\v{r}}{\'i}k, Pier~Domenico Lamberti, and Michele Zaccaron.
+\newblock A note on the failure of the {F}aber--{K}rahn inequality for the
+  vector {L}aplacian.
+\newblock \emph{ESAIM: Control, Optimisation and Calculus of Variations},
+  31:\penalty0 21, 2025.
+\newblock \doi{10.1051/cocv/2025008}.
+
+\bibitem[Henrot et~al.(2026)Henrot, Mazari-Fouquer, Privat, and
+  Stantejsky]{Henrot2026}
+Antoine Henrot, Idriss Mazari-Fouquer, Yannick Privat, and Dominik Stantejsky.
+\newblock Shape optimisation of the first solenoidal {M}axwell eigenvalue,
+  2026.
+\newblock arXiv:2609.21794.
+
+\bibitem[Monk(2003)]{Monk2003}
+Peter Monk.
+\newblock \emph{Finite Element Methods for {M}axwell's Equations}.
+\newblock Oxford University Press, Oxford, 2003.
+
+\bibitem[Amrouche et~al.(1998)Amrouche, Bernardi, Dauge, and
+  Girault]{Amrouche1998}
+Ch{\'e}rif Amrouche, Christine Bernardi, Monique Dauge, and Vivette Girault.
+\newblock Vector potentials in three-dimensional non-smooth domains.
+\newblock \emph{Mathematical Methods in the Applied Sciences}, 21:\penalty0
+  823--864, 1998.
+\newblock \doi{10.1002/(SICI)1099-1476(199806)21:9<823::AID-MMA976>3.0.CO;2-B}.
+
+\bibitem[Costabel(1990)]{Costabel1990}
+Martin Costabel.
+\newblock A remark on the regularity of solutions of {M}axwell's equations on
+  {L}ipschitz domains.
+\newblock \emph{Mathematical Methods in the Applied Sciences}, 12:\penalty0
+  365--368, 1990.
+\newblock \doi{10.1002/mma.1670120406}.
+
+\bibitem[{\=O}kaji(2002)]{Okaji2002}
+Takashi {\=O}kaji.
+\newblock Strong unique continuation property for time harmonic {M}axwell
+  equations.
+\newblock \emph{Journal of the Mathematical Society of Japan}, 54:\penalty0
+  89--122, 2002.
+\newblock \doi{10.2969/jmsj/1191593956}.
+
+\bibitem[Watson(1944)]{Watson1944}
+G.~N. Watson.
+\newblock \emph{A Treatise on the Theory of Bessel Functions}.
+\newblock Cambridge University Press, Cambridge, 2nd edition, 1944.
+
+\bibitem[Costabel and Dauge(2000)]{CostabelDauge2000}
+Martin Costabel and Monique Dauge.
+\newblock Singularities of electromagnetic fields in polyhedral domains.
+\newblock \emph{Archive for Rational Mechanics and Analysis}, 151:\penalty0
+  221--276, 2000.
+\newblock \doi{10.1007/s002050050197}.
+
+\bibitem[P{\'o}lya(1948)]{Polya1948}
+George P{\'o}lya.
+\newblock Torsional rigidity, principal frequency, electrostatic capacity and
+  symmetrization.
+\newblock \emph{Quarterly of Applied Mathematics}, 6:\penalty0 267--277, 1948.
+\newblock \doi{10.1090/qam/26817}.
+
+\bibitem[Juntong et~al.(2009)Juntong, Jones, and Shinton]{Juntong2009}
+N.~Juntong, R.~M. Jones, and I.~R.~R. Shinton.
+\newblock {SRF} cavity geometry optimization for the {ILC} with minimized
+  surface e.m.\ fields and superior bandwidth, 2009.
+\newblock arXiv:0906.3592.
+
+\bibitem[Geng et~al.(2019)Geng, Hayano, Ito, Fuwa, Iwashita, and Li]{Geng2019}
+R.~L. Geng, H.~Hayano, H.~Ito, Y.~Fuwa, Y.~Iwashita, and Z.~Li.
+\newblock Performance of first prototype multi-cell low-surface-field shape
+  cavity.
+\newblock In \emph{Proceedings of the 19th International Conference on RF
+  Superconductivity (SRF2019)}, page MOP064, Dresden, Germany, 2019. JACoW
+  Publishing.
+\newblock \doi{10.18429/JACoW-SRF2019-MOP064}.
+
+\bibitem[Xiao et~al.(2015)Xiao, Alberty, Belomestnykh, Ben-Zvi, Calaga, Cullen,
+  Capatina, Hammons, Li, Marques, Skaritka, Verd{\'u}-Andr{\'e}s, and
+  Wu]{Xiao2015}
+Binping Xiao, Lu{\'i}s Alberty, Sergey Belomestnykh, Ilan Ben-Zvi, Rama Calaga,
+  Chris Cullen, Ofelia Capatina, Lee Hammons, Zenghai Li, Carlos Marques, John
+  Skaritka, Silvia Verd{\'u}-Andr{\'e}s, and Qiong Wu.
+\newblock Design, prototyping and testing of a compact superconducting double
+  quarter wave crab cavity, 2015.
+\newblock arXiv:1502.04088.
+
+\bibitem[Verd{\'u}-Andr{\'e}s(2018)]{VerduAndres2018eRHIC}
+S.~Verd{\'u}-Andr{\'e}s.
+\newblock Niobium-coated copper cavities for the {eRHIC} crabbing system.
+\newblock Technical Report BNL-205810-2018-TECH / OSTI:1457356, Brookhaven
+  National Laboratory, 2018.
+
+\bibitem[De~Silva and Delayen(2013)]{DeSilva2013}
+S.~U. De~Silva and J.~R. Delayen.
+\newblock Design evolution and properties of superconducting parallel-bar
+  rf-dipole deflecting and crabbing cavities.
+\newblock \emph{Physical Review Special Topics -- Accelerators and Beams},
+  16:\penalty0 012004, 2013.
+\newblock \doi{10.1103/PhysRevSTAB.16.012004}.
+
+\bibitem[Verd{\'u}-Andr{\'e}s et~al.(2016)Verd{\'u}-Andr{\'e}s, Belomestnykh,
+  Ben-Zvi, Calaga, Wu, and Xiao]{VerduAndres2016}
+S.~Verd{\'u}-Andr{\'e}s, S.~Belomestnykh, I.~Ben-Zvi, R.~Calaga, Q.~Wu, and
+  B.~Xiao.
+\newblock Crab cavities for colliders: past, present and future.
+\newblock \emph{Nuclear and Particle Physics Proceedings}, 273--275:\penalty0
+  193--197, 2016.
+\newblock \doi{10.1016/j.nuclphysbps.2015.09.025}.
+
+\bibitem[Alesini et~al.(2022)Alesini, Braggio, Carugno, Crescini, D'Agostino,
+  Di~Gioacchino, Di~Vora, Falferi, Gambardella, Gatti, et~al.]{Alesini2022}
+D.~Alesini, C.~Braggio, G.~Carugno, N.~Crescini, D.~D'Agostino,
+  D.~Di~Gioacchino, R.~Di~Vora, P.~Falferi, U.~Gambardella, C.~Gatti, et~al.
+\newblock Search for {G}alactic axions with a high-{$Q$} dielectric cavity.
+\newblock \emph{Physical Review D}, 106:\penalty0 052007, 2022.
+\newblock \doi{10.1103/PhysRevD.106.052007}.
+
+\end{thebibliography}
+
+\end{document}
