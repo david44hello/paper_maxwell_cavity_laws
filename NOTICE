@@ -1,0 +1,2 @@
+The Lean development uses Lean 4 and Mathlib as dependencies. They retain
+their own terms. Their source and build products are not distributed here.

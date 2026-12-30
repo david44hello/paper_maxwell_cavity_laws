@@ -1,0 +1,348 @@
+paper_claim	paper_lines	lean_declaration	scope_class	scope_notes
+Abstract (5)	81, 621	Cavity.CoreSphere.paper_profile_deriv	PROVED	CoreSphere — profile deriv. Only the indicated deduction is covered.
+Abstract (5)	81, 621	Cavity.CoreSphere.paper_radial_equation	PROVED	CoreSphere — radial equation. Only the indicated deduction is covered.
+Abstract (5)	81, 621	Cavity.CoreSphere.paper_regular_center	PROVED	CoreSphere — regular center. Only the indicated deduction is covered.
+Abstract (5)	81, 621	Cavity.CoreSphere.paper_matching	PROVED	CoreSphere — matching. Only the indicated deduction is covered.
+Abstract (5)	81, 621	Cavity.CoreSphere.paper_outer_zero	PROVED	CoreSphere — outer zero. Only the indicated deduction is covered.
+Abstract (5)	81, 621	Cavity.CoreSphere.paper_trace_integral	PROVED	CoreSphere — trace integral. Only the indicated deduction is covered.
+Abstract (5)	81, 621	Cavity.CoreSphere.paper_exceeds	PROVED GIVEN the spherical TE reduction and radial wall identity for the improvement step	CoreSphere — exceeds. Only the indicated deduction is covered.
+Abstract (5)	81, 621	Cavity.CoreSphere.paper_matched_radius	PROVED GIVEN the spherical TE radial wall identity for the final implication	CoreSphere — matched radius. Only the indicated deduction is covered.
+Abstract (5)	81, 621	Cavity.CoreSphere.paper_primitive_deriv	PROVED	SphericalEnergy — primitive deriv. Only the indicated deduction is covered.
+Abstract (5)	81, 621	Cavity.CoreSphere.paper_primitive_boundary	PROVED	SphericalEnergy — primitive boundary. Only the indicated deduction is covered.
+Abstract (5)	81, 621	Cavity.CoreSphere.paper_radial_integral	PROVED	SphericalEnergy — radial integral. Only the indicated deduction is covered.
+Abstract (5)	81, 621	Cavity.CoreSphere.paper_interface	PROVED	SphericalEnergy — interface. Only the indicated deduction is covered.
+Abstract (5)	81, 621	Cavity.CoreSphere.paper_boundary_positive	PROVED	SphericalEnergy — boundary positive. Only the indicated deduction is covered.
+Abstract (5)	81, 621	Cavity.CoreSphere.paper_radial_balance	PROVED	SphericalEnergy — radial balance. Only the indicated deduction is covered.
+Abstract (5)	81, 621	Cavity.CoreSphere.paper_improvement	PROVED	SphericalEnergy — improvement. Only the indicated deduction is covered.
+lem:master	196-204	Cavity.Form.paper_weak_green	PROVED GIVEN graph closure of tests, the magnetic weak curl and the two curl equations for energy equality	Form — weak green. Only the indicated deduction is covered.
+lem:master	196-204	Cavity.Form.paper_weak_balance	PROVED GIVEN graph closure of tests, the magnetic weak curl and the two curl equations for energy equality	Form — weak balance. Only the indicated deduction is covered.
+lem:master	196-204	Cavity.Form.paper_dual_injective	PROVED	Form — dual injective. Only the indicated deduction is covered.
+lem:master	196-204	Cavity.Form.paper_from_graph	PROVED GIVEN a complete curl graph space, dense inclusion and the weak characterization of the operator domain	Form — from graph. Only the indicated deduction is covered.
+lem:master	196-204	Cavity.Form.paper_positive_resolvent	PROVED GIVEN compact dense inclusion of the positive form space with its curl norm	Form — positive resolvent. Only the indicated deduction is covered.
+lem:master	196-204	Cavity.Operator.paper_self_adjoint	PROVED GIVEN a dense operator domain, Green form and solvability of the shifted weak equation	Operator — self adjoint. Only the indicated deduction is covered.
+lem:master	196-204	Cavity.Operator.paper_split_kernel	PROVED GIVEN an orthogonally complemented gradient subspace contained in the kernel	Operator — split kernel. Only the indicated deduction is covered.
+lem:master	196-204	Cavity.Operator.paper_compact_inverse	PROVED GIVEN a compact operator with the stated Green pairing on the positive space	Operator — compact inverse. Only the indicated deduction is covered.
+lem:master	196-204	Cavity.paper_equipartition	PROVED GIVEN the two curl equations and the complex weighted Green pairing	Green — equipartition. Only the indicated deduction is covered.
+lem:master	196-204	Cavity.paper_wall_positive	PROVED GIVEN trace uniqueness for a nonzero field pair	Green — wall positive. Only the indicated deduction is covered.
+lem:master	205-213,247	Cavity.Torus.paper_unit_twist	PROVED	Torus — unit twist. Only the indicated deduction is covered.
+lem:master	205-213,247	Cavity.Torus.paper_monomial	PROVED	Torus — monomial. Only the indicated deduction is covered.
+lem:master	205-213,247	Cavity.Torus.paper_integral_coeff	PROVED	Torus — integral coeff. Only the indicated deduction is covered.
+lem:master	205-213,247	Cavity.Torus.paper_coefficient_eq	PROVED	Torus — coefficient eq. Only the indicated deduction is covered.
+lem:master	205-213,247	Cavity.Torus.paper_expansion	PROVED	Torus — expansion. Only the indicated deduction is covered.
+lem:master	205-213,247	Cavity.Torus.paper_parseval	PROVED	Torus — parseval. Only the indicated deduction is covered.
+lem:master	205-213,247	Cavity.Torus.paper_nonneg	PROVED	Torus — nonneg. Only the indicated deduction is covered.
+lem:master	205-213,247	Cavity.Torus.paper_measurable_density	PROVED	Torus — measurable density. Only the indicated deduction is covered.
+lem:master	205-213,247	Cavity.Torus.paper_fiber	PROVED	Torus — fiber. Only the indicated deduction is covered.
+lem:master	205-213,247	Cavity.Torus.paper_integrable_density	PROVED	Torus — integrable density. Only the indicated deduction is covered.
+lem:master	205-213,247	Cavity.Torus.paper_integrated	PROVED	Torus — integrated. Only the indicated deduction is covered.
+lem:master	205-213,247	Cavity.Torus.paper_real_modes	PROVED	Torus — real modes. Only the indicated deduction is covered.
+lem:master	205-213,247	Cavity.Torus.paper_phase_selection	PROVED	Torus — phase selection. Only the indicated deduction is covered.
+lem:master	205-213,247	Cavity.Torus.paper_paired	PROVED	Torus — paired. Only the indicated deduction is covered.
+lem:master	205-213,247	Cavity.Cylinder.paper_inside	PROVED	Cylinder — inside. Only the indicated deduction is covered.
+lem:master	205-213,247	Cavity.Cylinder.paper_integral_radial	PROVED	Cylinder — integral radial. Only the indicated deduction is covered.
+lem:master	205-213,247	Cavity.Cylinder.paper_backward	PROVED	Cylinder — backward. Only the indicated deduction is covered.
+lem:master	205-213	Cavity.Torus.paper_floor	PROVED GIVEN equal total electric and magnetic energies and nonnegative exterior contributions	Torus — floor. Only the indicated deduction is covered.
+lem:master	205-213	Cavity.paper_projected	PROVED GIVEN nonnegative modal Parseval sums and Green pairing	Projection — projected. Only the indicated deduction is covered.
+lem:master	205-213	Cavity.paper_partner_negates	PROVED	Projection — partner negates. Only the indicated deduction is covered.
+lem:master	205-213	Cavity.paper_doubled	PROVED GIVEN nonnegative modal Parseval sums and Green pairing	Projection — doubled. Only the indicated deduction is covered.
+lem:master	205-213	Cavity.Floquet.paper_conjugate	PROVED	Floquet — conjugate. Only the indicated deduction is covered.
+lem:master	205-213	Cavity.Floquet.paper_standing	PROVED GIVEN phase-real fields with opposite conjugation signs, nonzero axial frequency, integrable harmonic data, mode identifications and absolute continuity of the magnetic radial measure relative to the electric one	Floquet — standing. Only the indicated deduction is covered.
+lem:master	215-231	Cavity.Stress.paper_stress_divergence	PROVED GIVEN the pointwise Maxwell equations on first derivatives	Stress — stress divergence. Only the indicated deduction is covered.
+lem:master	215-231	Cavity.Stress.paper_multiplier_divergence	PROVED GIVEN the pointwise Maxwell equations on first derivatives	Stress — multiplier divergence. Only the indicated deduction is covered.
+lem:master	215-231	Cavity.Stress.paper_radial_contraction	PROVED	Stress — radial contraction. Only the indicated deduction is covered.
+lem:master	215-231	Cavity.Stress.paper_cylindrical_contraction	PROVED	Stress — cylindrical contraction. Only the indicated deduction is covered.
+lem:master	215-231	Cavity.Jump.paper_pec_traction	PROVED	Jump — pec traction. Only the indicated deduction is covered.
+lem:master	215-231	Cavity.Jump.paper_jump_eq	PROVED	Jump — jump eq. Only the indicated deduction is covered.
+lem:master	215-231	Cavity.Jump.paper_integral_end_flux_cancel	PROVED GIVEN end traces related by a phase of norm one and an integrable end flux	Jump — integral end flux cancel. Only the indicated deduction is covered.
+lem:master	215-231	Cavity.Rellich.paper_multiplier	PROVED GIVEN piecewise Gauss–Green on the raw flux, integrability and Maxwell equations	Rellich — multiplier. Only the indicated deduction is covered.
+lem:master	215-231	Cavity.Rellich.paper_radial	PROVED GIVEN piecewise Gauss–Green on the raw flux, integrability and Maxwell equations	Rellich — radial. Only the indicated deduction is covered.
+lem:master	215-231	Cavity.Rellich.paper_cylindrical	PROVED GIVEN the Maxwell equations, integrable fields and fluxes, and Gauss–Green, the cylindrical Jacobian, zero interface stress and zero permittivity gradient	Rellich — cylindrical. Only the indicated deduction is covered.
+thm:accel	268-314	Cavity.Series.paper_derivative	PROVED	Series — derivative. Only the indicated deduction is covered.
+thm:accel	268-314	Cavity.Series.paper_recurrence	PROVED	Series — recurrence. Only the indicated deduction is covered.
+thm:accel	268-314	Cavity.Series.paper_construction	PROVED	Series — construction. Only the indicated deduction is covered.
+thm:accel	268-314	Cavity.Series.paper_modified_lommel	PROVED	Series — modified lommel. Only the indicated deduction is covered.
+thm:accel	268-314	Cavity.Series.paper_capacitive	PROVED	Series — capacitive. Only the indicated deduction is covered.
+thm:accel	268-314	Cavity.Series.paper_light_line	PROVED	Series — light line. Only the indicated deduction is covered.
+thm:accel	268-321	Cavity.Monopole.paper_acceleration	PROVED GIVEN regular separated sectors, Fourier identification, equal total energies, synchronism and standing phase when applicable. Strictness also requires nonzero voltage and continuation	Monopole — acceleration. Only the indicated deduction is covered.
+thm:accel	268-314	Cavity.Radial.paper_equations	PROVED	Radial — equations. Only the indicated deduction is covered.
+thm:accel	268-314	Cavity.Radial.paper_long_integral	PROVED	Radial — long integral. Only the indicated deduction is covered.
+thm:accel	268-314	Cavity.Radial.paper_trans_integral	PROVED	Radial — trans integral. Only the indicated deduction is covered.
+thm:accel	268-314	Cavity.Radial.paper_energy_factors	PROVED	Radial — energy factors. Only the indicated deduction is covered.
+thm:accel	268-314	Cavity.Radial.paper_factor_identity	PROVED	Radial — factor identity. Only the indicated deduction is covered.
+thm:accel	268-314	Cavity.Radial.paper_at_velocity	PROVED	Radial — at velocity. Only the indicated deduction is covered.
+thm:accel	268-321	Cavity.Radial.paper_regular_solution	PROVED GIVEN continuous solutions of the real radial equations and a nonvanishing reference solution	Radial — formula for e on [0,a] and for w on (0,a]. Only the indicated deduction is covered.
+thm:accel	268-321	Cavity.Radial.paper_shunt	PROVED GIVEN the radial field energy split with nonnegative complementary energy, the standing partner when applicable and vacuum normalization	Radial — shunt. Only the indicated deduction is covered.
+thm:accel	268-294	Cavity.Bessel.Pair.paper_lommel₀	PROVED GIVEN regular modified Bessel derivative and normalization data	Bessel — lommel₀. Only the indicated deduction is covered.
+thm:accel	268-294	Cavity.Bessel.Pair.paper_lommel₁	PROVED GIVEN regular modified Bessel derivative and normalization data	Bessel — lommel₁. Only the indicated deduction is covered.
+thm:accel	268-294	Cavity.Bessel.Pair.paper_phi_of_kinematics	PROVED GIVEN regular modified Bessel derivative and normalization data	Bessel — phi of kinematics. Only the indicated deduction is covered.
+thm:accel	268-294	Cavity.Bessel.Pair.paper_phi_sub_of_pos	PROVED GIVEN regular modified Bessel derivative and normalization data	Bessel — phi sub of pos. Only the indicated deduction is covered.
+thm:accel	268-294	Cavity.Bessel.Pair.paper_phi_sub_zero	PROVED GIVEN regular modified Bessel derivative and normalization data	Bessel — phi sub zero. Only the indicated deduction is covered.
+thm:accel	268-294	Cavity.Bessel.Pair.paper_phi_sub_pos	PROVED GIVEN regular modified Bessel derivative and normalization data	Bessel — phi sub pos. Only the indicated deduction is covered.
+thm:accel	268-294	Cavity.Bessel.Pair.paper_phi_pos	PROVED GIVEN regular modified Bessel derivative and normalization data	Bessel — phi pos. Only the indicated deduction is covered.
+thm:accel	268-294	Cavity.paper_capacitive	PROVED GIVEN positive area and permittivity, nonzero amplitude and the strict factor inequality ΦH < ΦE	Acceleration — positivity of the scaled energy difference. Only the indicated deduction is covered.
+thm:accel	268-294	Cavity.paper_dual_difference	PROVED	Acceleration — dual difference. Only the indicated deduction is covered.
+thm:accel	268-294	Cavity.paper_exterior_balance	PROVED GIVEN the integrated Green pairing and energy split	Acceleration — exterior balance. Only the indicated deduction is covered.
+thm:accel	268-294	Cavity.Acceleration.paper_bound	PROVED GIVEN the monopole energy split and the conjugate partner for standing waves	Acceleration — bound. Only the indicated deduction is covered.
+thm:accel	268-294	Cavity.Acceleration.paper_length_bound	PROVED GIVEN the monopole energy split and the conjugate partner for standing waves	Acceleration — length bound. Only the indicated deduction is covered.
+thm:accel	268-294	Cavity.Acceleration.paper_ratio	PROVED	Acceleration — ratio. Only the indicated deduction is covered.
+thm:accel	268-294	Cavity.Acceleration.paper_strict	PROVED GIVEN the monopole energy split, standing partner when applicable, nonzero voltage and continuation from zero exterior electric energy	Acceleration — strict. Only the indicated deduction is covered.
+thm:accel	268-294	Cavity.paper_physical_light_line	PROVED GIVEN regular Bessel data and local expansions for the limiting formula	Kinematics — physical light line. Only the indicated deduction is covered.
+thm:accel	268-294	Cavity.paper_physical_arguments	PROVED	Kinematics — physical arguments. Only the indicated deduction is covered.
+thm:accel	268-294	Cavity.paper_accelerated	PROVED GIVEN the monopole split and its physical Bessel factor	Kinematics — accelerated. Only the indicated deduction is covered.
+thm:accel	268-294	Cavity.paper_light_speed	PROVED GIVEN the monopole split at the limiting energy factor	Kinematics — light speed. Only the indicated deduction is covered.
+thm:accel	291-321	Cavity.Jacket.paper_exists_tuning	PROVED GIVEN positive initial data and wavenumber, a bracket about the limiting root, the affine formula at thickness zero, continuity in the tuning parameter and a uniform first-order estimate	Jacket — exists tuning. Only the indicated deduction is covered.
+thm:accel	291-321	Cavity.Jacket.paper_saturation	PROVED GIVEN bounded jacket fields with integrable energy, positive scales, vacuum normalization and bore normalization σ·2B = επa²LA²Φ	Jacket — saturation. Only the indicated deduction is covered.
+thm:accel	298-314	Cavity.Monopole.paper_positive	PROVED	Monopole — nonvanishing reference solution for nonnegative separation parameter. Only the indicated deduction is covered.
+thm:accel	298-314	Cavity.Monopole.paper_complex_solution	PROVED GIVEN continuous solutions of the complex radial system and a nonvanishing reference solution	Monopole — complex profiles at positive radius 0 < r ≤ a. Only the indicated deduction is covered.
+thm:accel	298-314	Cavity.Monopole.Sector.paper_reduction	PROVED GIVEN the regular axisymmetric Maxwell curl equations and positive wavenumber	Monopole — reduction. Only the indicated deduction is covered.
+thm:accel	298-314	Cavity.Monopole.Sector.paper_profiles	PROVED GIVEN the regular axisymmetric Maxwell curl equations and a reference solution nonzero from the axis through the tested radius	Monopole — profiles. Only the indicated deduction is covered.
+thm:accel	298-314	Cavity.Monopole.Sector.paper_norms	PROVED GIVEN the regular axisymmetric Maxwell curl equations and a reference solution nonzero from the axis through the tested radius	Monopole — norms. Only the indicated deduction is covered.
+thm:accel	298-314	Cavity.Monopole.paper_weight	PROVED GIVEN the separated Maxwell sectors and identification of the electric Fourier coefficients	Monopole — weight. Only the indicated deduction is covered.
+thm:accel	298-314	Cavity.Monopole.paper_energy_split	PROVED GIVEN the separated Maxwell sectors and identification of the electric Fourier coefficients	Monopole — energy split. Only the indicated deduction is covered.
+thm:accel	298-314	Cavity.Monopole.paper_synchronous	PROVED GIVEN the separated Maxwell sectors and identification of the electric Fourier coefficients	Monopole — synchronous. Only the indicated deduction is covered.
+thm:accel	315-321	Cavity.Jacket.paper_variation	PROVED GIVEN the rescaled jacket differential equations, continuity and a uniform field bound	Terminal — variation. Only the indicated deduction is covered.
+thm:accel	315-321	Cavity.Jacket.paper_terminal_bound	PROVED GIVEN the rescaled jacket differential equations, continuity, uniform field bounds and the tuning parameter bound |λ| ≤ B	Terminal — terminal bound. Only the indicated deduction is covered.
+thm:accel	315-321	Cavity.Jacket.paper_tuned_ode	PROVED GIVEN fixed positive initial values, continuity in the tuning parameter and uniformly bounded solutions of the rescaled equations throughout the bracket for every 0 ≤ δ ≤ 1	Terminal — tuned ode. Only the indicated deduction is covered.
+thm:accel	315-321	Cavity.Jacket.paper_field_family	PROVED	JacketSolve — field family. Only the indicated deduction is covered.
+thm:accel	315-321	Cavity.Jacket.paper_exact_family	PROVED	JacketSolve — exact family. Only the indicated deduction is covered.
+thm:accel	315-321	Cavity.Jacket.paper_matching	PROVED	JacketLimit — positivity of the two initial values. Only the indicated deduction is covered.
+thm:accel	315-321	Cavity.Jacket.paper_synchronous_root	PROVED	JacketLimit — synchronous root. Only the indicated deduction is covered.
+thm:accel	315-321	Cavity.Jacket.paper_jacket_root	PROVED	JacketLimit — jacket root. Only the indicated deduction is covered.
+thm:accel	315-321	Cavity.Jacket.paper_sharp	PROVED	JacketLimit — sharp. Only the indicated deduction is covered.
+thm:accel	315-321	Cavity.Jacket.paper_bound_magnitude	PROVED GIVEN the uniform component bounds and continuity	JacketLimit — bound magnitude. Only the indicated deduction is covered.
+cor:finite_pipe	323-332	Cavity.Radial.paper_weighted_energy	PROVED	Radial — weighted energy. Only the indicated deduction is covered.
+cor:finite_pipe	323-332	Cavity.Radial.paper_pipe_normalization	PROVED	Radial — pipe normalization. Only the indicated deduction is covered.
+cor:finite_pipe	323-332	Cavity.FinitePipe.paper_cubic	PROVED GIVEN the reciprocal weight bound and |y| ≥ 1	FinitePipe — cubic. Only the indicated deduction is covered.
+cor:finite_pipe	323-332	Cavity.FinitePipe.paper_cost_integrable	PROVED GIVEN a continuous positive weight and a linear reciprocal bound	FinitePipe — cost integrable. Only the indicated deduction is covered.
+cor:finite_pipe	323-332	Cavity.FinitePipe.paper_ceiling	PROVED GIVEN a positive continuous weight with linear reciprocal growth, the spectral energy bound and an integrable trace pairing with the stated equality for every positive ramp width	FinitePipe — ceiling. Only the indicated deduction is covered.
+cor:finite_pipe	323-332	Cavity.PipeWeight.paper_trans_nonneg	PROVED	PipeWeight — trans nonneg. Only the indicated deduction is covered.
+cor:finite_pipe	323-332	Cavity.PipeWeight.paper_long_lower	PROVED	PipeWeight — long lower. Only the indicated deduction is covered.
+cor:finite_pipe	323-332	Cavity.PipeWeight.paper_cross_bound	PROVED	PipeWeight — cross bound. Only the indicated deduction is covered.
+cor:finite_pipe	323-332	Cavity.PipeWeight.paper_ratio_bound	PROVED	PipeWeight — ratio bound. Only the indicated deduction is covered.
+cor:finite_pipe	323-332	Cavity.PipeWeight.paper_regular_denominator	PROVED	PipeWeight — regular denominator. Only the indicated deduction is covered.
+cor:finite_pipe	323-332	Cavity.PipeWeight.paper_comparison	PROVED	PipeWeight — comparison. Only the indicated deduction is covered.
+cor:finite_pipe	323-332	Cavity.PipeWeight.paper_positive	PROVED	PipeWeight — positive. Only the indicated deduction is covered.
+cor:finite_pipe	323-332	Cavity.PipeWeight.paper_reciprocal	PROVED	PipeWeight — reciprocal. Only the indicated deduction is covered.
+cor:finite_pipe	323-332	Cavity.PipeWeight.paper_continuous_weight	PROVED	PipeWeight — continuous weight. Only the indicated deduction is covered.
+cor:finite_pipe	323-332	Cavity.PipeWeight.paper_translated	PROVED	PipeWeight — translated. Only the indicated deduction is covered.
+cor:finite_pipe	323-332	Cavity.PipeWeight.paper_light_line	PROVED	PipeWeight — light line. Only the indicated deduction is covered.
+cor:finite_pipe	323-332	Cavity.PipeWeight.paper_center	PROVED	PipeWeight — center. Only the indicated deduction is covered.
+cor:finite_pipe	323-332	Cavity.PipeWeight.paper_exterior	PROVED	PipeWeight — exterior. Only the indicated deduction is covered.
+cor:finite_pipe	323-332	Cavity.PipeWeight.paper_denominator_pos	PROVED	PipeWeight — denominator pos. Only the indicated deduction is covered.
+cor:finite_pipe	323-332	Cavity.PipeWeight.paper_finite_ceiling	PROVED GIVEN the cutoff condition, integrable weighted spectral energy, the Plancherel inequality and the integrable Fourier trace formula for every positive ramp width	PipeWeight — finite ceiling. Only the indicated deduction is covered.
+cor:finite_pipe	323-332	Cavity.Window.paper_integrable_box	PROVED	Window — integrable box. Only the indicated deduction is covered.
+cor:finite_pipe	323-332	Cavity.Window.paper_flat	PROVED	Window — flat. Only the indicated deduction is covered.
+cor:finite_pipe	323-332	Cavity.Window.paper_support	PROVED	Window — support. Only the indicated deduction is covered.
+cor:finite_pipe	323-332	Cavity.Window.paper_transform_box	PROVED	Window — transform box. Only the indicated deduction is covered.
+cor:finite_pipe	323-332	Cavity.Window.paper_transform	PROVED	Window — transform. Only the indicated deduction is covered.
+cor:finite_pipe	323-332	Cavity.Window.paper_formula	PROVED	Window — formula. Only the indicated deduction is covered.
+cor:finite_pipe	323-332	Cavity.Window.paper_lipschitz	PROVED	Window — lipschitz. Only the indicated deduction is covered.
+cor:finite_pipe	323-332	Cavity.Window.paper_compact	PROVED	Window — compact. Only the indicated deduction is covered.
+cor:finite_pipe	323-332	Cavity.Infinite.paper_finite_pipe	PROVED GIVEN regular radial sectors at every frequency, an integrable unweighted TM spectrum with the Plancherel bound, radial trace limits almost everywhere and separately at the target, and the integrable window pairing for every positive width	Infinite — finite pipe. Only the indicated deduction is covered.
+cor:finite_pipe	332	Cavity.Separation.paper_first_bound	PROVED	Separation — first bound. Only the indicated deduction is covered.
+cor:finite_pipe	332	Cavity.Separation.paper_tail	PROVED	Separation — tail. Only the indicated deduction is covered.
+cor:finite_pipe	332	Cavity.Separation.paper_sinc_near	PROVED	Separation — sinc near. Only the indicated deduction is covered.
+cor:finite_pipe	332	Cavity.Separation.paper_diagonal_lower	PROVED	Separation — lower bound for 0 < W ≤ B, integrable diagonal cost and sinc y ≥ 1/2 on [0,b] with b > 0. Only the indicated deduction is covered.
+cor:finite_pipe	332	Cavity.Separation.paper_far_peak	PROVED	Separation — far peak. Only the indicated deduction is covered.
+cor:finite_pipe	332	Cavity.Separation.paper_cross_bound	PROVED	Separation — cross bound. Only the indicated deduction is covered.
+cor:finite_pipe	332	Cavity.Separation.paper_decay	PROVED	Separation — decay for a bounded positive even weight with at most linear reciprocal growth and integrable diagonal cost. Only the indicated deduction is covered.
+cor:finite_pipe	332	Cavity.Separation.paper_bounded	PROVED	Separation — bounded. Only the indicated deduction is covered.
+cor:finite_pipe	332	Cavity.Separation.paper_relative	PROVED	Separation — relative. Only the indicated deduction is covered.
+cor:finite_pipe	332	Cavity.PipeWeight.paper_sector_bounds	PROVED	Frequency — sector bounds. Only the indicated deduction is covered.
+cor:finite_pipe	332	Cavity.PipeWeight.paper_energy_decomposition	PROVED	Frequency — energy decomposition. Only the indicated deduction is covered.
+cor:finite_pipe	332	Cavity.PipeWeight.paper_high_bounds	PROVED	Frequency — high bounds. Only the indicated deduction is covered.
+cor:finite_pipe	332	Cavity.PipeWeight.paper_growth	PROVED	Frequency — growth. Only the indicated deduction is covered.
+cor:finite_pipe	332	Cavity.PipeWeight.paper_high_frequency	PROVED	Frequency — high frequency. Only the indicated deduction is covered.
+cor:finite_pipe	332	Cavity.PipeWeight.paper_high_negative	PROVED	Frequency — high negative. Only the indicated deduction is covered.
+cor:finite_pipe	332	Cavity.Window.paper_pairing	PROVED GIVEN a complex-linear functional T on all functions from ℝ to ℂ, T(1) = F(0), vanishing on Lipschitz functions zero on the closed interval, Fourier duality on compactly supported Lipschitz tests and integrability of the product	Window — pairing. Only the indicated deduction is covered.
+cor:finite_pipe	332	Cavity.Infinite.paper_no_zero	PROVED	Infinite — no zero. Only the indicated deduction is covered.
+cor:finite_pipe	332	Cavity.Infinite.paper_radial_limit	PROVED GIVEN the regular axisymmetric curl equations and, for the energy, the radial trace limit	Infinite — radial limit. Only the indicated deduction is covered.
+cor:finite_pipe	332	Cavity.Infinite.paper_slice	PROVED GIVEN the regular axisymmetric curl equations and, for the energy, the radial trace limit	Infinite — slice. Only the indicated deduction is covered.
+cor:finite_pipe	332	Cavity.FinitePipe.paper_pointwise	PROVED	Symmetry — pointwise. Only the indicated deduction is covered.
+cor:finite_pipe	332	Cavity.FinitePipe.paper_weighted_complex	PROVED	Symmetry — weighted complex. Only the indicated deduction is covered.
+cor:finite_pipe	332	Cavity.FinitePipe.paper_real_pairing	PROVED GIVEN Hermitian symmetry of the trace, an integrable pairing and the real phase identity	Symmetry — real pairing. Only the indicated deduction is covered.
+cor:finite_pipe	332	Cavity.FinitePipe.paper_cross_integrable	PROVED GIVEN a continuous even positive weight, continuous window and integrable diagonal cost	Symmetry — cross integrable. Only the indicated deduction is covered.
+cor:finite_pipe	332	Cavity.FinitePipe.paper_symmetric_cost	PROVED GIVEN a continuous even positive weight, continuous window and integrable diagonal cost and a phase of norm one	Symmetry — symmetric cost. Only the indicated deduction is covered.
+cor:finite_pipe	332	Cavity.FinitePipe.paper_standing_tightening	PROVED GIVEN a continuous even positive weight, continuous window and integrable diagonal cost, a Hermitian trace, integrable pairing and spectral energy, a positive energy bound and the stated real phase choice	Symmetry — standing tightening. Only the indicated deduction is covered.
+thm:crab	336-383	Cavity.Cylinder.paper_quadratures	PROVED	Cylinder — quadratures. Only the indicated deduction is covered.
+thm:crab	336-383	Cavity.Cylinder.paper_both	PROVED	Cylinder — both. Only the indicated deduction is covered.
+thm:crab	336-383	Cavity.Cylinder.paper_polarized_energy	PROVED GIVEN the separated curl and divergence equations, continuity of er, ep, ez, hp and hz up to both endpoints and ep(0) = −er(0), positive wavenumber and Fourier identification of the selected polarization	Cylinder — polarized energy. Only the indicated deduction is covered.
+thm:crab	336-383	Cavity.Cylinder.paper_budget	PROVED GIVEN finite bore energy, integrable slices and the angular energy identity for the selected polarization	Cylinder — budget. Only the indicated deduction is covered.
+thm:crab	336-383	Cavity.Cylinder.paper_dipole	PROVED GIVEN the separated curl and divergence equations, continuity of er, ep, ez, hp and hz up to both endpoints and ep(0) = −er(0), the Fourier identification, positive synchronous wavenumber, equal total energies, vacuum normalization and standing phase when applicable	Cylinder — dipole. Only the indicated deduction is covered.
+thm:crab	336-383	Cavity.Dipole.paper_projection_budget	PROVED GIVEN Floquet pairing and the energy of the dipole part in the two angular harmonics	Budget — projection budget. Only the indicated deduction is covered.
+thm:crab	336-383	Cavity.Dipole.paper_partner_budget	PROVED GIVEN partner equality for all harmonics and nonzero axial frequency	Budget — partner budget. Only the indicated deduction is covered.
+thm:crab	336-383	Cavity.Dipole.paper_from_projection	PROVED GIVEN Floquet pairing and the energy of the dipole part in the two angular harmonics	Budget — from projection. Only the indicated deduction is covered.
+thm:crab	336-365	Cavity.Dipole.paper_bore_energies	PROVED	Dipole — bore energies. Only the indicated deduction is covered.
+thm:crab	336-365	Cavity.Dipole.paper_imbalance	PROVED	Dipole — imbalance. Only the indicated deduction is covered.
+thm:crab	336-365	Cavity.Dipole.paper_bore_max	PROVED	Dipole — bore max. Only the indicated deduction is covered.
+thm:crab	336-365	Cavity.Dipole.paper_unique_minimum	PROVED	Dipole — unique minimum. Only the indicated deduction is covered.
+thm:crab	336-365	Cavity.Dipole.paper_cusp_bound	PROVED GIVEN the angular field model and projected energy budget for the impedance estimates	Dipole — cusp bound. Only the indicated deduction is covered.
+thm:crab	336-365	Cavity.Dipole.paper_universal_ceiling	PROVED GIVEN the angular field model and projected energy budget for the impedance estimates	Dipole — universal ceiling. Only the indicated deduction is covered.
+thm:crab	336-365	Cavity.Dipole.paper_pure_ceiling	PROVED GIVEN the angular field model and projected energy budget for the impedance estimates	Dipole — pure ceiling. Only the indicated deduction is covered.
+thm:crab	336-365	Cavity.Dipole.paper_ceiling_ratio	PROVED	Dipole — ceiling ratio. Only the indicated deduction is covered.
+thm:crab	336-365	Cavity.Dipole.paper_ceiling_ratio_limit	PROVED	Dipole — ceiling ratio limit for a function t nonzero at every nonzero real argument. Only the indicated deduction is covered.
+thm:crab	336-365	Cavity.paper_equal_split	PROVED	Kinematics — equal split. Only the indicated deduction is covered.
+thm:crab	336-365	Cavity.paper_pure_penalty	PROVED	Kinematics — pure penalty. Only the indicated deduction is covered.
+thm:crab	336-365	Cavity.paper_subwavelength	PROVED	Kinematics — subwavelength. Only the indicated deduction is covered.
+thm:crab	336-365	Cavity.paper_penalty_at_example	PROVED	Kinematics — penalty at example. Only the indicated deduction is covered.
+thm:crab	367-383	Cavity.Mode.paper_maxwell	PROVED	Mode — maxwell. Only the indicated deduction is covered.
+thm:crab	367-383	Cavity.Mode.paper_field_derivatives	PROVED	Mode — field derivatives. Only the indicated deduction is covered.
+thm:crab	367-383	Cavity.Mode.paper_kick	PROVED	Mode — kick. Only the indicated deduction is covered.
+thm:crab	367-383	Cavity.Mode.paper_angular_integral	PROVED	Mode — angular integral. Only the indicated deduction is covered.
+thm:crab	367-383	Cavity.Mode.paper_angular_magnetic	PROVED	Mode — angular magnetic. Only the indicated deduction is covered.
+thm:crab	367-375	Cavity.Classification.System.paper_longitudinal_sum	PROVED GIVEN the separated curl and divergence equations, continuity of er, ep, ez, hp and hz up to both endpoints and ep(0) = −er(0)	Classification — longitudinal sum. Only the indicated deduction is covered.
+thm:crab	367-375	Cavity.Classification.System.paper_transverse_balance	PROVED GIVEN the separated curl and divergence equations, continuity of er, ep, ez, hp and hz up to both endpoints and ep(0) = −er(0) and nonzero axial wavenumber	Classification — transverse balance. Only the indicated deduction is covered.
+thm:crab	367-375	Cavity.Classification.System.paper_differences	PROVED GIVEN the separated curl and divergence equations, continuity of er, ep, ez, hp and hz up to both endpoints and ep(0) = −er(0) and nonzero axial wavenumber	Classification — differences. Only the indicated deduction is covered.
+thm:crab	367-375	Cavity.Classification.System.paper_longitudinal	PROVED GIVEN the separated curl and divergence equations, continuity of er, ep, ez, hp and hz up to both endpoints and ep(0) = −er(0) and nonzero axial wavenumber	Classification — longitudinal. Only the indicated deduction is covered.
+thm:crab	367-375	Cavity.Classification.System.paper_radial	PROVED GIVEN the separated curl and divergence equations, continuity of er, ep, ez, hp and hz up to both endpoints and ep(0) = −er(0) and nonzero axial wavenumber	Classification — radial. Only the indicated deduction is covered.
+thm:crab	367-375	Cavity.Classification.System.paper_complete	PROVED GIVEN the separated curl and divergence equations, continuity of er, ep, ez, hp and hz up to both endpoints and ep(0) = −er(0) and nonzero axial wavenumber	Classification — complete. Only the indicated deduction is covered.
+thm:crab	367-383	Cavity.Mode.paper_electric_energy	PROVED	Polar — electric energy. Only the indicated deduction is covered.
+thm:crab	367-383	Cavity.Mode.paper_magnetic_energy	PROVED	Polar — magnetic energy. Only the indicated deduction is covered.
+thm:crab	367-383	Cavity.Mode.paper_angular_from_fields	PROVED	Polar — angular from fields. Only the indicated deduction is covered.
+rem:crab_beta	385-387	Cavity.Subluminal.paper_kick	PROVED	Subluminal — kick. Only the indicated deduction is covered.
+rem:crab_beta	385-387	Cavity.Subluminal.paper_in_range	PROVED	Subluminal — in range. Only the indicated deduction is covered.
+rem:crab_beta	385-387	Cavity.Subluminal.paper_equal_split	PROVED	Subluminal — the candidate equals −1 when 0 < c₂ ≤ c₁, with the objective evaluated at that candidate. Only the indicated deduction is covered.
+rem:crab_beta	385-387	Cavity.Subluminal.paper_minimax	PROVED	Subluminal — lower bound for the maximum of the two quadratics when 0 < c₁ < c₀ and 0 < c₂ < c₀. Only the indicated deduction is covered.
+rem:crab_beta	385-387	Cavity.Subluminal.paper_unique	PROVED	Subluminal — unique minimizer of the maximum when 0 < c₁ < c₀ and 0 < c₂ < c₀. Only the indicated deduction is covered.
+thm:rellich	391-418	Cavity.paper_weight_lower	PROVED GIVEN integrable densities and the stated support or trace conditions	Weights — weight lower. Only the indicated deduction is covered.
+thm:rellich	391-418	Cavity.paper_weight_upper	PROVED GIVEN integrable densities and the stated support or trace conditions	Weights — weight upper. Only the indicated deduction is covered.
+thm:rellich	391-418	Cavity.paper_volume_bound	PROVED GIVEN integrable densities and the stated support or trace conditions	Weights — volume bound. Only the indicated deduction is covered.
+thm:rellich	391-418	Cavity.paper_peak_integral	PROVED GIVEN nonnegative support, pointwise peak control, integrability and wall-support flux equal to twice the volume	Weights — peak integral. Only the indicated deduction is covered.
+thm:rellich	391-418	Cavity.paper_reentrant	PROVED GIVEN nonnegative electric density and a strictly negative support-weighted integral	Weights — reentrant. Only the indicated deduction is covered.
+thm:rellich	391-400	Cavity.Rellich.paper_surface_split	PROVED GIVEN integrable measured wall data and support bounds	Measured — surface split. Only the indicated deduction is covered.
+thm:rellich	391-400	Cavity.Rellich.paper_moments	PROVED GIVEN integrable measured wall data and support bounds	Measured — moments. Only the indicated deduction is covered.
+thm:rellich	391-400	Cavity.Rellich.paper_quantum	PROVED GIVEN the Maxwell equations, integrable fields and fluxes, and Gauss–Green, the radial Jacobian, zero interface stress, zero gradient, wall supports and positive scales	Measured — quantum. Only the indicated deduction is covered.
+thm:rellich	391-418	Cavity.Wall.paper_frontier	PROVED GIVEN radial balance, support moment bounds, nonnegative electric moment and positive scales	Wall — frontier. Only the indicated deduction is covered.
+thm:rellich	391-418	Cavity.Wall.paper_sphere	PROVED GIVEN the radial balance at constant support, positive wall moment and positive scales	Wall — sphere. Only the indicated deduction is covered.
+thm:rellich	391-418	Cavity.Wall.paper_form_product	PROVED GIVEN cylindrical balance, axial Cauchy–Schwarz inequality, support bounds, positive volume and wall moment and the stated nonnegative energies	Wall — form product. Only the indicated deduction is covered.
+thm:rellich	391-418	Cavity.Wall.paper_shunt_product	PROVED GIVEN wall moments, support bounds, axial energy and vacuum normalization	Wall — shunt product. Only the indicated deduction is covered.
+thm:rellich	391-418	Cavity.Wall.paper_peak_bound	PROVED GIVEN wall moments, support bounds, axial energy and vacuum normalization	Wall — peak bound. Only the indicated deduction is covered.
+thm:rellich	401-418	Cavity.Rellich.paper_cylinder_moments	PROVED GIVEN the Maxwell equations, integrable fields and fluxes, and Gauss–Green, the cylindrical Jacobian, zero interface stress and zero permittivity gradient, measured wall supports	Cylindrical — cylinder moments. Only the indicated deduction is covered.
+thm:rellich	401-418	Cavity.Rellich.paper_form_ceiling	PROVED GIVEN the Maxwell equations, integrable fields and fluxes, and Gauss–Green, the cylindrical Jacobian, zero interface stress and zero permittivity gradient, measured wall supports, positive wall moment and volume, constant vacuum permittivity and the stated integrable axial fields	Cylindrical — form ceiling. Only the indicated deduction is covered.
+thm:rellich	401-418	Cavity.Rellich.paper_acceleration_product	PROVED GIVEN the Maxwell equations, integrable fields and fluxes, and Gauss–Green, the cylindrical Jacobian, zero interface stress and zero permittivity gradient, measured wall supports, positive wall moment, vacuum scales and the longitudinal harmonic budget	Cylindrical — acceleration product. Only the indicated deduction is covered.
+thm:rellich	401-418	Cavity.Rellich.paper_magnetic_floor	PROVED GIVEN the Maxwell equations, integrable fields and fluxes, and Gauss–Green, the cylindrical Jacobian, zero interface stress and zero permittivity gradient, measured wall supports, the longitudinal harmonic budget, nonzero accelerating amplitude, vacuum normalization, wall permittivity equal to ε almost everywhere, peak control and wall-support flux equal to twice the volume	Cylindrical — magnetic floor. Only the indicated deduction is covered.
+thm:rellich	402	Cavity.Series.paper_ordinary	PROVED	Series — ordinary. Only the indicated deduction is covered.
+thm:rellich	402	Cavity.Series.paper_disk	PROVED	Series — disk. Only the indicated deduction is covered.
+thm:rellich	402	Cavity.Series.paper_first_root	PROVED	Zero — first root. Only the indicated deduction is covered.
+thm:rellich	402	Cavity.Series.paper_simple	PROVED	Zero — simple. Only the indicated deduction is covered.
+thm:rellich	402	Cavity.Series.paper_disk_benchmark	PROVED	Zero — disk benchmark. Only the indicated deduction is covered.
+thm:rellich	402,424	Cavity.Stress.paper_slab_contraction	PROVED	Stress — slab contraction. Only the indicated deduction is covered.
+thm:rellich	402	Cavity.Shapes.paper_cylinder_shape	PROVED GIVEN the ordinary Bessel equations and a nondegenerate zero	Shapes — cylinder shape. Only the indicated deduction is covered.
+thm:rellich	402	Cavity.Shapes.paper_slab_shape	PROVED	Shapes — slab shape. Only the indicated deduction is covered.
+thm:rellich	402	Cavity.Shapes.paper_square_shape	PROVED	Shapes — square shape. Only the indicated deduction is covered.
+thm:rellich	402	Cavity.Shapes.paper_cg_relative_ratio	PROVED GIVEN constant support and pure axial energy relations	Shapes — cg relative ratio. Only the indicated deduction is covered.
+thm:rellich	403-418	Cavity.Axial.paper_finite	PROVED	Axial — finite. Only the indicated deduction is covered.
+thm:rellich	403-418	Cavity.Axial.paper_component	PROVED	Axial — component. Only the indicated deduction is covered.
+thm:rellich	403-418	Cavity.Axial.paper_axial_energy	PROVED GIVEN the regular axial mode and its Fourier identification, with the phase and bore inclusion for the bound	Axial — axial energy. Only the indicated deduction is covered.
+thm:rellich	403-418	Cavity.Axial.paper_longitudinal_floor	PROVED GIVEN the regular axial mode and its Fourier identification, with the phase and bore inclusion for the bound	Axial — longitudinal floor. Only the indicated deduction is covered.
+thm:sumrules	440-458	Cavity.Source.paper_coefficient	PROVED GIVEN the inclusion and the eigenvalue equation at a positive wavenumber	Source — coefficient. Only the indicated deduction is covered.
+thm:sumrules	440-458	Cavity.Source.paper_weak_solution	PROVED GIVEN the inclusion and isometric curl on the positive form space, with the eigenvalue relation for the coefficient	Source — weak solution. Only the indicated deduction is covered.
+thm:sumrules	440-458	Cavity.Source.paper_least	PROVED GIVEN the inclusion and isometric curl on the positive form space, with the eigenvalue relation for the coefficient	Source — least. Only the indicated deduction is covered.
+thm:sumrules	440-458	Cavity.Source.paper_inverse_moment	PROVED GIVEN the constant axial source in the positive electric space, its volume normalization and the eigenbasis of the positive inverse	Source — inverse moment. Only the indicated deduction is covered.
+thm:sumrules	440-458	Cavity.Source.paper_split	PROVED GIVEN the weak curl of the centroidal field, gradient and harmonic space identifications, with inertia and the normalized eigenbasis for the moment	Source — split. Only the indicated deduction is covered.
+thm:sumrules	440-458	Cavity.Source.paper_geometric	PROVED GIVEN the constant axial source in the positive space, normalized eigenbasis, weak curl of the trial field, gradient and harmonic spaces and centroidal inertia	Source — geometric. Only the indicated deduction is covered.
+thm:sumrules	440-458	Cavity.Axion.Spectrum.paper_hasSum_formFactor	PROVED GIVEN the spectrum data including a normalized source in the positive space and a complete Hilbert basis	Axion — hasSum formFactor. Only the indicated deduction is covered.
+thm:sumrules	440-458	Cavity.Axion.Spectrum.paper_moment_minimum	PROVED GIVEN the spectrum data and orthogonality of the solution curl to the kernel	Axion — moment minimum. Only the indicated deduction is covered.
+thm:sumrules	440-458	Cavity.Axion.Spectrum.paper_moment_deficit	PROVED GIVEN the spectrum data and the orthogonal Hodge decomposition of the centroidal field	Axion — moment deficit. Only the indicated deduction is covered.
+thm:sumrules	440-458	Cavity.Axion.Spectrum.paper_moment_le	PROVED GIVEN the spectrum data and the orthogonal Hodge decomposition of the centroidal field	Axion — moment le. Only the indicated deduction is covered.
+thm:sumrules	440-458	Cavity.Axion.Spectrum.paper_moment_eq_ceiling_iff_revolution	PROVED GIVEN a positive real Hilbert basis, weak solution and orthogonal Hodge data, with the tangency criterion for revolution	Axion — moment eq ceiling iff revolution. Only the indicated deduction is covered.
+thm:sumrules	440-458	Cavity.Axion.Spectrum.paper_lowest_mode_bound	PROVED GIVEN the normalized spectrum and Hodge data, with strictly positive form factor at index zero	Axion — bright index-zero bound, lowest when the frequencies are ordered. Only the indicated deduction is covered.
+thm:sumrules	440-457	Cavity.Multiplet.paper_hasSum_formFactor	PROVED GIVEN a complete complex Hilbert basis and source with squared norm equal to positive volume	Multiplet — hasSum formFactor. Only the indicated deduction is covered.
+thm:sumrules	440-457	Cavity.Multiplet.paper_hasSum_inverse_moment	PROVED GIVEN a complete complex Hilbert basis, positive frequencies and scales, modal coefficient equations and the energy pairing	Multiplet — hasSum inverse moment. Only the indicated deduction is covered.
+thm:sumrules	440-457	Cavity.Multiplet.paper_sum_formFactor_basis_independent	PROVED	Multiplet — sum formFactor basis independent. Only the indicated deduction is covered.
+thm:sumrules	440-457	Cavity.Multiplet.paper_positive_multiplet	PROVED	Multiplet — positive multiplet. Only the indicated deduction is covered.
+thm:sumrules	440-457	Cavity.Multiplet.paper_degenerate_block_bound	PROVED GIVEN a finite equal-frequency block, nonnegative factors, positive frequencies and the summed inverse moment with its geometric ceiling	Multiplet — degenerate block bound. Only the indicated deduction is covered.
+thm:sumrules	451-458	Cavity.Axion.Spectrum.paper_no_deficit	PROVED GIVEN zero warping gradient and trivial harmonic space	Geometry — no deficit. Only the indicated deduction is covered.
+thm:sumrules	451-458	Cavity.Axion.Spectrum.paper_cylinder	PROVED GIVEN the cylinder inertia, zero warping gradient and trivial harmonic space	Geometry — cylinder. Only the indicated deduction is covered.
+thm:sumrules	451-458	Cavity.Axion.Spectrum.paper_sphere	PROVED GIVEN the sphere inertia, zero warping gradient and trivial harmonic space	Geometry — sphere. Only the indicated deduction is covered.
+thm:sumrules	451-458	Cavity.Axion.Spectrum.paper_prism	PROVED GIVEN the volume and torsional energy of the prism and trivial harmonic space	Geometry — prism. Only the indicated deduction is covered.
+thm:sumrules	451-458	Cavity.Axion.Spectrum.paper_projection_formula	PROVED GIVEN the indicated geometric data, including the harmonic generator and its pairings in the coaxial case	Geometry — projection formula. Only the indicated deduction is covered.
+thm:sumrules	451-458	Cavity.Axion.Spectrum.paper_coax	PROVED GIVEN the indicated geometric data, including the harmonic generator and its pairings in the coaxial case	Geometry — coax. Only the indicated deduction is covered.
+thm:sumrules	451-458	Cavity.Annulus.paper_integrals	PROVED	Annulus — integrals. Only the indicated deduction is covered.
+thm:sumrules	451-458	Cavity.Annulus.paper_deficit	PROVED GIVEN the harmonic generator and cylindrical coordinate expressions for the physical pairings	Annulus — deficit. Only the indicated deduction is covered.
+thm:sumrules	451-458	Cavity.Inertia.paper_circular	PROVED	Inertia — circular. Only the indicated deduction is covered.
+thm:sumrules	451-458	Cavity.Inertia.paper_sections	PROVED	Inertia — sections. Only the indicated deduction is covered.
+thm:sumrules	451-458	Cavity.Inertia.paper_cylinder	PROVED GIVEN the coordinate reductions, trivial harmonic subspace and zero warping gradient	Inertia — cylinder. Only the indicated deduction is covered.
+thm:sumrules	451-458	Cavity.Inertia.paper_sphere	PROVED GIVEN the coordinate reductions, trivial harmonic subspace and zero warping gradient	Inertia — sphere. Only the indicated deduction is covered.
+thm:sumrules	451-458	Cavity.Inertia.paper_concentric_shell	PROVED GIVEN the coordinate reductions, trivial harmonic subspace and zero warping gradient	Inertia — concentric shell. Only the indicated deduction is covered.
+thm:sumrules	459-483	Cavity.Collar.paper_flat	PROVED	Collar — flat. Only the indicated deduction is covered.
+thm:sumrules	459-483	Cavity.Collar.paper_outer	PROVED	Collar — outer. Only the indicated deduction is covered.
+thm:sumrules	459-483	Cavity.Collar.paper_lipschitz	PROVED	Collar — lipschitz. Only the indicated deduction is covered.
+thm:sumrules	459-483	Cavity.Collar.paper_supported	PROVED	Collar — supported. Only the indicated deduction is covered.
+thm:sumrules	459-483	Cavity.Collar.paper_supported_derivative	PROVED	Collar — supported derivative. Only the indicated deduction is covered.
+thm:sumrules	459-483	Cavity.Collar.paper_localized	PROVED GIVEN the test cutoff map, its local product rule and integral representations of the curl and current pairings	Collar — localized. Only the indicated deduction is covered.
+thm:sumrules	459-483	Cavity.Source.paper_hom_shunt	PROVED GIVEN membership of the normalized physical current in the positive spectral space, its inverse eigenbasis and the vacuum normalization	Source — hom shunt. Only the indicated deduction is covered.
+thm:sumrules	459-483	Cavity.Inductance.IsWeakSolution.paper_isGreatest_primal	PROVED GIVEN positive permeability and a weak solution	Inductance — isGreatest primal. Only the indicated deduction is covered.
+thm:sumrules	459-483	Cavity.Inductance.IsWeakSolution.paper_reciprocity	PROVED GIVEN positive permeability and both weak solutions	Inductance — reciprocity. Only the indicated deduction is covered.
+thm:sumrules	459-483	Cavity.Inductance.CurlExtension.paper_monotonicity	PROVED GIVEN positive permeability, both weak solutions and the pairing-preserving curl extension	Inductance — monotonicity. Only the indicated deduction is covered.
+thm:sumrules	459-483	Cavity.Inductance.CurlExtension.paper_extend_difference	PROVED GIVEN weak solutions, pairing-preserving curl extensions and localization on a collar	Inductance — extend difference. Only the indicated deduction is covered.
+thm:sumrules	459-483	Cavity.Inductance.CurlExtension.paper_radius_independence	PROVED GIVEN weak solutions, pairing-preserving curl extensions and localization on a collar	Inductance — radius independence. Only the indicated deduction is covered.
+thm:sumrules	459-483	Cavity.PipeEnergy.paper_monopole_matching	PROVED	PipeEnergy — monopole matching. Only the indicated deduction is covered.
+thm:sumrules	459-483	Cavity.PipeEnergy.paper_dipole_matching	PROVED	PipeEnergy — dipole matching. Only the indicated deduction is covered.
+thm:sumrules	459-483	Cavity.PipeEnergy.paper_exterior_agreement	PROVED	PipeEnergy — exterior agreement. Only the indicated deduction is covered.
+thm:sumrules	459-483	Cavity.PipeEnergy.paper_wall_zero	PROVED	PipeEnergy — wall zero. Only the indicated deduction is covered.
+thm:sumrules	459-483	Cavity.PipeEnergy.paper_monoIn_poisson	PROVED	PipeEnergy — monoIn poisson. Only the indicated deduction is covered.
+thm:sumrules	459-483	Cavity.PipeEnergy.paper_monoOut_poisson	PROVED	PipeEnergy — monoOut poisson. Only the indicated deduction is covered.
+thm:sumrules	459-483	Cavity.PipeEnergy.paper_dipIn_poisson	PROVED	PipeEnergy — dipIn poisson. Only the indicated deduction is covered.
+thm:sumrules	459-483	Cavity.PipeEnergy.paper_dipOut_poisson	PROVED	PipeEnergy — dipOut poisson. Only the indicated deduction is covered.
+thm:sumrules	459-483	Cavity.PipeEnergy.paper_monopole_pairing	PROVED	PipeEnergy — monopole pairing. Only the indicated deduction is covered.
+thm:sumrules	459-483	Cavity.PipeEnergy.paper_dipole_pairing	PROVED	PipeEnergy — dipole pairing. Only the indicated deduction is covered.
+thm:sumrules	459-483	Cavity.HOM.paper_spectral	PROVED GIVEN a complete real Hilbert basis, positive modal wavenumbers and the normalized modal coefficient equation	HOM — spectral. Only the indicated deduction is covered.
+thm:sumrules	459-483	Cavity.HOM.paper_shunt	PROVED GIVEN a complete real Hilbert basis, positive frequencies, the modal coefficient equation and vacuum normalization	HOM — shunt. Only the indicated deduction is covered.
+thm:sumrules	459-483	Cavity.HOM.Family.paper_constant	PROVED GIVEN a family of weak solutions with pairing-preserving extensions and localization at every ordered pair of radii	HOM — constant. Only the indicated deduction is covered.
+thm:sumrules	459-483	Cavity.HOM.Family.paper_monopole	PROVED GIVEN the weak solution family with extensions and localization, ordered pipe radii and the two straight-pipe monopole pairing integrals	HOM — monopole. Only the indicated deduction is covered.
+thm:sumrules	459-483	Cavity.HOM.Family.paper_dipole	PROVED GIVEN the weak solution family with extensions and localization, ordered pipe radii and the two straight-pipe dipole pairing integrals	HOM — dipole. Only the indicated deduction is covered.
+thm:sumrules	459-483	Cavity.HOM.Family.paper_spectral_limit	PROVED GIVEN the weak potential family with test extensions and localization, and both cell and pipe spectral sum identities at every admissible beam radius	HOM — convergence of half the spectral difference to the excess. Only the indicated deduction is covered.
+thm:sumrules	474-478	Cavity.paper_source_orthogonal	PROVED GIVEN the Green pairing on the kernel	Green — source orthogonal. Only the indicated deduction is covered.
+thm:dielectric	487-509	Cavity.Rellich.paper_radial_data	PROVED GIVEN the Maxwell equations, integrable fields and fluxes, and Gauss–Green, the radial Jacobian, measured support bounds and a strictly positive magnetic wall moment M	Measured — radial data. Only the indicated deduction is covered.
+thm:dielectric	487-509	Cavity.Rellich.paper_liner_bound	PROVED GIVEN the Maxwell equations, integrable fields and fluxes, and Gauss–Green, the radial Jacobian, zero permittivity gradient, measured wall bounds, a star-shaped interface and outer permittivity at least the positive inner value	Measured — liner bound. Only the indicated deduction is covered.
+thm:dielectric	487-530	Cavity.paper_graded_estimate	PROVED GIVEN integrability, the pointwise bound −q ≤ α, nonnegative energy density and equipartition in the form ∫e = 2U	Weights — graded estimate. Only the indicated deduction is covered.
+thm:dielectric	487-530	Cavity.paper_interface_zero	PROVED GIVEN nonnegative support and trace densities, positive material factors and integrability of the weighted density	Weights — interface zero. Only the indicated deduction is covered.
+thm:dielectric	487-530	Cavity.Graded.Radial.paper_piecewise_D	PROVED GIVEN radial balance, support moments, M > 0 and zero grading	Graded — piecewise D. Only the indicated deduction is covered.
+thm:dielectric	487-530	Cavity.Graded.Radial.paper_D_nonneg	PROVED GIVEN radial data with nonnegative lower support and M > 0	Graded — D nonneg. Only the indicated deduction is covered.
+thm:dielectric	487-530	Cavity.Graded.Radial.paper_D_pos	PROVED GIVEN radial data with M > 0 and strictly positive minimum support	Graded — D pos. Only the indicated deduction is covered.
+thm:dielectric	487-530	Cavity.Graded.Radial.paper_enclosure	PROVED GIVEN radial balance and support moments with D > 0	Graded — enclosure. Only the indicated deduction is covered.
+thm:dielectric	487-530	Cavity.Graded.Radial.paper_core_necessary	PROVED GIVEN radial balance, zero grading and a geometric factor strictly above the empty-cavity ceiling	Graded — core necessary. Only the indicated deduction is covered.
+thm:dielectric	487-530	Cavity.Graded.Radial.paper_strict_liner	PROVED GIVEN radial balance, zero grading and a strictly negative weighted jump	Graded — strict liner. Only the indicated deduction is covered.
+thm:dielectric	487-530	Cavity.Graded.Radial.paper_sidewall	PROVED GIVEN the radial model, positive sidewall moment and addition of a nonnegative endcap moment in the total denominator	Graded — sidewall. Only the indicated deduction is covered.
+thm:dielectric	487-530	Cavity.Graded.Radial.paper_graded	PROVED GIVEN radial balance and support bounds, 0 ≤ α < 2, no interface contribution and the integrated grading bound grad ≥ −2αU	Graded — graded. Only the indicated deduction is covered.
+thm:dielectric	487-530	Cavity.Graded.Radial.paper_graded_zero	PROVED GIVEN radial balance and support bounds, no interface contribution and grad ≥ 0	Graded — graded zero. Only the indicated deduction is covered.
+thm:dielectric	487-530	Cavity.Graded.Layers.paper_liner_sign	PROVED GIVEN the layer jump formula, nonnegative trace integral and outer permittivity at least the inner one	Graded — liner sign. Only the indicated deduction is covered.
+thm:dielectric	487-530	Cavity.Graded.Layers.paper_core_sign	PROVED GIVEN layer data with M > 0, nonnegative trace integral and inner permittivity at least the outer one	Graded — core sign. Only the indicated deduction is covered.
+thm:dielectric	487-530	Cavity.Graded.Layers.paper_liner_strict_iff	PROVED GIVEN the layer jump formula with outer permittivity strictly greater than the inner one	Graded — liner strict iff. Only the indicated deduction is covered.
+thm:dielectric	487-530	Cavity.Graded.Layers.paper_liner_D	PROVED GIVEN radial balance, zero grading and the layer jump formula with outer permittivity at least the inner one	Graded — liner D. Only the indicated deduction is covered.
+thm:dielectric	487-530	Cavity.Graded.Layers.paper_liner	PROVED GIVEN radial balance, support bounds and the layer jump formula for a homogeneous liner with zero grading	Graded — liner. Only the indicated deduction is covered.
+thm:dielectric	487-530	Cavity.Graded.Layers.paper_outer	PROVED GIVEN the homogeneous liner data and an outer radius at least the maximum support	Graded — outer. Only the indicated deduction is covered.
+thm:dielectric	487-530	Cavity.Graded.Layers.paper_loss_floor	PROVED GIVEN the homogeneous liner data, positive resistance and loss tangent, and nonnegative participation	Graded — loss floor. Only the indicated deduction is covered.
+thm:dielectric	487-530	Cavity.Graded.paper_growth	PROVED GIVEN a family of radial data with positive wall moments, a uniform positive lower bound on k times the minimum support and D tending to zero	Graded — growth. Only the indicated deduction is covered.
+thm:dielectric	487-530	Cavity.Graded.paper_LinerModes_rayleigh_floor	PROVED GIVEN radial identity, support moments and trace data, and the projected loss form for eigenspaces	Graded — LinerModes.rayleigh floor. Only the indicated deduction is covered.
+thm:dielectric	487-530	Cavity.Graded.paper_LinerModes_eigenvalue_floor	PROVED GIVEN radial identity, support moments and trace data, and the projected loss form for eigenspaces	Graded — LinerModes.eigenvalue floor. Only the indicated deduction is covered.
+thm:dielectric	511-520	Cavity.Loss.paper_entries	PROVED	Loss — entries. Only the indicated deduction is covered.
+thm:dielectric	511-520	Cavity.Loss.paper_symmetric	PROVED	Loss — symmetric. Only the indicated deduction is covered.
+thm:dielectric	511-520	Cavity.Loss.paper_quadratic	PROVED	Loss — quadratic. Only the indicated deduction is covered.
+thm:dielectric	511-520	Cavity.Loss.paper_nonnegative	PROVED	Loss — nonnegative. Only the indicated deduction is covered.
+thm:dielectric	511-520	Cavity.Loss.paper_identification	PROVED GIVEN common liner geometry, stored energy and magnetic trace norm identifications for all unit vectors and ηk = ωμ	Loss — identification. Only the indicated deduction is covered.
+thm:dielectric	511-520	Cavity.Loss.paper_liner_eigenvalue	PROVED GIVEN common liner geometry, unit-vector energy and magnetic trace norm identifications, ηk = ωμ, positive resistance and loss tangent and an eigenvalue	Loss — liner eigenvalue. Only the indicated deduction is covered.
+rem:loss_interp	532-534	Cavity.Loss.paper_right_eigenvector	PROVED GIVEN common liner geometry, the unit-vector energy and magnetic trace norm identifications, ηk = ωμ, positive resistance and loss tangent and a normalized right eigenvector with Hermitian reactive term	Loss — right eigenvector. Only the indicated deduction is covered.
+rem:diel_ext	536-539	Cavity.Rellich.paper_nested	PROVED GIVEN piecewise Maxwell data with constant coefficients, radial multiplier and Gauss–Green summed over subdomains	Nested — nested. Only the indicated deduction is covered.
+rem:diel_ext	540-545	Cavity.Anisotropic.paper_exchange	PROVED	Anisotropic — exchange. Only the indicated deduction is covered.
+rem:diel_ext	540-545	Cavity.Anisotropic.paper_electric_div	PROVED	Anisotropic — electric divergence formula under the identity pairing(E, ∂ₖD) = pairing(∂ₖE, D) in every coordinate. Only the indicated deduction is covered.
+rem:diel_ext	540-545	Cavity.Anisotropic.paper_cancellation	PROVED	Anisotropic — cancellation. Only the indicated deduction is covered.
+rem:diel_ext	540-545	Cavity.Anisotropic.paper_normal_square	PROVED	Anisotropic — normal square. Only the indicated deduction is covered.
+rem:diel_ext	540-545	Cavity.Anisotropic.paper_divergence	PROVED GIVEN a symmetric constant permittivity tensor and pointwise Maxwell equations	Anisotropic — divergence. Only the indicated deduction is covered.
+rem:diel_ext	540-545	Cavity.Anisotropic.paper_interface	PROVED GIVEN the constitutive quadratic form inequality, matched tangential field and normal displacement	Anisotropic — interface. Only the indicated deduction is covered.
+Master A, analytic realization	196-204		not formalized	Construction of the weak PEC and Bloch domains, gradient space identification, compact embedding, continuation and enumeration of the eigenbasis.
+Master B, physical coordinates	205-213		not formalized	Passage from the three-dimensional cavity and its traces to square-integrable components on the normalized angle and axial torus with radial weights.
+Master C, regularity	215-231		not formalized	Sobolev trace and Gauss–Green theorems on actual domains. The contraction, phase, jump and resulting balance are proved.
+Acceleration, mode realization	268-321		not formalized	Passage to the axisymmetric equations and on-axis voltage, smoothness of the selected tuning branch and the three-dimensional matched modes including standing superposition.
+Finite cavity, trace realization	323-332		not formalized	Trace support and Fourier duality on Lipschitz tests, radial limits, separated Maxwell equations and unweighted Plancherel for the trapped mode.
+Deflection, mode realization	336-383		not formalized	Passage from the physical Maxwell field to the separated cylindrical equations and identification of the on-axis kick with the selected polarization.
+Wall integrals, realization	391-432		not formalized	Identification of boundary traces, volume integrals and axial projected mode energies for each geometry.
+Spectral special cases	440-458		not formalized	The tangency criterion for rotation, Neumann boundary problem, geometric coordinate changes, harmonic generator and identification with prismatic torsion.
+Periodic source spaces	459-483		not formalized	Construction of the weak solution spaces and the actual extension and cutoff maps.
+Dielectric fields	487-530		not formalized	Realization of the trace moments, spherical TE field and cross-sectional TM reduction starting with Maxwell fields.
+Dipole extension	385-387		not formalized	For subluminal speeds the field reduction, proof of the radial coefficient inequalities and limiting minimum are open. The quadratic minimax is proved.
+Sharp edges	434-435		not formalized	Trace regularity caveat for nonconvex corners.
+Loss interpretation	532-534		not formalized	Identification of measured losses with a perturbative complex resonance model. The right eigenvector calculation is proved.
+Nested and anisotropic media	536-547		not formalized	Analytic realization of traces and Gauss–Green on nested media and the numerical sapphire example.
+Examples and comparisons	149-169, 548-736		not formalized	Wake comparisons and ellipsoid example. Empirical and numerical tests are outside the proof.
